@@ -328,15 +328,16 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 #fdlg #f_grid .fv.on{border-color:var(--gold)!important;box-shadow:0 0 0 2px var(--gold),3px 3px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
 #fdlg .fav-actions{background:var(--card)}
 
-/* CONSISTENT CARD DECK: same scale, same emoji slot, same counter baseline on every candidate. */
+/* CLEAN CORNER-TO-CORNER STACK: identical cards, no scale or rotation; each rear card
+   is shifted by the same small diagonal amount so only its corner edges peek out. */
 #deck>.card{
-  transform:translate3d(0,calc(var(--d,0)*14px),0);
+  transform:translate3d(calc(var(--d,0)*10px),calc(var(--d,0)*10px),0);
   transition:transform .26s ease,box-shadow .22s ease;
   transform-origin:50% 50%;
   perspective:none;
 }
 #deck>.card.is-pressed:not(.is-flying){
-  transform:translate3d(0,calc(var(--d,0)*14px - 10px),0);
+  transform:translate3d(calc(var(--d,0)*10px),calc(var(--d,0)*10px - 10px),0);
   transition:transform .18s ease,box-shadow .18s ease;
 }
 #deck>.card .e{
