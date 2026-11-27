@@ -399,6 +399,8 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 #deck>.card.is-pressed:not(.is-flying){transform:none;}
 #deck>.card:not(:last-child){pointer-events:none;}
 #deck>.card:last-child{pointer-events:auto;}
+/* Only the immediately upcoming card has a subtle scale-up reveal. */
+#deck>.card.is-next:not(.is-flying){transform:scale(.965);transform-origin:50% 50%;}
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
@@ -501,19 +503,24 @@ function renderDeck(){
    card=document.createElement('div');card.className='card';card.dataset.i=String(i);
    card.innerHTML=`<i class="lb no">Нет</i><i class="lb ok">Ок</i><i class="lb dbt">Сомневаюсь</i><span class=e data-emoji="${e(i)}">${e(i)}</span><small class=counter>${n+visible.indexOf(i)} из ${curP.length}</small>`;
   }
-  // Every card occupies the exact same rectangle. Only stacking order changes.
+  // All cards share the exact same rectangle. Only the next card gets a subtle
+  // scale-up reveal during the active card's swipe; no row/stack reflow occurs.
   card.style.zIndex=String(k+1);
   card.style.removeProperty('--d');
+  card.style.transform='';
+  card.classList.toggle('is-next',k===ordered.length-2);
   const ordinal=`${n+visible.indexOf(i)} из ${curP.length}`;
   const counter=card.querySelector('.counter');
   if(counter)counter.textContent=ordinal;
   el.appendChild(card);
  });
  const t=el.lastElementChild;
+ const nextCard=t.previousElementSibling;
  let x0=0,y0=0,dx=0,dy=0,dr=false,activePointerId=null,holdTimer=null,swipeStarted=false;
  const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null}};
  const restoreCard=()=>{
   clearHold();dr=false;swipeStarted=false;activePointerId=null;
+  if(nextCard)nextCard.style.transform='';
   // Capture the lifted/dragged pose first, then animate back to the exact stacked pose.
   const from=getComputedStyle(t).transform;
   t.classList.remove('is-pressed');t.style.transform='';t.style.opacity='';
@@ -538,6 +545,7 @@ function renderDeck(){
   if(dir)t.dataset.dir=dir;else t.dataset.dir='';
   const progress=Math.min(1,Math.max(Math.abs(dx),Math.max(0,-dy))/125);
   t.style.setProperty('--p',String(progress));
+  if(nextCard)nextCard.style.transform=`scale(${(0.965+0.035*progress).toFixed(4)})`;
  };
  const completePointer=(ev)=>{
   if(!dr||ev&&ev.pointerId!==activePointerId)return;
@@ -562,6 +570,12 @@ function fly(c,v){
  const to=v==='no'?`translate3d(-${distanceX}px,18px,0) rotate(-15deg)`:v==='pass'?`translate3d(${distanceX}px,18px,0) rotate(15deg)`:`translate3d(0,-${distanceY}px,0) rotate(4deg)`;
  const duration=v==='doubt'?590:650;
  c.style.transition='none';
+ const nextCard=c.previousElementSibling;
+ const nextFrom=nextCard?getComputedStyle(nextCard).transform:'none';
+ const nextAnimation=nextCard?nextCard.animate(
+  [{transform:nextFrom==='none'?'scale(.965)':nextFrom},{transform:'scale(1)'}],
+  {duration,easing:'cubic-bezier(.2,.72,.2,1)',fill:'forwards'}
+ ):null;
  const cardAnimation=c.animate([{transform:from,opacity:1,filter:'blur(0px)',offset:0},{transform:from,opacity:1,filter:'blur(0px)',offset:.68},{transform:to,opacity:0,filter:'blur(1.2px)',offset:1}],{duration,easing:'cubic-bezier(.22,.68,.18,1)',fill:'forwards'});
  // The decision stamp glides away independently, as in a printed film title card.
  c.querySelectorAll('.lb').forEach((badge)=>{
@@ -576,6 +590,8 @@ function fly(c,v){
  let committed=false;
  const commit=()=>{
   if(committed)return;committed=true;
+  if(nextAnimation)nextAnimation.cancel();
+  if(nextCard){nextCard.style.transform='';nextCard.classList.remove('is-next')}
   D[c.dataset.i]=v;hist.push(Number(c.dataset.i));
   renderDeck();count();navigator.vibrate?.(8);
  };
@@ -1037,6 +1053,7 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
   try{
    await loadTgsPlayer();if(!opened||id!==token)return;
    const player=document.createElement('tgs-player');player.setAttribute('autoplay','');player.setAttribute('loop','');player.setAttribute('mode','normal');
+   player.setAttribute('speed','0.72');
    player.setAttribute('src',TGS_BASE+path);player.setAttribute('aria-label','Telegram animated emoji '+value);
    player.style.width='100%';player.style.height='100%';visual.appendChild(player);
    status.textContent='';
