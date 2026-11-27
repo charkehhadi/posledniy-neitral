@@ -302,15 +302,10 @@ tgs-player.tgs-static{display:inline-block!important;width:1.12em!important;heig
 /* Stable layered deck: rear stickers stay mounted and each exposed card shows its own counter. */
 #deck>.card{z-index:calc(10 - var(--d,0))}
 #deck>.card:not(:last-child) .lb{visibility:hidden!important}
-#deck>.card:not(:last-child) .e{visibility:visible!important}
-#deck>.card:not(:last-child) .counter{visibility:hidden!important}
-#deck>.card .stack-count{visibility:hidden}
-#deck>.card:not(:last-child) .stack-count{
-  position:absolute!important;left:0;right:0;bottom:-1px;z-index:1;
-  display:block;text-align:center;white-space:nowrap;visibility:visible!important;
-  pointer-events:none;color:var(--mut);font-size:11px;line-height:14px;
-  letter-spacing:.12em;text-shadow:0 1px 2px var(--card);
-}
+/* Every card uses one identical centered emoji + counter layout. Rear-card content
+   stays naturally covered by the opaque front card until that card moves away. */
+#deck>.card .counter{visibility:visible!important}
+#deck>.card .stack-count{display:none!important}
 /* FIX: favorite picker has its own scroll area and a persistent confirmation footer. */
 #fdlg{max-height:min(88vh,780px);overflow:hidden}
 #fdlg .fav-dialog-form{display:flex;flex-direction:column;max-height:calc(88vh - 44px);min-height:0}
@@ -353,20 +348,17 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
   text-align:center!important;line-height:1!important;
   font-size:148px!important;transform:none!important;
 }
-#deck>.card .e>.tgs-native-fallback{display:block!important;font-size:1em!important;line-height:1!important}
+#deck>.card .e>.tgs-native-fallback{font-size:1em!important;line-height:1!important}
+#deck>.card .e.tgs-static-ready>.tgs-native-fallback{display:none!important}
 #deck>.card .e>tgs-player.tgs-static{
   display:block!important;width:148px!important;height:148px!important;
   min-width:148px!important;min-height:148px!important;max-width:148px!important;max-height:148px!important;
   margin:0!important;padding:0!important;vertical-align:middle!important;
 }
 #deck>.card .counter{
-  position:absolute!important;left:0!important;right:0!important;top:calc(50% + 82px)!important;
+  position:absolute!important;left:0!important;right:0!important;top:calc(50% + 70px)!important;
   height:18px!important;line-height:18px!important;margin:0!important;padding:0!important;
   text-align:center!important;font-size:13px!important;letter-spacing:.13em!important;
-}
-#deck>.card .stack-count{
-  left:0!important;right:0!important;bottom:0!important;height:14px!important;line-height:14px!important;
-  font-size:10px!important;letter-spacing:.10em!important;
 }
 #deck>.card::before{display:none!important;content:none!important}
 @media(max-width:520px){#deck>.card .e{font-size:138px!important}#deck>.card .e>tgs-player.tgs-static{width:138px!important;height:138px!important;min-width:138px!important;min-height:138px!important;max-width:138px!important;max-height:138px!important}}
@@ -472,14 +464,13 @@ function renderDeck(){
   let card=el.querySelector(`:scope > .card[data-i="${i}"]`);
   if(!card){
    card=document.createElement('div');card.className='card';card.dataset.i=String(i);
-   card.innerHTML=`<i class="lb no">Нет</i><i class="lb ok">Ок</i><i class="lb dbt">Сомневаюсь</i><span class=e data-emoji="${e(i)}">${e(i)}</span><small class=counter>${n+visible.indexOf(i)} из ${curP.length}</small><small class=stack-count aria-hidden=true>${n+visible.indexOf(i)} из ${curP.length}</small>`;
+   card.innerHTML=`<i class="lb no">Нет</i><i class="lb ok">Ок</i><i class="lb dbt">Сомневаюсь</i><span class=e data-emoji="${e(i)}">${e(i)}</span><small class=counter>${n+visible.indexOf(i)} из ${curP.length}</small>`;
   }
   card.style.setProperty('--d',String(depth));
   // Each visible card carries its own position: current, next, and next-after-next.
   const ordinal=`${n+visible.indexOf(i)} из ${curP.length}`;
-  const counter=card.querySelector('.counter'),stackCounter=card.querySelector('.stack-count');
+  const counter=card.querySelector('.counter');
   if(counter)counter.textContent=ordinal;
-  if(stackCounter)stackCounter.textContent=ordinal;
   // Reordering and changing --d uses the card's native transform transition.
   // Do not fade the promoted card: that briefly exposed the third card underneath.
   el.appendChild(card);
@@ -945,7 +936,7 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
    player.setAttribute('aria-hidden','true');player.setAttribute('role','presentation');
    player.addEventListener('ready',()=>{
     if(!el.isConnected||el.dataset.tgsStaticValue!==value)return;
-    try{player.seek(0);player.pause();delete el.dataset.tgsStaticPending;el.classList.add('tgs-static-ready')}catch(err){delete el.dataset.tgsStaticPending;console.warn('Could not freeze Telegram sticker frame:',err)}
+    try{player.seek(0);player.pause();delete el.dataset.tgsStaticPending;fallback.style.display='none';el.classList.add('tgs-static-ready')}catch(err){delete el.dataset.tgsStaticPending;fallback.style.display='inline-block';console.warn('Could not freeze Telegram sticker frame:',err)}
    },{once:true});
    player.addEventListener('error',()=>{
     if(!el.isConnected||el.dataset.tgsStaticValue!==value)return;
