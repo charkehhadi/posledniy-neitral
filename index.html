@@ -311,6 +311,22 @@ tgs-player.tgs-static{display:inline-block!important;width:1.12em!important;heig
 #fdlg .fav-actions{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;justify-content:space-between;margin:10px 0 0;padding:12px 0 2px;background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
 #fdlg .fav-actions button{flex:1;min-width:0}
 #emojiPreview{z-index:2147483000!important}
+
+/* WINTER FILE polish: restrained depth, a quiet vermilion/gold signature, and stable picker taps. */
+body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 48%)}
+#deck>.card{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--card) 97%,var(--gold) 3%),var(--card) 62%)}
+#deck>.card::before{content:'';position:absolute;top:15px;left:20px;right:20px;height:2px;background:linear-gradient(90deg,transparent,var(--tint),var(--gold),transparent);opacity:.46;pointer-events:none}
+#deck>.card.is-arriving{animation:deckCardRiseFromBelow .52s cubic-bezier(.16,.84,.25,1) both}
+@keyframes deckCardRiseFromBelow{0%{opacity:0;transform:translate3d(0,46px,0) scale(.965);filter:blur(2px)}62%{opacity:1;transform:translate3d(0,-3px,0) scale(1.012);filter:blur(0)}100%{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}}
+#fdlg{border:1px solid var(--ink);box-shadow:8px 8px 0 color-mix(in srgb,var(--tint) 28%,transparent),var(--sh)}
+#fdlg .fav-dialog-form>h3{font:700 clamp(20px,5vw,25px)/1.1 Georgia,serif;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);margin:3px 0 10px}
+#fdlg .fav-dialog-form>p{line-height:1.55}
+#fdlg #f_grid{row-gap:10px;column-gap:10px}
+#fdlg #f_grid .fv{aspect-ratio:1/1;min-height:54px;display:grid;place-items:center;transition:background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease}
+#fdlg #f_grid .fv:active{transform:none!important}
+#fdlg #f_grid .fv.on{border-color:var(--gold)!important;box-shadow:0 0 0 2px var(--gold),3px 3px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
+#fdlg .fav-actions{background:var(--card)}
+@media(prefers-reduced-motion:reduce){#deck>.card.is-arriving{animation:none!important}}
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
@@ -388,7 +404,7 @@ function form(s,P,all){
  if(s==3){const RD=rounds(P),ag=Math.min(activeG,RD.length-1),list=all?RD.flat():RD[ag];let h=gtabs(RD.length,ag,RD.map(rd=>rd.map(([a,b])=>a+'-'+b)),all,'Раунд');list.forEach(([a,b])=>{const k=a+'-'+b,t=i=>`<div class="tile ${D[k]==i?'on':''}" data-k="${k}" data-v="${i}"><span class=e>${e(i)}</span></div>`;h+=`<div class=duel>${t(a)}<span class=vs>против</span>${t(b)}<div class=none>${bt(k,'both','Оба хорошие')}${bt(k,'none','Оба плохие')}</div></div>`});return h+gnext(RD.length,ag,all,'Раунд')}
  if(s==4)return cfg.msgs.map((m,mi)=>`<div class=tgw style="--i:${mi}"><div class=bub><span class=who>Друг</span>${esc(m)}<span class=tm>12:${String(10+mi*3).padStart(2,'0')}</span></div><div class=rxs>${P.map(i=>`<span class=rx>${e(i)}</span>`).join('')}</div></div>`+P.map((i,pi)=>`<div class=row style="--i:${mi*P.length+pi}"><span class=e style="margin:0;font-size:32px">${e(i)}</span><span class=dots style="margin-left:auto">${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}|${mi}" data-v=${v} class="${D[i+'|'+mi]>=v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')).join('');
  return`<p style="margin-top:0">Оцените обоих финалистов по семи критериям от 1 до 10. У критериев разный вес: чем он выше, тем сильнее влияет на итог из 100.</p>`+FC.map(([n,wt,d],ci)=>`<div class=tile style="margin-bottom:12px"><b>${n}</b> <span class=chip>вес ${wt}%</span><p style="margin:2px 0 8px;font-size:13px">${d}</p>${P.map(i=>{const v=D[i+'|'+ci]??5;return`<label class=sl style="grid-template-columns:44px 1fr 24px"><span style="font-size:28px">${e(i)}</span><input type=range min=1 max=10 value=${v} data-k="${i}|${ci}" data-fin=1><output>${v}</output></label>`}).join('')}</div>`).join('')+`<div class=tile><b>Голос сердца</b><p style="margin:2px 0 8px;font-size:13px">Решает только при равенстве очков.</p><div class=seg>${P.map(i=>bt('v',i,`<span style="font-size:28px">${e(i)}</span>`)).join('')}</div></div>`}
-let hist=[],curP=[],busy=false;
+let hist=[],curP=[],busy=false,deckTopIndex=null;
 const deckHTML=()=>`<div id=deck></div><div class=acts><button class="rb un" data-act=undo aria-label="Отменить">↶</button><button class="rb no" data-act=no aria-label="Нет">✕</button><button class="rb dbt" data-act=doubt aria-label="Сомневаюсь">?</button><button class="rb ok" data-act=pass aria-label="Пусть проходит">✓</button></div><p class=hint>Влево — нет, вверх — сомневаюсь, вправо — пусть проходит.</p><div id=cats></div>`;
 let catTab=null;
 const CATS=[['no','Точно нет','Нет'],['doubt','Сомневаюсь','?'],['pass','Ок','Ок']];
@@ -397,14 +413,36 @@ function renderCats(){const el=$('#cats');if(!el)return;const g=v=>curP.filter(i
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-ct],[data-cm]');if(!t)return;
  if(t.dataset.ct){catTab=catTab==t.dataset.ct?null:t.dataset.ct;return renderCats()}
  const[i,v]=t.dataset.cm.split('|');D[i]=v;renderCats();renderDeck();count()});
-function initDeck(P){curP=P;hist=[];renderDeck()}
+function initDeck(P){curP=P;hist=[];deckTopIndex=null;renderDeck()}
 function renderDeck(){
  const el=$('#deck');if(!el)return;busy=false;renderCats();
  const left=curP.filter(i=>D[i]==null);
- if(!left.length){const c=v=>curP.filter(i=>D[i]==v).length;el.innerHTML=`<div class=done><span class=e>✅</span><b>Все ${curP.length} разобраны</b><span>Нет: ${c('no')} · Сомневаюсь: ${c('doubt')} · Ок: ${c('pass')}</span><span>Изменить выбор можно во вкладках ниже.</span><button type=button data-act=redo style="margin-top:10px">Пройти заново</button></div>`;return}
- const n=curP.length-left.length+1;
- el.innerHTML=left.slice(0,3).reverse().map((i,k,a)=>`<div class=card data-i="${i}" style="--d:${a.length-1-k}"><i class="lb no">Нет</i><i class="lb ok">Ок</i><i class="lb dbt">Сомневаюсь</i><span class=e data-emoji="${e(i)}">${e(i)}</span><small>${n} из ${curP.length}</small></div>`).join('');
+ if(!left.length){deckTopIndex=null;const c=v=>curP.filter(i=>D[i]==v).length;el.innerHTML=`<div class=done><span class=e>✅</span><b>Все ${curP.length} разобраны</b><span>Нет: ${c('no')} · Сомневаюсь: ${c('doubt')} · Ок: ${c('pass')}</span><span>Изменить выбор можно во вкладках ниже.</span><button type=button data-act=redo style="margin-top:10px">Пройти заново</button></div>`;return}
+ const n=curP.length-left.length+1,visible=left.slice(0,3),ordered=visible.slice().reverse(),previousTop=deckTopIndex;
+ const keep=new Set(visible.map(String));
+ // Keep the three visible card nodes alive. This prevents TGS stickers from being
+ // torn down and reloaded on every vote, which caused the brief double-image flicker.
+ el.querySelectorAll(':scope > .card').forEach(card=>{if(!keep.has(card.dataset.i))card.remove()});
+ ordered.forEach((i,k)=>{
+  const depth=ordered.length-1-k;
+  let card=el.querySelector(`:scope > .card[data-i="${i}"]`);
+  if(!card){
+   card=document.createElement('div');card.className='card';card.dataset.i=String(i);
+   card.innerHTML=`<i class="lb no">Нет</i><i class="lb ok">Ок</i><i class="lb dbt">Сомневаюсь</i><span class=e data-emoji="${e(i)}">${e(i)}</span><small>${n} из ${curP.length}</small>`;
+  }
+  card.style.setProperty('--d',String(depth));
+  const label=card.querySelector('small');if(label)label.textContent=`${n} из ${curP.length}`;
+  card.classList.remove('is-arriving');
+  el.appendChild(card);
+ });
  const t=el.lastElementChild;
+ if(previousTop!==null&&previousTop!==visible[0]){
+  // The next candidate rises from below into the front position, as a new card should.
+  void t.offsetWidth;t.classList.add('is-arriving');
+  t.addEventListener('animationend',()=>t.classList.remove('is-arriving'),{once:true});
+  setTimeout(()=>{if(t.isConnected)t.classList.remove('is-arriving')},620);
+ }
+ deckTopIndex=visible[0];
  let x0=0,y0=0,dx=0,dy=0,dr=false,activePointerId=null,holdTimer=null,swipeStarted=false;
  const clearHold=()=>{if(holdTimer){clearTimeout(holdTimer);holdTimer=null}};
  const restoreCard=()=>{
@@ -572,13 +610,33 @@ function infoHTML(c){
  +`<h2>THE NEUTRAL AWARDS</h2><div class=award-method>В программе есть три способа получить награду: точный подсчёт этапов, прямое голосование и гибрид — голосование плюс статистика турнира. Спорные категории без понятной формулы убраны.</div><div class=grid>${awards.map((a,j)=>`<div class="tile award-card" style="--i:${j}"><span class=award-medal>${a.icon} · AWARD ${String(j+1).padStart(2,'0')}</span><div class=award-winners>${a.ids.map(i=>`<span class=e>${e(i)}</span>`).join('')}</div><b>${a.title}</b><span class=award-vote-tag>${a.kind}</span><p>${esc(a.reason)}</p><p><strong>Подсчёт:</strong> ${esc(a.formula)}</p></div>`).join('')}</div>`
  +(fl.length?`<h2>Проклятие фаворита</h2>`+fl.map(x=>`<div class=res><span class=e>${e(x.f)}</span><span>${esc(x.n)}</span><small>${reachedName(x.l)}</small></div>`).join('')+`<p>${fl.some(x=>x.f===w)?'Победитель был чьим-то фаворитом.':'Победитель не был ничьим фаворитом.'} Лучший прогноз: ${fl.filter(x=>x.l===mxl).map(x=>esc(x.n)).join(', ')}.</p>`:'')
 }
-let favDraft=null;
+let favDraft=null,favGridBuilt=false;
 const renderFavGrid=()=>{
- $('#f_grid').innerHTML=CANDS.map((x,i)=>`<button type=button class="fv ${favDraft===i?'on':''}" data-fv="${i}" data-emoji="${x}" aria-label="Выбрать ${x}" aria-pressed="${favDraft===i?'true':'false'}" style="font-size:30px;padding:4px 0">${x}</button>`).join('');
+ const grid=$('#f_grid');
+ // Build the 53 candidate buttons once; subsequent taps only toggle the selected state.
+ // Replacing innerHTML on every tap restarted all sticker players and made the whole sheet jump.
+ if(!favGridBuilt||!grid.children.length){
+  grid.innerHTML=CANDS.map((x,i)=>`<button type=button class="fv" data-fv="${i}" data-emoji="${x}" aria-label="Выбрать ${x}" aria-pressed="false" style="font-size:30px;padding:4px 0">${x}</button>`).join('');
+  favGridBuilt=true;
+ }
+ grid.querySelectorAll('[data-fv]').forEach(button=>{
+  const selected=Number(button.dataset.fv)===favDraft;
+  button.classList.toggle('on',selected);
+  button.setAttribute('aria-pressed',selected?'true':'false');
+ });
  $('#f_confirm').disabled=!Number.isInteger(favDraft);
 };
 const openFav=()=>{favDraft=Number.isInteger(favv())?favv():null;renderFavGrid();$('#fdlg').showModal()};
-$('#f_grid').onclick=ev=>{const b=ev.target.closest('[data-fv]');if(!b)return;favDraft=+b.dataset.fv;renderFavGrid()};
+$('#f_grid').onclick=ev=>{
+ const b=ev.target.closest('[data-fv]');if(!b)return;
+ const next=Number(b.dataset.fv),grid=$('#f_grid');
+ if(Number.isInteger(favDraft)&&favDraft!==next){
+  const previous=grid.querySelector(`[data-fv="${favDraft}"]`);
+  previous?.classList.remove('on');previous?.setAttribute('aria-pressed','false');
+ }
+ favDraft=next;b.classList.add('on');b.setAttribute('aria-pressed','true');
+ $('#f_confirm').disabled=false;
+};
 $('#f_cancel').onclick=()=>{$('#fdlg').close();favDraft=null};
 $('#f_confirm').onclick=async()=>{
  if(!Number.isInteger(favDraft)||!uid||!db){toast('Выберите кандидата и войдите в аккаунт');return}
