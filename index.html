@@ -4,7 +4,7 @@
 @media(prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--ink:#fff;--mut:#98989f;--line:rgba(84,84,88,.55);--tint:#0a84ff;--gold:#f2cf6b;--bar:rgba(22,22,24,.78);--fill:rgba(120,120,128,.24);--sh:0 8px 30px rgba(0,0,0,.5)}}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 -apple-system,BlinkMacSystemFont,'SF Pro Text','SF Pro Display',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-main{max-width:720px;margin:0 auto;padding:0 18px 130px}
+main{max-width:720px;margin:0 auto;padding:0 18px calc(170px + env(safe-area-inset-bottom))}
 .top{position:sticky;top:0;z-index:5;margin:0 -18px;padding:calc(10px + env(safe-area-inset-top)) 18px 10px;display:flex;justify-content:center;align-items:center;background:var(--bar);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-bottom:.5px solid var(--line)}
 .brand{font-weight:600;font-size:17px}#adm{position:absolute;right:14px;padding:6px 12px;min-height:34px}
 h1{font-size:clamp(32px,8vw,40px);line-height:1.1;font-weight:700;letter-spacing:-.03em;margin:22px 0 6px}h2{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:32px 0 10px}
@@ -25,7 +25,7 @@ label.sl{display:grid;grid-template-columns:104px 1fr 16px;gap:8px;align-items:c
 .dots button{padding:0;width:36px;min-height:36px;border-radius:50%;margin-left:4px}.row{display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:.5px solid var(--line)}
 .res{position:relative;display:flex;gap:12px;align-items:center;padding:8px 14px;border-radius:14px;margin-bottom:6px;overflow:hidden;background:var(--card)}
 .res i{position:absolute;inset:0 auto 0 0;background:var(--bar2)}.res>*{position:relative}.res .e{font-size:26px;margin:0}.res.out{opacity:.4}.res small{margin-left:auto;color:var(--mut);font-size:14px}
-.sticky{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--bar);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-top:.5px solid var(--line);display:flex;justify-content:center;gap:14px;align-items:center}
+.sticky{position:fixed;left:0;right:0;bottom:0;z-index:40;isolation:isolate;padding:12px 18px calc(12px + env(safe-area-inset-bottom));background:var(--bar);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);border-top:.5px solid var(--line);display:flex;justify-content:center;gap:14px;align-items:center}
 .go{background:var(--tint);color:#fff;border-radius:14px;min-height:50px;font-size:17px;min-width:230px}
 .win{text-align:center;padding:40px 0}.win .crown{font-size:140px;line-height:1;display:inline-block;padding:30px 42px;border-radius:50%;background:var(--card);box-shadow:0 0 0 2px var(--gold),0 20px 80px rgba(200,160,60,.35);animation:pop 1.1s cubic-bezier(.2,.9,.2,1) both}
 @keyframes pop{from{transform:scale(.4);opacity:0}}@media(prefers-reduced-motion:reduce){.win .crown,.card{animation:none;transition:none}}
@@ -405,6 +405,29 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 #deck>.card:last-child{pointer-events:auto;}
 /* Only the immediately upcoming card has a subtle scale-up reveal. */
 #deck>.card.is-next:not(.is-flying){transform:scale(.965);transform-origin:50% 50%;}
+
+/* Fourth-stage context messages: live, readable message cards rather than screenshot-like chat frames. */
+.fourth-instruction{display:grid;gap:5px;margin:12px 0 16px;padding:12px 14px;border-left:3px solid var(--tint);background:var(--fill);}
+.fourth-instruction b{font-size:14px;line-height:1.35;color:var(--ink)}
+.fourth-instruction span{font-size:12px;line-height:1.4;color:var(--mut)}
+.tgw{display:block;margin:14px 0 10px;padding:0;background:transparent;border-radius:0;animation:posterIn .42s both;animation-delay:calc(var(--i,0)*55ms)}
+.bub{position:relative;display:flex;flex-direction:column;box-sizing:border-box;width:min(100%,620px);max-width:100%;min-height:132px;margin:0;padding:19px 20px 14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px 20px 20px 6px;box-shadow:0 7px 22px rgba(0,0,0,.07);font-size:18px;line-height:1.5;text-align:left;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:border-color .18s,box-shadow .18s}
+.bub::before{content:'';position:absolute;left:-1px;bottom:-1px;width:13px;height:15px;background:var(--card);clip-path:polygon(100% 0,100% 100%,0 100%);filter:drop-shadow(-1px 1px 0 var(--line))}
+.bub:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.message-label{font-size:9px;line-height:1.2;font-weight:900;letter-spacing:.17em;color:var(--tint);text-transform:uppercase;margin-bottom:10px}
+.message-copy{font-size:clamp(18px,4.6vw,22px);font-weight:500;line-height:1.42;letter-spacing:-.015em;overflow-wrap:anywhere;white-space:pre-wrap}
+.message-footer{display:flex;align-items:center;justify-content:flex-end;min-height:38px;margin-top:14px}
+.message-reaction-slot{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:42px;height:36px;padding:3px 11px;border:1px solid color-mix(in srgb,var(--tint) 24%,transparent);border-radius:999px;background:color-mix(in srgb,var(--tint) 11%,var(--card));color:var(--ink);font-size:23px;line-height:1;vertical-align:middle;}
+.message-reaction-slot.is-empty{min-width:76px;border-style:dashed;background:var(--fill);color:var(--mut)}
+.message-reaction-empty{font-size:8px;font-weight:900;letter-spacing:.13em}
+.message-reaction-slot.reaction-pop{animation:messageReactionPop .42s cubic-bezier(.16,.88,.25,1.22) both}
+@keyframes messageReactionPop{0%{opacity:0;transform:translateY(5px) scale(.5)}65%{opacity:1;transform:translateY(-2px) scale(1.12)}100%{opacity:1;transform:translateY(0) scale(1)}}
+.message-reaction-slot tgs-player{display:block;width:29px;height:29px;pointer-events:none}
+.message-reaction-fallback{display:inline-block;line-height:1}
+@media(prefers-color-scheme:dark){.bub{background:#171717;color:#fff;border-color:#494949}.bub::before{background:#171717}.message-reaction-slot{background:rgba(224,106,85,.17);border-color:rgba(224,106,85,.36)}.message-reaction-slot.is-empty{background:rgba(255,255,255,.05)}}
+@media(max-width:520px){.bub{min-height:124px;padding:17px 17px 13px;border-radius:18px 18px 18px 6px}.message-copy{font-size:19px}.fourth-instruction{padding:11px 12px}}
+@media(prefers-reduced-motion:reduce){.message-reaction-slot.reaction-pop,.tgw{animation:none!important}}
+
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
@@ -437,6 +460,8 @@ loc=t=>t?new Date(Date.parse(t)-new Date().getTimezoneOffset()*6e4).toISOString(
 let db,user,uid=null,canW=true,cfg={starts:[],msgs:MSG,plannedPage:{}},balO={},balT={},D={},last='',awardDraft={},awardDraftUid=null;Object.defineProperty(window,'bal',{get:()=>cfg.official?balO:balT});
 const QT='Все назвали этот эмодзи «сомневаюсь»: он прошёл дальше, но остаётся под вопросом.',myName=()=>{try{return(bal[uid]||{}).n||window.currentDisplayName||localStorage.getItem('nm')||''}catch{return(bal[uid]||{}).n||window.currentDisplayName||''}},ttl=()=>cfg.title||'Последний нейтрал',e=i=>CANDS[i],toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2400)};
 const V=k=>Object.values(bal).map(x=>x['b'+k]).filter(Boolean);
+// Local-only preview state for the Fourth stage: it never changes the ballot or Supabase data.
+const fourthMessageReactionState=new Map(),fourthMessageReactionKey=(mi,P)=>`${cfg.official?'official':'test'}:${uid||'guest'}:${P.join('-')}:${mi}`;
 const DEFAULT_PLAN={eyebrow:'THE INTERMISSION · WINTER FILE',title:'Следующая глава уже назначена.',body:'Текущий этап завершён для вас. Архив остаётся открыт, а следующая часть турнира начнётся строго по расписанию.',note:'Сохраняйте спокойствие. Решение уже близко.'};
 const waitKey=()=>`last-neutral-wait-${cfg.official?'official':'test'}-${uid||'guest'}`;
 function savedWait(){try{const v=localStorage.getItem(waitKey());return v==null?null:+v}catch{return null}}
@@ -480,7 +505,7 @@ function form(s,P,all){
  if(s==1){const v0=V(0);return`<div class=grid>${P.map(i=>{const a=v0.map(x=>x[i]||'doubt'),c=t=>a.filter(z=>z==t).length,pv=Math.round(avg(a.map(z=>z=='pass'?1:z=='doubt'?.5:0))*100);return`<div class=tile><span class=e>${e(i)}</span><div class=pbar><i style="width:${pv}%"></i></div><p style="margin:6px 0 10px;font-size:13px">${pv}% проходимости · ${c('pass')} Ок · ${c('doubt')} ? · ${c('no')} Нет</p><div class=seg>${bt(i,'keep','🕊 Помиловать')}${bt(i,'drop','⚰️ Не миловать')}</div></div>`}).join('')}</div>`}
  if(s==2){const m=omode(P.length),cr=m=='B'?[0,2]:[0,1,2,3],G=groups(P,gsz(P.length)),ag=Math.min(activeG,G.length-1),list=all?P:G[ag];return gtabs(G.length,ag,G,all,'Группа')+list.map(i=>`<div class="tile ot"><span class=e>${e(i)}</span>`+(m=='A'?`<div class=dots>${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}" data-v=${v} class="${D[i]>=v?'on':''}">${v}</button>`).join('')}</div>`:`<div class=ctl>${cr.map((cj,j)=>{const v=(D[i]||[])[j]??0;return`<label class=sl2><small title="${CRD[cj]}">${CR[cj]} <span aria-hidden="true">ⓘ</span></small><input type=range min=0 max=5 value=${v} data-k="${i}" data-j=${j} data-n=${cr.length}><output>${v}</output></label>`}).join('')}</div>`)+`</div>`).join('')+gnext(G.length,ag,all,'Группа')}
  if(s==3){const RD=rounds(P),ag=Math.min(activeG,RD.length-1),list=all?RD.flat():RD[ag];let h=gtabs(RD.length,ag,RD.map(rd=>rd.map(([a,b])=>a+'-'+b)),all,'Раунд');list.forEach(([a,b])=>{const k=a+'-'+b,t=i=>`<div class="tile ${D[k]==i?'on':''}" data-k="${k}" data-v="${i}"><span class=e>${e(i)}</span></div>`;h+=`<div class=duel>${t(a)}<span class=vs>против</span>${t(b)}<div class=none>${bt(k,'both','Оба хорошие')}${bt(k,'none','Оба плохие')}</div></div>`});return h+gnext(RD.length,ag,all,'Раунд')}
- if(s==4)return cfg.msgs.map((m,mi)=>`<div class=tgw style="--i:${mi}"><div class=bub><span class=who>Друг</span>${esc(m)}<span class=tm>12:${String(10+mi*3).padStart(2,'0')}</span></div><div class=rxs>${P.map(i=>`<span class=rx>${e(i)}</span>`).join('')}</div></div>`+P.map((i,pi)=>`<div class=row style="--i:${mi*P.length+pi}"><span class=e style="margin:0;font-size:32px">${e(i)}</span><span class=dots style="margin-left:auto">${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}|${mi}" data-v=${v} class="${D[i+'|'+mi]>=v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')).join('');
+ if(s==4)return `<div class=fourth-instruction><b>Нажмите дважды на сообщение, чтобы посмотреть, как выглядит реакция.</b><span>Каждое следующее двойное нажатие покажет следующий эмодзи.</span></div>`+cfg.msgs.map((m,mi)=>{const key=fourthMessageReactionKey(mi,P),ri=fourthMessageReactionState.get(key),chosen=Number.isInteger(ri)?P[ri]:null,reaction=chosen!=null?`<span class="message-reaction-slot has-reaction" data-message-reaction="${mi}" data-emoji="${esc(e(chosen))}" aria-label="Реакция ${esc(e(chosen))}">${e(chosen)}</span>`:`<span class="message-reaction-slot is-empty" data-message-reaction="${mi}" aria-label="Реакция появится после двойного нажатия"><span class=message-reaction-empty>РЕАКЦИЯ</span></span>`;return `<div class=tgw style="--i:${mi}"><div class=bub data-message-preview="${mi}" data-preview-key="${esc(key)}" data-reaction-values="${P.join(',')}" role=button tabindex=0 aria-label="Дважды нажмите, чтобы посмотреть следующую реакцию"><div class=message-label>СООБЩЕНИЕ ${String(mi+1).padStart(2,'0')}</div><div class=message-copy>${esc(m)}</div><div class=message-footer>${reaction}</div></div></div>`+P.map((i,pi)=>`<div class=row style="--i:${mi*P.length+pi}"><span class=e style="margin:0;font-size:32px">${e(i)}</span><span class=dots style="margin-left:auto">${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}|${mi}" data-v=${v} class="${D[i+'|'+mi]>=v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}).join('');
  return`<p style="margin-top:0">Оцените обоих финалистов по семи критериям от 1 до 10. У критериев разный вес: чем он выше, тем сильнее влияет на итог из 100.</p>`+FC.map(([n,wt,d],ci)=>`<div class=tile style="margin-bottom:12px"><b>${n}</b> <span class=chip>вес ${wt}%</span><p style="margin:2px 0 8px;font-size:13px">${d}</p>${P.map(i=>{const v=D[i+'|'+ci]??5;return`<label class=sl style="grid-template-columns:44px 1fr 24px"><span style="font-size:28px">${e(i)}</span><input type=range min=1 max=10 value=${v} data-k="${i}|${ci}" data-fin=1><output>${v}</output></label>`}).join('')}</div>`).join('')+`<div class=tile><b>Голос сердца</b><p style="margin:2px 0 8px;font-size:13px">Решает только при равенстве очков.</p><div class=seg>${P.map(i=>bt('v',i,`<span style="font-size:28px">${e(i)}</span>`)).join('')}</div></div>`}
 let hist=[],curP=[],busy=false;
 const deckHTML=()=>`<div id=deck></div><div class=acts><button class="rb un" data-act=undo aria-label="Отменить">↶</button><button class="rb no" data-act=no aria-label="Нет">✕</button><button class="rb dbt" data-act=doubt aria-label="Сомневаюсь">?</button><button class="rb ok" data-act=pass aria-label="Пусть проходит">✓</button></div><p class=hint>Влево — нет, вверх — сомневаюсь, вправо — пусть проходит.</p><div id=cats></div>`;
@@ -818,7 +843,7 @@ function draw(){const[s,c]=eff(),{R,T,w}=c,P=R[s]||[];let h='';
   h+=stageRecapHTML(s,c);h+=(c.dq.length&&s>1?'<p>🟡 Жёлтый «?» у эмодзи, которых все назвали сомнительными: они прошли, но под вопросом.</p>':'')+`<p>${stageCopyValue(s).body+(s==2?' '+OTXT[omode(P.length)](P.length)+(P.length>12?' Список разбит на группы, одинаковые для всех: оценивайте их по очереди вкладками.':''):s==3?' Дуэли идут раундами по 4 пары, переключайте раунды вкладками.':'')}</p>${unlocked?stageCopyToolsHTML(s):''}${s==0||!myName()?`<div class=bar><input id=myname placeholder="Ваше имя" maxlength=30 value="${myName().replace(/"/g,'')}" style="flex:1"></div>`:''}${s==0?favBar():''}${(()=>{const x=s==2?c.rz[0]:s==3?c.rz[2]:s==4?c.rz[3]:null;return x!=null?`<p>🕊 Воскрешён: ${e(x)}. Он добавлен в этот этап, оцените его тоже.</p>`:''})()}${rkOf(s,c)!=null?rzBar(rkOf(s,c),c):''}${s===5?awardVotingHTML(c):''}<div class=bar><span style="color:var(--mut);font-size:14px">${cfg.official?'Закрывается: '+fmt(cfg.starts?.[s+1])+'.':'Этап переключает организатор.'} Проголосовали (${V(s).length}): ${Object.values(bal).filter(x=>x['b'+s]).map(x=>x.n||'без имени').join(', ')||'пока никто'}.${sent?' Ваш бюллетень принят, его можно менять до закрытия.':''}</span></div>${ro?'<p>Для голосования войдите в подтверждённый аккаунт. При первом входе вы автоматически добавитесь в турнир под именем из регистрации.</p>':''}${form(s,P)}
   <dialog class=sheet id=sheet><div class=sh-h><h2 style="margin:0">Ваш бюллетень</h2><p id=smiss style="margin:4px 0 0"></p><p style="margin:2px 0 0">Всё можно поправить кнопками, потом подтвердите.</p></div><div id=sbody></div><div class=sh-f><button id=back>Назад</button><button class=go id=conf>Подтвердить и отправить</button></div></dialog>
   <div class=sticky><span id=cnt style="color:var(--mut);font-size:14px"></span><button class=go id=ok ${ro?'disabled':''}>Проверить и отправить</button></div>`}
- const done=view?0:(waiting?Math.min(s+1,6):Math.min(s,6));for(let k=done-1;k>=0;k--){if(k==1&&!R[1].length)continue;const rows=T[k].slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]),qualified=rows.filter(x=>x[2]).length;h+=`<details class=result-fold><summary><span><small>АРХИВ · ЭТАП 0${k+1}</small><b>Итоги: ${N[k]}</b></span><strong>${qualified}/${rows.length} прошли <i>⌄</i></strong></summary><div class=result-infographic><div class=infographic-head><span>RESULTS / ${String(k+1).padStart(2,'0')}</span><b>${rows.length} КАНДИДАТОВ</b></div>${rows.map(([i,l,a,f],j)=>`<div class="res ${a?'':'out'}" style="--i:${rows.length-1-j}"><i style="width:${Math.max(3,f*100)}%"></i><span class=rank-tag>${String(j+1).padStart(2,'0')}</span><span class=e>${e(i)}</span><span class=result-name>${esc(l)}</span><small>${k===0&&R[1].includes(i)?'РАССМОТРЕНИЕ':a?'ДАЛЬШЕ':'ВЫБЫЛ'}</small></div>`).join('')}</div></details>`}
+ const done=view?0:(waiting?Math.min(s+1,6):Math.min(s,6));for(let k=0;k<done;k++){if(k==1&&!R[1].length)continue;const rows=T[k].slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]),qualified=rows.filter(x=>x[2]).length;h+=`<details class=result-fold><summary><span><small>АРХИВ · ЭТАП 0${k+1}</small><b>Итоги: ${N[k]}</b></span><strong>${qualified}/${rows.length} прошли <i>⌄</i></strong></summary><div class=result-infographic><div class=infographic-head><span>RESULTS / ${String(k+1).padStart(2,'0')}</span><b>${rows.length} КАНДИДАТОВ</b></div>${rows.map(([i,l,a,f],j)=>`<div class="res ${a?'':'out'}" style="--i:${j}"><i style="width:${Math.max(3,f*100)}%"></i><span class=rank-tag>${String(j+1).padStart(2,'0')}</span><span class=e>${e(i)}</span><span class=result-name>${esc(l)}</span><small>${k===0&&R[1].includes(i)?'РАССМОТРЕНИЕ':a?'ДАЛЬШЕ':'ВЫБЫЛ'}</small></div>`).join('')}</div></details>`}
  $('#app').innerHTML=h;{const dqs=new Set((c.dq||[]).map(e));$('#app').querySelectorAll('.tile,.res,.row,.crown').forEach(x=>{if(dqs.has((x.querySelector('.e')||x).textContent.trim())){x.classList.add('q');x.insertAdjacentHTML('beforeend','<span class=qb tabindex=0 title="'+QT+'">?</span>')}})}
  $('#brand').textContent=ttl();document.title=ttl();count();updatePlanClock();if(s==0&&!waiting&&!view)initDeck(P);
  if((s==2||s==3)&&!view&&!waiting){const ak=(cfg.official?'o':'t')+s;if(!played[ak]){played[ak]=1;try{playShuffle(P,s==3?'duel':'sel',s==3?rounds(P)[0]:groups(P,gsz(P.length)))}catch{}}}
@@ -1071,6 +1096,46 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
   }catch(err){console.warn('TGS animation unavailable:',err);if(opened&&id===token)status.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ TGS-ПЛЕЕР. НУЖЕН ИНТЕРНЕТ.'}
  }
  function cancel(){if(timer){clearTimeout(timer);timer=null}}
+ function playFourthReaction(bubble){
+  const values=(bubble.dataset.reactionValues||'').split(',').map(Number).filter(Number.isInteger);
+  if(!values.length)return;
+  const key=bubble.dataset.previewKey||('message:'+bubble.dataset.messagePreview);
+  const current=fourthMessageReactionState.has(key)?fourthMessageReactionState.get(key):-1;
+  const next=(current+1)%values.length;
+  fourthMessageReactionState.set(key,next);
+  const value=CANDS[values[next]],slot=bubble.querySelector('.message-reaction-slot');
+  if(!slot||!value)return;
+  const revision=String(Number(slot.dataset.revision||0)+1);
+  slot.dataset.revision=revision;slot.dataset.emoji=value;slot.classList.remove('is-empty');slot.classList.add('has-reaction');
+  slot.setAttribute('aria-label','Реакция '+value);slot.replaceChildren();
+  const fallback=document.createElement('span');fallback.className='message-reaction-fallback';fallback.textContent=value;slot.appendChild(fallback);
+  slot.classList.remove('reaction-pop');void slot.offsetWidth;slot.classList.add('reaction-pop');
+  const path=TGS_ASSETS[value];if(!path)return;
+  // TGS Player's loop property defaults to false. With autoplay and no loop attribute,
+  // the Telegram reaction plays once and stays on its final frame.
+  loadTgsPlayer().then(()=>{
+   if(!slot.isConnected||slot.dataset.revision!==revision)return;
+   const player=document.createElement('tgs-player');player.setAttribute('autoplay','');player.setAttribute('mode','normal');player.setAttribute('speed','0.78');player.setAttribute('src',TGS_BASE+path);player.setAttribute('aria-label','Анимация реакции '+value);
+   player.addEventListener('ready',()=>{if(slot.dataset.revision===revision)fallback.hidden=true},{once:true});
+   player.addEventListener('error',()=>{player.remove();if(slot.dataset.revision===revision)fallback.hidden=false},{once:true});
+   slot.appendChild(player);
+  }).catch(err=>console.warn('Could not play the Fourth-stage reaction:',err));
+ }
+ let lastMessageTap=null;
+ document.addEventListener('pointerup',ev=>{
+  const bubble=ev.target.closest?.('[data-message-preview]');if(!bubble){lastMessageTap=null;return}
+  const now=performance.now(),key=bubble.dataset.previewKey||bubble.dataset.messagePreview;
+  const previous=lastMessageTap;
+  const isDouble=previous&&previous.key===key&&(now-previous.time)<=420&&Math.hypot(ev.clientX-previous.x,ev.clientY-previous.y)<=52;
+  if(isDouble){lastMessageTap=null;ev.preventDefault();playFourthReaction(bubble)}
+  else lastMessageTap={key,time:now,x:ev.clientX,y:ev.clientY};
+ },true);
+ document.addEventListener('pointercancel',()=>{lastMessageTap=null},{passive:true});
+ document.addEventListener('keydown',ev=>{
+  const bubble=ev.target.closest?.('[data-message-preview]');
+  if(!bubble||ev.repeat||!['Enter',' '].includes(ev.key))return;
+  ev.preventDefault();playFourthReaction(bubble);
+ });
  document.addEventListener('pointerdown',ev=>{
   if(host.classList.contains('show'))return;
   const el=ev.target.closest('.e,.rx,.sq:not(.more),.crown,.fv,.award-vote-preview');if(!el)return;
