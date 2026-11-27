@@ -475,6 +475,82 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 .route-pending .route-help-trigger{--route-color:var(--mut);color:var(--mut);border-color:var(--mut)}.route-pending .route-help-text{color:var(--ink);border-color:var(--mut)}
 
 
+
+
+/* FINAL MICRO-ALIGNMENT: keep the help marker fixed while its note opens beside it. */
+#app .tile.ot .route-help{
+  position:absolute!important;
+  top:6px!important;
+  right:7px!important;
+  display:block!important;
+  width:21px!important;
+  height:21px!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+  pointer-events:none!important;
+  overflow:visible!important;
+}
+#app .tile.ot .route-help-trigger{
+  position:absolute!important;
+  top:0!important;
+  right:0!important;
+  z-index:2!important;
+  display:grid!important;
+  place-items:center!important;
+  width:21px!important;
+  height:21px!important;
+  min-width:21px!important;
+  min-height:21px!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+  transform:none!important;
+}
+#app .tile.ot .route-help-text{
+  position:absolute!important;
+  top:50%!important;
+  right:26px!important;
+  z-index:1!important;
+  display:block!important;
+  width:max-content!important;
+  max-width:min(185px,calc(100vw - 115px))!important;
+  margin:0!important;
+  padding:5px 8px!important;
+  transform:translateY(-50%)!important;
+  pointer-events:none!important;
+  line-height:1.28!important;
+  font-size:10px!important;
+  overflow-wrap:anywhere!important;
+  box-sizing:border-box!important;
+}
+
+/* Center the 1–5 rating numerals precisely in their circular controls. */
+#app .dots{
+  display:inline-flex;
+  align-items:center!important;
+  justify-content:center;
+  gap:6px;
+  vertical-align:middle;
+  line-height:1;
+}
+#app .dots button{
+  display:grid!important;
+  place-items:center!important;
+  box-sizing:border-box!important;
+  width:36px!important;
+  height:36px!important;
+  min-width:36px!important;
+  min-height:36px!important;
+  flex:0 0 36px!important;
+  margin:0!important;
+  padding:0!important;
+  line-height:1!important;
+  text-align:center!important;
+  vertical-align:middle!important;
+  font-variant-numeric:tabular-nums;
+}
+
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
