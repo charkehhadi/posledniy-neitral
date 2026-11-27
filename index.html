@@ -364,6 +364,22 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 #deck>.card::before{display:none!important;content:none!important}
 @media(max-width:520px){#deck>.card .e{font-size:138px!important}#deck>.card .e>tgs-player.tgs-static{width:138px!important;height:138px!important;min-width:138px!important;min-height:138px!important;max-width:138px!important;max-height:138px!important}}
 
+
+/* FINAL DECK BEHAVIOUR: a fixed, corner-aligned stack.
+   Rear cards never animate when their depth changes; only the swiped top card flies away. */
+#deck>.card{
+  transition:none!important;
+  animation:none!important;
+  transform-origin:top left;
+}
+#deck>.card:not(.is-flying){
+  /* Keep the same small corner-to-corner offset for every depth. */
+  transform:translate3d(calc(var(--d,0)*10px),calc(var(--d,0)*10px),0);
+}
+#deck>.card.is-pressed:not(.is-flying){
+  transform:translate3d(calc(var(--d,0)*10px),calc(var(--d,0)*10px - 10px),0);
+}
+
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
