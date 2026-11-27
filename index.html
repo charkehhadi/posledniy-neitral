@@ -472,7 +472,9 @@ function renderDeck(){
  const left=curP.filter(i=>D[i]==null);
  if(!left.length){const c=v=>curP.filter(i=>D[i]==v).length;el.innerHTML=`<div class=done><span class=e>✅</span><b>Все ${curP.length} разобраны</b><span>Нет: ${c('no')} · Сомневаюсь: ${c('doubt')} · Ок: ${c('pass')}</span><span>Изменить выбор можно во вкладках ниже.</span><button type=button data-act=redo style="margin-top:10px">Пройти заново</button></div>`;return}
  const n=curP.length-left.length+1,visible=left.slice(0,3),ordered=visible.slice().reverse();
+ const hadStack=!!el.querySelector(':scope > .card');
  const keep=new Set(visible.map(String));
+ const enteringCards=[];
  // Keep the three visible card nodes alive. This prevents TGS stickers from being
  // torn down and reloaded on every vote, which caused the brief double-image flicker.
  el.querySelectorAll(':scope > .card').forEach(card=>{if(!keep.has(card.dataset.i))card.remove()});
@@ -482,15 +484,25 @@ function renderDeck(){
   if(!card){
    card=document.createElement('div');card.className='card';card.dataset.i=String(i);
    card.innerHTML=`<i class="lb no">Нет</i><i class="lb ok">Ок</i><i class="lb dbt">Сомневаюсь</i><span class=e data-emoji="${e(i)}">${e(i)}</span><small class=counter>${n+visible.indexOf(i)} из ${curP.length}</small>`;
+   // Only the newly introduced third card animates. Existing cards keep their exact
+   // positions, and the incoming card glides into its corner-aligned slot without
+   // scaling, rotating, fading the sticker, or moving the other cards.
+   if(hadStack && depth===2)enteringCards.push({card,depth});
   }
   card.style.setProperty('--d',String(depth));
   // Each visible card carries its own position: current, next, and next-after-next.
   const ordinal=`${n+visible.indexOf(i)} из ${curP.length}`;
   const counter=card.querySelector('.counter');
   if(counter)counter.textContent=ordinal;
-  // Reordering and changing --d uses the card's native transform transition.
-  // Do not fade the promoted card: that briefly exposed the third card underneath.
   el.appendChild(card);
+ });
+ // Animate after insertion so the browser has a stable final layout to resolve.
+ enteringCards.forEach(({card,depth})=>{
+  const offset=depth*10;
+  card.animate([
+   {transform:`translate3d(${offset}px,${offset+22}px,0)`,opacity:.18},
+   {transform:`translate3d(${offset}px,${offset}px,0)`,opacity:1}
+  ],{duration:480,easing:'cubic-bezier(.22,.72,.18,1)',fill:'none'});
  });
  const t=el.lastElementChild;
  let x0=0,y0=0,dx=0,dy=0,dr=false,activePointerId=null,holdTimer=null,swipeStarted=false;
