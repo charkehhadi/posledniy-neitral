@@ -32,11 +32,11 @@ label.sl{display:grid;grid-template-columns:104px 1fr 16px;gap:8px;align-items:c
 dialog{max-width:620px;width:calc(100% - 24px);background:var(--card);color:var(--ink);border:0;border-radius:26px;padding:22px;box-shadow:var(--sh)}dialog::backdrop{background:rgba(0,0,0,.45);backdrop-filter:blur(6px)}
 dialog label{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0;font-size:15px}dialog textarea{width:100%;min-height:90px;font-size:13px}dialog h3{font-size:15px;font-weight:600;margin:18px 0 6px;color:var(--mut)}
 #toast{position:fixed;top:calc(58px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-10px);background:rgba(40,40,44,.9);color:#fff;padding:10px 20px;border-radius:99px;font-size:15px;opacity:0;transition:.3s;pointer-events:none;backdrop-filter:blur(12px);z-index:9}#toast.show{opacity:1;transform:translate(-50%,0)}
-#deck{position:relative;height:min(430px,58vh);max-width:330px;margin:14px auto 18px;touch-action:none;perspective:1200px;isolation:isolate}
-.card{position:absolute;inset:0;border-radius:30px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;transform:translate3d(0,calc(var(--d)*14px),0) scale(calc(1 - var(--d)*.05));transform-origin:50% 54%;will-change:transform,opacity;backface-visibility:hidden;transition:transform .28s cubic-bezier(.2,.78,.2,1),box-shadow .22s ease}
+#deck{position:relative;height:min(430px,58vh);max-width:330px;margin:14px auto 18px;touch-action:none;perspective:none;isolation:isolate}
+.card{position:absolute;inset:0;border-radius:30px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;transform:translate3d(0,calc(var(--d)*14px),0);transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden;transition:transform .28s cubic-bezier(.2,.78,.2,1),box-shadow .22s ease}
 .card .e{font-size:138px;margin:0;line-height:1.04;display:grid;place-items:center;min-height:1.08em}.card small{color:var(--mut);font-size:14px}
 @media(hover:hover){.card:not(.is-flying):hover{box-shadow:0 14px 32px rgba(0,0,0,.14),var(--sh)}}
-.card.is-pressed:not(.is-flying){transform:translate3d(0,-10px,28px) scale(1.045)!important;box-shadow:0 24px 54px rgba(0,0,0,.24),0 0 0 1px var(--gold);cursor:grabbing;transition:transform .22s cubic-bezier(.18,.82,.22,1),box-shadow .22s ease}
+.card.is-pressed:not(.is-flying){transform:translate3d(0,-10px,0)!important;box-shadow:0 24px 54px rgba(0,0,0,.24),0 0 0 1px var(--gold);cursor:grabbing;transition:transform .22s cubic-bezier(.18,.82,.22,1),box-shadow .22s ease}
 .lb{position:absolute;top:26px;padding:4px 14px;border-radius:12px;border:3px solid;font-weight:700;font-size:22px;opacity:0;pointer-events:none;will-change:transform,opacity}
 .lb.no{right:22px;color:#ff453a;transform:rotate(12deg)}.lb.ok{left:22px;color:#30d158;transform:rotate(-12deg)}.lb.dbt{top:auto;bottom:28px;color:#ff9f0a}
 .card[data-dir=no] .lb.no,.card[data-dir=pass] .lb.ok,.card[data-dir=doubt] .lb.dbt{opacity:var(--p,1)}
@@ -271,7 +271,7 @@ tgs-player.tgs-static{display:inline-block!important;width:1.12em!important;heig
 /* Card polish: slightly larger Telegram sticker, optical centering, and a refined moving verdict stamp. */
 #deck .card{overflow:visible;will-change:transform,opacity;touch-action:none;overscroll-behavior:contain;cursor:grab}
 #deck .card:active{cursor:grabbing}
-#deck .card .e{width:100%;min-height:174px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:148px;line-height:1;margin:0 0 2px;transform:translateY(-3px);}
+#deck .card .e{width:100%;min-height:174px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:148px;line-height:1;margin:0 0 2px;transform:none;}
 #deck .card .e>tgs-player.tgs-static{width:1.13em!important;height:1.13em!important;max-width:1.13em!important;max-height:1.13em!important;vertical-align:middle!important;}
 #deck .card .e>.tgs-native-fallback{font-size:1em;line-height:1;}
 #deck .card small{font-size:13px;letter-spacing:.13em;text-transform:uppercase;}
@@ -322,7 +322,7 @@ tgs-player.tgs-static{display:inline-block!important;width:1.12em!important;heig
 /* WINTER FILE polish: restrained depth, a quiet vermilion/gold signature, and stable picker taps. */
 body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(--gold) 8%,transparent),transparent 48%)}
 #deck>.card{border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);background:linear-gradient(155deg,color-mix(in srgb,var(--card) 97%,var(--gold) 3%),var(--card) 62%)}
-#deck>.card::before{content:'';position:absolute;top:15px;left:20px;right:20px;height:2px;background:linear-gradient(90deg,transparent,var(--tint),var(--gold),transparent);opacity:.46;pointer-events:none}
+#deck>.card::before{display:none!important;content:none!important}
 /* The next card rises from its stacked offset using the native transform transition. */
 #fdlg{border:1px solid var(--ink);box-shadow:8px 8px 0 color-mix(in srgb,var(--tint) 28%,transparent),var(--sh)}
 #fdlg .fav-dialog-form>h3{font:700 clamp(20px,5vw,25px)/1.1 Georgia,serif;letter-spacing:-.02em;text-transform:uppercase;color:var(--ink);margin:3px 0 10px}
@@ -332,6 +332,44 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 #fdlg #f_grid .fv:active{transform:none!important}
 #fdlg #f_grid .fv.on{border-color:var(--gold)!important;box-shadow:0 0 0 2px var(--gold),3px 3px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
 #fdlg .fav-actions{background:var(--card)}
+
+/* CONSISTENT CARD DECK: same scale, same emoji slot, same counter baseline on every candidate. */
+#deck>.card{
+  transform:translate3d(0,calc(var(--d,0)*14px),0);
+  transition:transform .26s ease,box-shadow .22s ease;
+  transform-origin:50% 50%;
+  perspective:none;
+}
+#deck>.card.is-pressed:not(.is-flying){
+  transform:translate3d(0,calc(var(--d,0)*14px - 10px),0);
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+#deck>.card .e{
+  position:absolute!important;
+  left:0!important;right:0!important;top:calc(50% - 98px)!important;
+  width:100%!important;height:174px!important;min-height:174px!important;
+  margin:0!important;padding:0!important;
+  display:grid!important;place-items:center!important;
+  text-align:center!important;line-height:1!important;
+  font-size:148px!important;transform:none!important;
+}
+#deck>.card .e>.tgs-native-fallback{display:block!important;font-size:1em!important;line-height:1!important}
+#deck>.card .e>tgs-player.tgs-static{
+  display:block!important;width:148px!important;height:148px!important;
+  min-width:148px!important;min-height:148px!important;max-width:148px!important;max-height:148px!important;
+  margin:0!important;padding:0!important;vertical-align:middle!important;
+}
+#deck>.card .counter{
+  position:absolute!important;left:0!important;right:0!important;top:calc(50% + 82px)!important;
+  height:18px!important;line-height:18px!important;margin:0!important;padding:0!important;
+  text-align:center!important;font-size:13px!important;letter-spacing:.13em!important;
+}
+#deck>.card .stack-count{
+  left:0!important;right:0!important;bottom:0!important;height:14px!important;line-height:14px!important;
+  font-size:10px!important;letter-spacing:.10em!important;
+}
+#deck>.card::before{display:none!important;content:none!important}
+@media(max-width:520px){#deck>.card .e{font-size:138px!important}#deck>.card .e>tgs-player.tgs-static{width:138px!important;height:138px!important;min-width:138px!important;min-height:138px!important;max-width:138px!important;max-height:138px!important}}
 
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
@@ -470,7 +508,7 @@ function renderDeck(){
   if(!swipeStarted&&Math.hypot(dx,dy)>4){swipeStarted=true;clearHold();t.classList.remove('is-pressed')}
   if(!swipeStarted)return;
   t.style.transition='none';
-  t.style.transform=`translate3d(${dx}px,${dy}px,0) rotate(${Math.max(-18,Math.min(18,dx/22))}deg) scale(1.015)`;
+  t.style.transform=`translate3d(${dx}px,${dy}px,0) rotate(${Math.max(-18,Math.min(18,dx/22))}deg)`;
   const dir=dy<-48&&Math.abs(dx)<Math.abs(dy)?'doubt':dx>28?'pass':dx<-28?'no':'';
   if(dir)t.dataset.dir=dir;else t.dataset.dir='';
   const progress=Math.min(1,Math.max(Math.abs(dx),Math.max(0,-dy))/125);
@@ -496,7 +534,7 @@ function fly(c,v){
  const from=getComputedStyle(c).transform;
  const distanceX=Math.max(window.innerWidth*1.25, c.getBoundingClientRect().width*2.2);
  const distanceY=Math.max(window.innerHeight*1.25, c.getBoundingClientRect().height*2.2);
- const to=v==='no'?`translate3d(-${distanceX}px,18px,0) rotate(-15deg) scale(.965)`:v==='pass'?`translate3d(${distanceX}px,18px,0) rotate(15deg) scale(.965)`:`translate3d(0,-${distanceY}px,0) rotate(4deg) scale(.965)`;
+ const to=v==='no'?`translate3d(-${distanceX}px,18px,0) rotate(-15deg)`:v==='pass'?`translate3d(${distanceX}px,18px,0) rotate(15deg)`:`translate3d(0,-${distanceY}px,0) rotate(4deg)`;
  const duration=v==='doubt'?590:650;
  c.style.transition='none';
  const cardAnimation=c.animate([{transform:from,opacity:1,filter:'blur(0px)',offset:0},{transform:from,opacity:1,filter:'blur(0px)',offset:.68},{transform:to,opacity:0,filter:'blur(1.2px)',offset:1}],{duration,easing:'cubic-bezier(.22,.68,.18,1)',fill:'forwards'});
