@@ -36,7 +36,7 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 .card{position:absolute;inset:0;border-radius:30px;background:var(--card);box-shadow:var(--sh);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;user-select:none;-webkit-user-select:none;touch-action:none;cursor:grab;transform:translate3d(0,calc(var(--d)*14px),0);transform-origin:50% 50%;will-change:transform,opacity;backface-visibility:hidden;transition:transform .28s cubic-bezier(.2,.78,.2,1),box-shadow .22s ease}
 .card .e{font-size:138px;margin:0;line-height:1.04;display:grid;place-items:center;min-height:1.08em}.card small{color:var(--mut);font-size:14px}
 @media(hover:hover){.card:not(.is-flying):hover{box-shadow:0 14px 32px rgba(0,0,0,.14),var(--sh)}}
-.card.is-pressed:not(.is-flying){transform:translate3d(0,-10px,0)!important;box-shadow:0 24px 54px rgba(0,0,0,.24),0 0 0 1px var(--gold);cursor:grabbing;transition:transform .22s cubic-bezier(.18,.82,.22,1),box-shadow .22s ease}
+.card.is-pressed:not(.is-flying){transform:translate3d(0,-10px,0);box-shadow:0 24px 54px rgba(0,0,0,.24),0 0 0 1px var(--gold);cursor:grabbing;transition:transform .22s cubic-bezier(.18,.82,.22,1),box-shadow .22s ease}
 .lb{position:absolute;top:26px;padding:4px 14px;border-radius:12px;border:3px solid;font-weight:700;font-size:22px;opacity:0;pointer-events:none;will-change:transform,opacity}
 .lb.no{right:22px;color:#ff453a;transform:rotate(12deg)}.lb.ok{left:22px;color:#30d158;transform:rotate(-12deg)}.lb.dbt{top:auto;bottom:28px;color:#ff9f0a}
 .card[data-dir=no] .lb.no,.card[data-dir=pass] .lb.ok,.card[data-dir=doubt] .lb.dbt{opacity:var(--p,1)}
@@ -380,6 +380,25 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
   transform:translate3d(0,calc(var(--d,0)*12px - 10px),0);
 }
 
+
+/* EXACT OVERLAP STACK: identical template, identical rectangle, all four corners aligned.
+   No depth offsets, no entrance animation, and no movement of cards behind the active card. */
+#deck>.card{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  box-sizing:border-box;
+  transform:none;
+  transition:box-shadow .22s ease;
+  animation:none;
+  transform-origin:50% 50%;
+  background:var(--card);
+}
+#deck>.card:not(.is-flying){transform:none;}
+#deck>.card.is-pressed:not(.is-flying){transform:none;}
+#deck>.card:not(:last-child){pointer-events:none;}
+#deck>.card:last-child{pointer-events:auto;}
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
@@ -477,14 +496,14 @@ function renderDeck(){
  // the next card is added, so the stack never fans sideways or shifts as a row.
  el.querySelectorAll(':scope > .card').forEach(card=>{if(!keep.has(card.dataset.i))card.remove()});
  ordered.forEach((i,k)=>{
-  const depth=ordered.length-1-k;
   let card=el.querySelector(`:scope > .card[data-i="${i}"]`);
   if(!card){
    card=document.createElement('div');card.className='card';card.dataset.i=String(i);
    card.innerHTML=`<i class="lb no">Нет</i><i class="lb ok">Ок</i><i class="lb dbt">Сомневаюсь</i><span class=e data-emoji="${e(i)}">${e(i)}</span><small class=counter>${n+visible.indexOf(i)} из ${curP.length}</small>`;
   }
-  card.style.setProperty('--d',String(depth));
-  // Each visible card carries its own fixed place in the straight vertical pile.
+  // Every card occupies the exact same rectangle. Only stacking order changes.
+  card.style.zIndex=String(k+1);
+  card.style.removeProperty('--d');
   const ordinal=`${n+visible.indexOf(i)} из ${curP.length}`;
   const counter=card.querySelector('.counter');
   if(counter)counter.textContent=ordinal;
