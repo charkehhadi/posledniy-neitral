@@ -298,15 +298,28 @@ tgs-player.tgs-static{display:inline-block!important;width:1.12em!important;heig
 #authdlg input{width:100%;margin-top:5px}
 #authdlg label{display:block;color:var(--mut);font-size:13px}
 @media(max-width:520px){.brand{font-size:15px}#account{right:56px;padding:5px 8px;font-size:10px}#adm{right:10px;padding:5px 9px}}
+
+/* FIX: keep the stacked deck visually clean — only the active card shows its emoji. */
+#deck>.card{z-index:calc(10 - var(--d,0))}
+#deck>.card:not(:last-child) .e,
+#deck>.card:not(:last-child) small,
+#deck>.card:not(:last-child) .lb{visibility:hidden!important}
+/* FIX: favorite picker has its own scroll area and a persistent confirmation footer. */
+#fdlg{max-height:min(88vh,780px);overflow:hidden}
+#fdlg .fav-dialog-form{display:flex;flex-direction:column;max-height:calc(88vh - 44px);min-height:0}
+#fdlg #f_grid{flex:1 1 auto;min-height:120px;overscroll-behavior:contain;padding:2px 3px 8px}
+#fdlg .fav-actions{position:sticky;bottom:0;z-index:2;display:flex;gap:10px;justify-content:space-between;margin:10px 0 0;padding:12px 0 2px;background:var(--bar);border-top:1px solid var(--line);backdrop-filter:blur(12px)}
+#fdlg .fav-actions button{flex:1;min-width:0}
+#emojiPreview{z-index:2147483000!important}
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
 <h3>Текст отдельной страницы «Запланировано»</h3><label>Надпись сверху<input id="a_plan_eyebrow" maxlength="60"></label><label>Заголовок<input id="a_plan_title" maxlength="100"></label><label>Основной текст<textarea id="a_plan_body" maxlength="500"></textarea></label><label>Нижняя подпись<input id="a_plan_note" maxlength="140"></label><div class="bar"><button type="button" id="a_plan_save">Сохранить текст страницы</button><span id="a_plan_ok" style="color:var(--mut);font-size:13px"></span></div>
 <details open><summary>Что делать</summary><ol><li>Протестируйте: стрелки ← → переключают этапы, «Добавить тестового соперника» голосует за второго игрока, «Сбросить» всё очищает.</li><li>Этап «Рассмотрение» заполнять не нужно: на нём сами участники голосуют по спорным эмодзи, а если спорных нет, он пропускается. Вам нужна только его дата.</li><li>Задайте название и даты, нажмите «Сохранить даты».</li><li>Участники входят по личному email и паролю. Доступ к бюллетеням и админским настройкам контролирует общая база Supabase.</li><li>Когда всё готово, нажмите «Официальный старт». Дальше всё идёт по датам само.</li></ol></details><div id="a_mode"></div><h3>Сообщения для Четвёрки</h3><p style="font-size:13px">По одному в строке. Участники увидят их как сообщения в Telegram и оценят, как под ними смотрится эмодзи.</p><textarea id="a_msgs" style="width:100%;min-height:110px"></textarea><div class="bar"><button type="button" id="a_msave">Сохранить сообщения</button><span id="a_mok" style="color:var(--mut);font-size:13px"></span></div><h3>Заполнить автоматически</h3><label>Старт первого этапа<input type="datetime-local" id="a_t0"></label><label>Часов на этап<input type="number" id="a_h" value="24" style="width:90px"></label><div class="bar"><button type="button" id="a_fill">Заполнить даты</button></div>
 <h3>Даты вручную</h3><div id="a_t"></div><div class="bar"><button class="go" id="a_save">Сохранить даты</button><button value="c">Закрыть</button></div></form></dialog>
-<dialog id="authdlg"><form method="dialog"><h3 style="margin-top:0">Вход в архив</h3><p>Войдите под своим аккаунтом участника. Новые аккаунты нужно добавить в список участников через Supabase.</p><label>Имя (для регистрации)<input id="auth_name" maxlength="30" autocomplete="name" placeholder="Как вас показывать"></label><label>Email<input id="auth_email" type="email" autocomplete="username" required placeholder="you@example.com"></label><label>Пароль<input id="auth_password" type="password" autocomplete="current-password" minlength="8" required placeholder="Минимум 8 символов"></label><p id="auth_status" style="font-size:13px;min-height:18px"></p><div class="bar"><button type="button" class="go" id="auth_signin">Войти</button><button type="button" id="auth_signup">Создать аккаунт</button><button value="c">Закрыть</button></div></form></dialog>
+<dialog id="authdlg"><form method="dialog"><h3 style="margin-top:0">Вход в архив</h3><p>Войдите или создайте аккаунт. При регистрации укажите имя — вы автоматически добавитесь в состав турнира как участник.</p><label>Имя (для регистрации)<input id="auth_name" maxlength="30" autocomplete="name" placeholder="Как вас показывать" required></label><label>Email<input id="auth_email" type="email" autocomplete="username" required placeholder="you@example.com"></label><label>Пароль<input id="auth_password" type="password" autocomplete="current-password" minlength="8" required placeholder="Минимум 8 символов"></label><p id="auth_status" style="font-size:13px;min-height:18px"></p><div class="bar"><button type="button" class="go" id="auth_signin">Войти</button><button type="button" id="auth_signup">Создать аккаунт</button><button value="c">Закрыть</button></div></form></dialog>
 <dialog id="cdlg"><form method="dialog"><h3 style="margin-top:0">Код организатора</h3><input id="c_in" type="text" autocomplete="off" style="width:100%" placeholder="Введите код"><div class="bar"><button class="go" id="c_ok">Войти</button><button value="c">Отмена</button></div></form></dialog>
-<dialog id="fdlg"><form method="dialog"><h3 style="margin-top:0">Личный фаворит</h3><p>Выберите одного кандидата. Удерживайте эмодзи, чтобы посмотреть его Telegram-анимацию. Выбор останется скрытым до итогов.</p><div id="f_grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(60px,1fr));max-height:55vh;overflow:auto"></div><div class="bar"><button value="c">Закрыть</button></div></form></dialog>
+<dialog id="fdlg"><form method="dialog" class="fav-dialog-form"><h3 style="margin-top:0">Личный фаворит</h3><p>Выберите одного кандидата. Удерживайте эмодзи, чтобы посмотреть его Telegram-анимацию. Выбор сохранится после нажатия «Подтвердить выбор» и останется скрытым до итогов.</p><div id="f_grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(60px,1fr));max-height:55vh;overflow:auto"></div><div class="bar fav-actions"><button type="button" id="f_cancel">Закрыть без сохранения</button><button type="button" class="go" id="f_confirm" disabled>Подтвердить выбор</button></div></form></dialog>
 <dialog id="rdlg"><form method="dialog"><h3 style="margin-top:0">Воскрешение</h3><p>Выберите одного из вылетевших или пропустите.</p><div id="r_grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(60px,1fr));max-height:50vh;overflow:auto"></div><div class="bar"><button type="button" id="r_skip">Пропустить</button><button value="c">Закрыть</button></div></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script>
 <script>
@@ -444,7 +457,7 @@ function fly(c,v){
  const to=v==='no'?`translate3d(-${distanceX}px,18px,0) rotate(-15deg) scale(.965)`:v==='pass'?`translate3d(${distanceX}px,18px,0) rotate(15deg) scale(.965)`:`translate3d(0,-${distanceY}px,0) rotate(4deg) scale(.965)`;
  const duration=v==='doubt'?590:650;
  c.style.transition='none';
- const cardAnimation=c.animate([{transform:from,opacity:1,filter:'blur(0px)'},{transform:to,opacity:0,filter:'blur(1.2px)'}],{duration,easing:'cubic-bezier(.22,.68,.18,1)',fill:'forwards'});
+ const cardAnimation=c.animate([{transform:from,opacity:1,filter:'blur(0px)',offset:0},{transform:from,opacity:1,filter:'blur(0px)',offset:.68},{transform:to,opacity:0,filter:'blur(1.2px)',offset:1}],{duration,easing:'cubic-bezier(.22,.68,.18,1)',fill:'forwards'});
  // The decision stamp glides away independently, as in a printed film title card.
  c.querySelectorAll('.lb').forEach((badge)=>{
   const fromOpacity=getComputedStyle(badge).opacity;
@@ -559,9 +572,25 @@ function infoHTML(c){
  +`<h2>THE NEUTRAL AWARDS</h2><div class=award-method>В программе есть три способа получить награду: точный подсчёт этапов, прямое голосование и гибрид — голосование плюс статистика турнира. Спорные категории без понятной формулы убраны.</div><div class=grid>${awards.map((a,j)=>`<div class="tile award-card" style="--i:${j}"><span class=award-medal>${a.icon} · AWARD ${String(j+1).padStart(2,'0')}</span><div class=award-winners>${a.ids.map(i=>`<span class=e>${e(i)}</span>`).join('')}</div><b>${a.title}</b><span class=award-vote-tag>${a.kind}</span><p>${esc(a.reason)}</p><p><strong>Подсчёт:</strong> ${esc(a.formula)}</p></div>`).join('')}</div>`
  +(fl.length?`<h2>Проклятие фаворита</h2>`+fl.map(x=>`<div class=res><span class=e>${e(x.f)}</span><span>${esc(x.n)}</span><small>${reachedName(x.l)}</small></div>`).join('')+`<p>${fl.some(x=>x.f===w)?'Победитель был чьим-то фаворитом.':'Победитель не был ничьим фаворитом.'} Лучший прогноз: ${fl.filter(x=>x.l===mxl).map(x=>esc(x.n)).join(', ')}.</p>`:'')
 }
-const openFav=()=>{$('#f_grid').innerHTML=CANDS.map((x,i)=>`<button type=button class="fv ${favv()==i?'on':''}" data-fv="${i}" data-emoji="${x}" aria-label="Выбрать ${x}" style="font-size:30px;padding:4px 0">${x}</button>`).join('');$('#fdlg').showModal()};
-$('#f_grid').onclick=async ev=>{const b=ev.target.closest('[data-fv]');if(!b)return;const i=+b.dataset.fv,nm=($('#myname')?.value||'').trim()||(bal[uid]||{}).n||'';
- try{await db.doc((cfg.official?'ballots/':'tballots/')+uid).set({...(bal[uid]||{}),...(nm?{n:nm}:{}),fav:i});$('#fdlg').close();const fb=$('#favbtn');if(fb)fb.textContent='Выбран личный фаворит: '+e(i);toast('Фаворит выбран')}catch{toast('Не удалось сохранить')}};
+let favDraft=null;
+const renderFavGrid=()=>{
+ $('#f_grid').innerHTML=CANDS.map((x,i)=>`<button type=button class="fv ${favDraft===i?'on':''}" data-fv="${i}" data-emoji="${x}" aria-label="Выбрать ${x}" aria-pressed="${favDraft===i?'true':'false'}" style="font-size:30px;padding:4px 0">${x}</button>`).join('');
+ $('#f_confirm').disabled=!Number.isInteger(favDraft);
+};
+const openFav=()=>{favDraft=Number.isInteger(favv())?favv():null;renderFavGrid();$('#fdlg').showModal()};
+$('#f_grid').onclick=ev=>{const b=ev.target.closest('[data-fv]');if(!b)return;favDraft=+b.dataset.fv;renderFavGrid()};
+$('#f_cancel').onclick=()=>{$('#fdlg').close();favDraft=null};
+$('#f_confirm').onclick=async()=>{
+ if(!Number.isInteger(favDraft)||!uid||!db){toast('Выберите кандидата и войдите в аккаунт');return}
+ const i=favDraft,nm=($('#myname')?.value||'').trim()||(bal[uid]||{}).n||'';
+ const button=$('#f_confirm');button.disabled=true;button.textContent='Сохраняем…';
+ try{
+  const next={...(bal[uid]||{}),...(nm?{n:nm}:{}),fav:i};
+  await db.doc((cfg.official?'ballots/':'tballots/')+uid).set(next);
+  bal[uid]=next;$('#fdlg').close();const fb=$('#favbtn');if(fb)fb.textContent='Выбран личный фаворит: '+e(i);toast('Фаворит сохранён');favDraft=null;
+ }catch(err){console.error('Не удалось сохранить фаворит:',err);toast('Не удалось сохранить выбор')}
+ finally{button.textContent='Подтвердить выбор';button.disabled=!Number.isInteger(favDraft)}
+};
 const rkOf=(s,c)=>s==(c.R[1].length?1:2)?0:s==3?2:s==4?3:null,
 rzBar=(rk,c)=>{const E=c.E[rk];if(!E.length)return'';const my=(bal[uid]||{})['r'+rk],r=c.rz[rk];return`<div class=tile style="margin:10px 0"><b>🕊 Воскрешение</b><p style="margin:4px 0 8px">Можно вернуть один вылетевший эмодзи с любого из прошлых этапов. Он вернётся, только если все участники выберут одного и того же.</p><div class=bar style="margin:0"><button type=button id=rzbtn data-rk="${rk}">${my==null?'Выбрать эмодзи':my=='skip'?'Вы пропустили':'Ваш выбор: '+e(my)}</button>${r!=null?`<span class=chip>Воскрешён: ${e(r)}</span>`:''}</div></div>`},
 viewHTML=(T,k,waiting=false)=>`<h2>Итоги: ${N[k]}</h2><p>Этап завершён. Бюллетени сохранены в архиве.</p><button id=vback>${waiting?'Вернуться к запланированной странице':'К текущему этапу'}</button><div class=result-stack>`+T[k].slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]).map(([i,l,a,f],j,arr)=>`<div class="res ${a?'':'out'}" style="--i:${arr.length-1-j}"><i style="width:${Math.max(3,f*100)}%"></i><span class=rank-tag>${String(j+1).padStart(2,'0')}</span><span class=e>${e(i)}</span><small>${l}</small></div>`).join('')+'</div>';
@@ -641,7 +670,7 @@ function draw(){const[s,c]=eff(),{R,T,w}=c,P=R[s]||[];let h='';
  else if(s==6)h+=w!=null?(winnerRevealed?`<div class=win><div class=winner-kicker>THE SUCCESSOR · WINTER 2026/27</div><span class=crown>${e(w)}</span><h2 style="margin-top:28px">Официальный нейтральный символ</h2><p class=winner-caption>Один символ. Три месяца. Новая эпоха.</p></div>`+pathHTML(w,c)+infoHTML(c):finalIntroHTML(c)):`<p>В финале ничья. Решение за организатором.</p>`;
  else if(s<0)h+=plannedPageHTML(s,c);
  else{const dk=(cfg.official?'o':'t')+s;D=drafts[dk]||(drafts[dk]=JSON.parse(JSON.stringify((bal[uid]||{})['b'+s]||{})));const sent=!!(bal[uid]||{})['b'+s],ro=!uid||!canW;
-  h+=stageRecapHTML(s,c);h+=(c.dq.length&&s>1?'<p>🟡 Жёлтый «?» у эмодзи, которых все назвали сомнительными: они прошли, но под вопросом.</p>':'')+`<p>${stageCopyValue(s).body+(s==2?' '+OTXT[omode(P.length)](P.length)+(P.length>12?' Список разбит на группы, одинаковые для всех: оценивайте их по очереди вкладками.':''):s==3?' Дуэли идут раундами по 4 пары, переключайте раунды вкладками.':'')}</p>${unlocked?stageCopyToolsHTML(s):''}${s==0||!myName()?`<div class=bar><input id=myname placeholder="Ваше имя" maxlength=30 value="${myName().replace(/"/g,'')}" style="flex:1"></div>`:''}${s==0?favBar():''}${(()=>{const x=s==2?c.rz[0]:s==3?c.rz[2]:s==4?c.rz[3]:null;return x!=null?`<p>🕊 Воскрешён: ${e(x)}. Он добавлен в этот этап, оцените его тоже.</p>`:''})()}${rkOf(s,c)!=null?rzBar(rkOf(s,c),c):''}${s===5?awardVotingHTML(c):''}<div class=bar><span style="color:var(--mut);font-size:14px">${cfg.official?'Закрывается: '+fmt(cfg.starts?.[s+1])+'.':'Этап переключает организатор.'} Проголосовали (${V(s).length}): ${Object.values(bal).filter(x=>x['b'+s]).map(x=>x.n||'без имени').join(', ')||'пока никто'}.${sent?' Ваш бюллетень принят, его можно менять до закрытия.':''}</span></div>${ro?'<p>Для голосования войдите в подтверждённый аккаунт участника. Попросите организатора добавить ваш email в состав турнира.</p>':''}${form(s,P)}
+  h+=stageRecapHTML(s,c);h+=(c.dq.length&&s>1?'<p>🟡 Жёлтый «?» у эмодзи, которых все назвали сомнительными: они прошли, но под вопросом.</p>':'')+`<p>${stageCopyValue(s).body+(s==2?' '+OTXT[omode(P.length)](P.length)+(P.length>12?' Список разбит на группы, одинаковые для всех: оценивайте их по очереди вкладками.':''):s==3?' Дуэли идут раундами по 4 пары, переключайте раунды вкладками.':'')}</p>${unlocked?stageCopyToolsHTML(s):''}${s==0||!myName()?`<div class=bar><input id=myname placeholder="Ваше имя" maxlength=30 value="${myName().replace(/"/g,'')}" style="flex:1"></div>`:''}${s==0?favBar():''}${(()=>{const x=s==2?c.rz[0]:s==3?c.rz[2]:s==4?c.rz[3]:null;return x!=null?`<p>🕊 Воскрешён: ${e(x)}. Он добавлен в этот этап, оцените его тоже.</p>`:''})()}${rkOf(s,c)!=null?rzBar(rkOf(s,c),c):''}${s===5?awardVotingHTML(c):''}<div class=bar><span style="color:var(--mut);font-size:14px">${cfg.official?'Закрывается: '+fmt(cfg.starts?.[s+1])+'.':'Этап переключает организатор.'} Проголосовали (${V(s).length}): ${Object.values(bal).filter(x=>x['b'+s]).map(x=>x.n||'без имени').join(', ')||'пока никто'}.${sent?' Ваш бюллетень принят, его можно менять до закрытия.':''}</span></div>${ro?'<p>Для голосования войдите в подтверждённый аккаунт. При первом входе вы автоматически добавитесь в турнир под именем из регистрации.</p>':''}${form(s,P)}
   <dialog class=sheet id=sheet><div class=sh-h><h2 style="margin:0">Ваш бюллетень</h2><p id=smiss style="margin:4px 0 0"></p><p style="margin:2px 0 0">Всё можно поправить кнопками, потом подтвердите.</p></div><div id=sbody></div><div class=sh-f><button id=back>Назад</button><button class=go id=conf>Подтвердить и отправить</button></div></dialog>
   <div class=sticky><span id=cnt style="color:var(--mut);font-size:14px"></span><button class=go id=ok ${ro?'disabled':''}>Проверить и отправить</button></div>`}
  const done=view?0:(waiting?Math.min(s+1,6):Math.min(s,6));for(let k=done-1;k>=0;k--){if(k==1&&!R[1].length)continue;const rows=T[k].slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]),qualified=rows.filter(x=>x[2]).length;h+=`<details class=result-fold><summary><span><small>АРХИВ · ЭТАП 0${k+1}</small><b>Итоги: ${N[k]}</b></span><strong>${qualified}/${rows.length} прошли <i>⌄</i></strong></summary><div class=result-infographic><div class=infographic-head><span>RESULTS / ${String(k+1).padStart(2,'0')}</span><b>${rows.length} КАНДИДАТОВ</b></div>${rows.map(([i,l,a,f],j)=>`<div class="res ${a?'':'out'}" style="--i:${rows.length-1-j}"><i style="width:${Math.max(3,f*100)}%"></i><span class=rank-tag>${String(j+1).padStart(2,'0')}</span><span class=e>${e(i)}</span><span class=result-name>${esc(l)}</span><small>${k===0&&R[1].includes(i)?'РАССМОТРЕНИЕ':a?'ДАЛЬШЕ':'ВЫБЫЛ'}</small></div>`).join('')}</div></details>`}
@@ -731,16 +760,27 @@ function makeSupabaseDb(){
 }
 function clearLiveSubscriptions(){liveUnsubs.forEach(fn=>{try{fn()}catch{}});liveUnsubs=[];}
 async function handleAuthenticatedUser(authUser){
- if(!authUser){clearLiveSubscriptions();connectedUid=null;sessionUser=null;memberRole=null;uid=null;db=null;user=null;canW=false;balO={};balT={};$('#adm').hidden=true;$('#account').textContent='Войти';showAuthWall('Для участия войдите по email и паролю. Каждый участник использует свой аккаунт.');return;}
+ if(!authUser){clearLiveSubscriptions();connectedUid=null;sessionUser=null;memberRole=null;uid=null;db=null;user=null;canW=false;balO={};balT={};$('#adm').hidden=true;$('#account').textContent='Войти';showAuthWall('Для участия создайте аккаунт: укажите своё имя, email и пароль. После подтверждения почты вы автоматически попадёте в список участников.');return;}
  sessionUser=authUser;$('#account').textContent='Выйти';
  if(connectedUid===authUser.id)return;
  clearLiveSubscriptions();connectedUid=authUser.id;uid=authUser.id;db=null;user=null;canW=false;memberRole=null;$('#adm').hidden=true;
  try{
-  const {data:role,error}=await sb.rpc('current_member_role');if(error)throw error;
-  if(!role){showAuthWall('Аккаунт создан, но ещё не добавлен в турнир. Организатор должен внести ваш email в список участников Supabase, затем обновите страницу.');return;}
+  let {data:role,error}=await sb.rpc('current_member_role');if(error)throw error;
+  // Любой подтверждённый аккаунт может присоединиться к турниру под указанным именем.
+  // Роль всегда назначается сервером как participant; повысить её может только администратор через SQL.
+  if(!role){
+   const fromMeta=(authUser.user_metadata?.name||'').trim();
+   const remembered=(()=>{try{return(localStorage.getItem('nm')||'').trim()}catch{return''}})();
+   const fallback=(authUser.email||'').split('@')[0]||'Участник';
+   const displayName=(fromMeta||remembered||fallback).slice(0,30);
+   const {error:joinError}=await sb.rpc('join_tournament',{p_display_name:displayName});
+   if(joinError)throw joinError;
+   const refreshed=await sb.rpc('current_member_role');if(refreshed.error)throw refreshed.error;role=refreshed.data;
+  }
   if(!['admin','participant'].includes(role)){showAuthWall('У этого аккаунта нет роли участника турнира. Обратитесь к организатору.');return;}
+  const {data:profile,error:profileError}=await sb.rpc('current_member_profile');if(profileError)throw profileError;
   memberRole=role;canW=true;user={id:async()=>uid,can:async()=>true,isOwner:async()=>memberRole==='admin'};db=makeSupabaseDb();$('#adm').hidden=memberRole!=='admin';
-  window.currentDisplayName=authUser.user_metadata?.name||'';
+  window.currentDisplayName=(profile?.display_name||authUser.user_metadata?.name||'').trim();
   if(window.currentDisplayName)try{localStorage.setItem('nm',window.currentDisplayName)}catch{}
   db.doc('cfg/main').onSnapshot(s=>{if(s.exists)cfg={msgs:MSG,starts:[],...s.data()};sync();if($('#dlg').open)renderMode()},()=>{});
   db.collection('ballots').onSnapshot(q=>{balO={};q.docs.forEach(d=>balO[d.id]=d.data());sync()},()=>{});
@@ -758,7 +798,7 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
  sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
  $('#account').addEventListener('click',async()=>{if(sessionUser){const {error}=await sb.auth.signOut();if(error)toast('Не удалось выйти');}else $('#authdlg').showModal()});
  $('#auth_signin').addEventListener('click',async()=>{const email=$('#auth_email').value.trim(),password=$('#auth_password').value;$('#auth_status').textContent='Входим…';const {error}=await sb.auth.signInWithPassword({email,password});$('#auth_status').textContent=error?error.message:'Вход выполнен';if(error)toast('Не удалось войти');else $('#authdlg').close()});
- $('#auth_signup').addEventListener('click',async()=>{const email=$('#auth_email').value.trim(),password=$('#auth_password').value,name=$('#auth_name').value.trim();if(password.length<8){$('#auth_status').textContent='Пароль должен содержать минимум 8 символов.';return;}$('#auth_status').textContent='Создаём аккаунт…';const {data,error}=await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:location.origin+location.pathname}});if(error){$('#auth_status').textContent=error.message;return;}if(data.session){$('#auth_status').textContent='Аккаунт создан. Ожидайте добавления в состав участников.';$('#authdlg').close();}else{$('#auth_status').textContent='Проверьте почту и подтвердите email. После этого войдите в аккаунт.';}});
+ $('#auth_signup').addEventListener('click',async()=>{const email=$('#auth_email').value.trim(),password=$('#auth_password').value,name=$('#auth_name').value.trim();if(!name){$('#auth_status').textContent='Введите имя — оно будет отображаться в результатах турнира.';$('#auth_name').focus();return;}if(name.length>30){$('#auth_status').textContent='Имя должно быть не длиннее 30 символов.';return;}if(password.length<8){$('#auth_status').textContent='Пароль должен содержать минимум 8 символов.';return;}if(!email){$('#auth_status').textContent='Введите email.';return;}$('#auth_status').textContent='Создаём аккаунт…';const {data,error}=await sb.auth.signUp({email,password,options:{data:{name},emailRedirectTo:location.origin+location.pathname}});if(error){$('#auth_status').textContent=error.message;return;}if(data.session){$('#auth_status').textContent='Аккаунт создан. Вы автоматически добавлены в турнир.';try{localStorage.setItem('nm',name)}catch{}$('#authdlg').close();}else{$('#auth_status').textContent='Проверьте почту и подтвердите email. После этого войдите — вы автоматически добавитесь в турнир.';try{localStorage.setItem('nm',name)}catch{}}});
  sb.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>handleAuthenticatedUser(session?.user||null),0)});
  sb.auth.getSession().then(({data,error})=>{if(error)throw error;return handleAuthenticatedUser(data.session?.user||null)}).catch(err=>{console.error(err);showAuthWall('Не удалось проверить сессию Supabase: '+(err.message||'ошибка подключения'))});
 }
@@ -858,10 +898,14 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
  function close(){
   if(!opened)return;opened=false;token++;suppressClick=false;target=null;
   host.classList.remove('show');host.setAttribute('aria-hidden','true');document.body.classList.remove('emoji-open');
-  setTimeout(()=>{if(!opened){visual.innerHTML='';status.textContent=''}},320);
+  setTimeout(()=>{if(!opened){visual.innerHTML='';status.textContent='';if(host.parentElement?.matches('dialog'))document.body.appendChild(host)}},320);
  }
  async function show(value){
   const path=TGS_ASSETS[value];opened=true;suppressClick=true;const id=++token;
+  // A body-level fixed overlay sits behind native modal dialogs (the browser top layer).
+  // Move it inside the active dialog so a held sticker is always shown above the picker panel.
+  const activeDialog=target?.closest('dialog[open]')||document.querySelector('dialog[open]');
+  const mount=activeDialog||document.body;if(host.parentElement!==mount)mount.appendChild(host);
   visual.innerHTML='';status.textContent='';host.classList.add('show');host.setAttribute('aria-hidden','false');document.body.classList.add('emoji-open');
   if(!path){status.textContent='ДЛЯ ЭТОГО СИМВОЛА НЕТ TGS-ФАЙЛА В ЭТОЙ КОЛЛЕКЦИИ';return}
   status.textContent='ЗАГРУЖАЕМ ОРИГИНАЛЬНУЮ АНИМАЦИЮ…';
