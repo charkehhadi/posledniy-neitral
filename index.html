@@ -343,27 +343,31 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 }
 #deck>.card .e{
   position:absolute!important;
-  left:0!important;right:0!important;top:calc(50% - 98px)!important;
-  width:100%!important;height:174px!important;min-height:174px!important;
+  left:0!important;right:0!important;top:calc(50% - 105px)!important;
+  width:100%!important;height:190px!important;min-height:190px!important;
   margin:0!important;padding:0!important;
   display:grid!important;place-items:center!important;
   text-align:center!important;line-height:1!important;
-  font-size:148px!important;transform:none!important;
+  font-size:168px!important;transform:none!important;
 }
 #deck>.card .e>.tgs-native-fallback{font-size:1em!important;line-height:1!important}
 #deck>.card .e.tgs-static-ready>.tgs-native-fallback{display:none!important}
 #deck>.card .e>tgs-player.tgs-static{
-  display:block!important;width:148px!important;height:148px!important;
-  min-width:148px!important;min-height:148px!important;max-width:148px!important;max-height:148px!important;
+  display:block!important;width:168px!important;height:168px!important;
+  min-width:168px!important;min-height:168px!important;max-width:168px!important;max-height:168px!important;
   margin:0!important;padding:0!important;vertical-align:middle!important;
 }
 #deck>.card .counter{
-  position:absolute!important;left:0!important;right:0!important;top:calc(50% + 70px)!important;
+  position:absolute!important;left:0!important;right:0!important;top:calc(50% + 80px)!important;
   height:18px!important;line-height:18px!important;margin:0!important;padding:0!important;
   text-align:center!important;font-size:13px!important;letter-spacing:.13em!important;
 }
 #deck>.card::before{display:none!important;content:none!important}
-@media(max-width:520px){#deck>.card .e{font-size:138px!important}#deck>.card .e>tgs-player.tgs-static{width:138px!important;height:138px!important;min-width:138px!important;min-height:138px!important;max-width:138px!important;max-height:138px!important}}
+@media(max-width:520px){
+ #deck>.card .e{top:calc(50% - 100px)!important;height:180px!important;min-height:180px!important;font-size:156px!important}
+ #deck>.card .e>tgs-player.tgs-static{width:156px!important;height:156px!important;min-width:156px!important;min-height:156px!important;max-width:156px!important;max-height:156px!important}
+ #deck>.card .counter{top:calc(50% + 77px)!important}
+}
 
 
 /* FINAL DECK BEHAVIOUR: one straight pile. All cards are aligned on X;
@@ -1025,6 +1029,10 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
  document.body.appendChild(host);
  const visual=host.querySelector('.preview-visual'),status=host.querySelector('.preview-status');
  let timer=null,target=null,startX=0,startY=0,opened=false,suppressClick=false,token=0,playerPromise=null;
+ function gentleHoldHaptic(){
+  // Vibration API is available only in some mobile browsers; unsupported devices simply skip it.
+  try{if(typeof navigator!=='undefined'&&typeof navigator.vibrate==='function')navigator.vibrate(14)}catch(err){/* optional tactile feedback */}
+ }
  function loadTgsPlayer(){
   if(customElements.get('tgs-player'))return Promise.resolve(true);
   if(playerPromise)return playerPromise;
@@ -1042,7 +1050,7 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
   setTimeout(()=>{if(!opened){visual.innerHTML='';status.textContent='';if(host.parentElement?.matches('dialog'))document.body.appendChild(host)}},320);
  }
  async function show(value){
-  const path=TGS_ASSETS[value];opened=true;suppressClick=true;const id=++token;
+  const path=TGS_ASSETS[value];opened=true;suppressClick=true;gentleHoldHaptic();const id=++token;
   // A body-level fixed overlay sits behind native modal dialogs (the browser top layer).
   // Move it inside the active dialog so a held sticker is always shown above the picker panel.
   const activeDialog=target?.closest('dialog[open]')||document.querySelector('dialog[open]');
