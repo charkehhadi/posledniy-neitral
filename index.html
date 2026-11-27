@@ -456,20 +456,24 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 }
 
 
-/* Qualification route colors: the outline explains why each candidate reached selection. */
-.qual-legend{display:flex;flex-wrap:wrap;gap:7px 14px;align-items:center;margin:10px 0 14px;padding:10px 12px;border:1px solid var(--line);background:var(--fill);font-size:10px;line-height:1.35;color:var(--mut)}
-.qual-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.route-swatch{display:inline-block;width:11px;height:11px;border:2px solid currentColor;border-radius:3px;flex:0 0 auto}
-.route-swatch.direct{color:#438bd1}.route-swatch.doubt{color:#d5a21a}.route-swatch.mercy{color:#269b61}.route-swatch.revived{color:#9361c8}
+/* Qualification cards: one colored outline and a compact explanation toggle in the corner. */
+#app .tile.ot{position:relative;padding-top:16px}
 #app .tile.ot.route-direct{border:2px solid #438bd1;box-shadow:0 0 0 2px rgba(67,139,209,.13),4px 4px 0 rgba(29,25,22,.08)}
 #app .tile.ot.route-doubt{border:2px solid #d5a21a;box-shadow:0 0 0 2px rgba(213,162,26,.14),4px 4px 0 rgba(29,25,22,.08)}
 #app .tile.ot.route-mercy{border:2px solid #269b61;box-shadow:0 0 0 2px rgba(38,155,97,.14),4px 4px 0 rgba(29,25,22,.08)}
 #app .tile.ot.route-revived{border:2px solid #9361c8;box-shadow:0 0 0 2px rgba(147,97,200,.14),4px 4px 0 rgba(29,25,22,.08)}
 #app .tile.ot.route-pending{border:2px solid var(--mut)}
-.ot-control-wrap{display:grid;gap:8px;min-width:0}
-.qual-route-label{display:block;font-size:8px;line-height:1.3;font-weight:900;letter-spacing:.11em;color:var(--mut);overflow-wrap:anywhere}
-.route-direct .qual-route-label{color:#438bd1}.route-doubt .qual-route-label{color:#b1840f}.route-mercy .qual-route-label{color:#269b61}.route-revived .qual-route-label{color:#9361c8}
-@media(max-width:520px){.qual-legend{gap:7px 10px;padding:9px;font-size:9px}.qual-legend span{white-space:normal;max-width:48%}.qual-route-label{font-size:7px;letter-spacing:.08em}}
+.ot-control-wrap{display:grid;gap:8px;min-width:0;padding-top:15px}
+.route-help{position:absolute;top:6px;right:7px;z-index:3;display:flex;flex-direction:row-reverse;align-items:center;gap:5px;max-width:calc(100% - 14px);pointer-events:none}
+.route-help-trigger{pointer-events:auto;display:grid;place-items:center;flex:0 0 21px;width:21px;height:21px;min-height:21px;padding:0;border:1.5px solid currentColor;border-radius:50%;background:var(--card);color:var(--route-color,var(--mut));font:800 12px/1 Arial,sans-serif;letter-spacing:0;text-transform:none;box-shadow:none;cursor:pointer}
+.route-help-trigger:hover,.route-help-trigger:focus-visible{border-color:currentColor;outline:2px solid currentColor;outline-offset:1px}
+.route-help-text{display:block;max-width:min(230px,calc(100vw - 125px));padding:4px 7px;border:1px solid currentColor;border-radius:4px;background:var(--card);color:var(--ink);font-size:10px;font-weight:600;line-height:1.25;letter-spacing:0;box-shadow:0 2px 8px rgba(0,0,0,.09);overflow-wrap:anywhere}
+.route-direct .route-help-trigger{--route-color:#438bd1;color:#438bd1;border-color:#438bd1}.route-direct .route-help-text{color:var(--ink);border-color:#438bd1}
+.route-doubt .route-help-trigger{--route-color:#b1840f;color:#b1840f;border-color:#d5a21a}.route-doubt .route-help-text{color:var(--ink);border-color:#d5a21a}
+.route-mercy .route-help-trigger{--route-color:#269b61;color:#269b61;border-color:#269b61}.route-mercy .route-help-text{color:var(--ink);border-color:#269b61}
+.route-revived .route-help-trigger{--route-color:#9361c8;color:#9361c8;border-color:#9361c8}.route-revived .route-help-text{color:var(--ink);border-color:#9361c8}
+.route-pending .route-help-trigger{--route-color:var(--mut);color:var(--mut);border-color:var(--mut)}.route-pending .route-help-text{color:var(--ink);border-color:var(--mut)}
+
 
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
@@ -548,11 +552,16 @@ function form(s,P,all,c){c=c||compute();
  if(s==1){const v0=V(0);return`<div class=grid>${P.map(i=>{const a=v0.map(x=>x[i]||'doubt'),c=t=>a.filter(z=>z==t).length,pv=Math.round(avg(a.map(z=>z=='pass'?1:z=='doubt'?.5:0))*100);return`<div class=tile><span class=e>${e(i)}</span><div class=pbar><i style="width:${pv}%"></i></div><p style="margin:6px 0 10px;font-size:13px">${pv}% проходимости · ${c('pass')} Ок · ${c('doubt')} ? · ${c('no')} Нет</p><div class=seg>${bt(i,'keep','🕊 Помиловать')}${bt(i,'drop','⚰️ Не миловать')}</div></div>`}).join('')}</div>`}
  if(s==2){
   const m=omode(P.length),cr=m=='B'?[0,2]:[0,1,2,3],G=groups(P,gsz(P.length)),ag=Math.min(activeG,G.length-1),list=all?P:G[ag];
-  const reason=i=>c.rz?.[0]===i?'revived':c.kept?.includes(i)?'mercy':c.dq?.includes(i)?'doubt':c.pass?.includes(i)?'direct':(c.n||0)===0?'pending':'pending';
-  const reasonText={revived:'ВОСКРЕШЁН',mercy:'ПРОШЁЛ: ПОМИЛОВАНИЕ',doubt:'ПРОШЁЛ: ВСЕ «СОМНЕВАЛИСЬ»',direct:'ПРОШЁЛ: ЕДИНОГЛАСНО «ОК»',pending:'ОЖИДАЕТ ГОЛОСОВ'};
-  const legend=`<div class=qual-legend aria-label="Обозначения причин прохождения"><span><i class="route-swatch direct"></i>Единогласно «Ок»</span><span><i class="route-swatch doubt"></i>Все «Сомневаюсь»</span><span><i class="route-swatch mercy"></i>Помиловали</span><span><i class="route-swatch revived"></i>Воскрешён</span></div>`;
-  const cards=list.map(i=>{const why=reason(i),controls=m=='A'?`<div class=dots>${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}" data-v=${v} class="${D[i]>=v?'on':''}">${v}</button>`).join('')}</div>`:`<div class=ctl>${cr.map((cj,j)=>{const v=(D[i]||[])[j]??0;return`<label class=sl2><small title="${CRD[cj]}">${CRD[cj]} <span aria-hidden="true">ⓘ</span></small><input type=range min=0 max=5 value=${v} data-k="${i}" data-j=${j} data-n=${cr.length}><output>${v}</output></label>`}).join('')}</div>`;return`<div class="tile ot route-${why}"><span class=e>${e(i)}</span><div class=ot-control-wrap>${controls}<small class=qual-route-label>${reasonText[why]}</small></div></div>`}).join('');
-  return legend+gtabs(G.length,ag,G,all,'Группа')+cards+gnext(G.length,ag,all,'Группа')
+  const reason=i=>(c.n||0)===0?'pending':c.rz?.[0]===i?'revived':c.kept?.includes(i)?'mercy':c.dq?.includes(i)?'doubt':c.pass?.includes(i)?'direct':'pending';
+  const reasonText={
+   revived:'Все участники единогласно выбрали этот эмодзи для воскрешения.',
+   mercy:'На рассмотрении голосов за «Помиловать» оказалось не меньше, чем за «Не миловать».',
+   doubt:'Все участники выбрали «Сомневаюсь» — по правилу отбора эмодзи прошёл дальше.',
+   direct:'Все участники выбрали «Ок» — эмодзи прошёл сразу.',
+   pending:'Причина прохождения появится после завершения голосования.'
+  };
+  const cards=list.map(i=>{const why=reason(i),controls=m=='A'?`<div class=dots>${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}" data-v=${v} class="${D[i]>=v?'on':''}">${v}</button>`).join('')}</div>`:`<div class=ctl>${cr.map((cj,j)=>{const v=(D[i]||[])[j]??0;return`<label class=sl2><small title="${CRD[cj]}">${CRD[cj]} <span aria-hidden="true">ⓘ</span></small><input type=range min=0 max=5 value=${v} data-k="${i}" data-j=${j} data-n=${cr.length}><output>${v}</output></label>`}).join('')}</div>`;return`<div class="tile ot route-${why}"><span class=e>${e(i)}</span><div class="route-help"><button type=button class=route-help-trigger data-route-info="${esc(reasonText[why])}" aria-label="Почему этот эмодзи прошёл дальше?" aria-expanded="false">?</button></div><div class=ot-control-wrap>${controls}</div></div>`}).join('');
+  return gtabs(G.length,ag,G,all,'Группа')+cards+gnext(G.length,ag,all,'Группа')
  }
  if(s==3){const RD=rounds(P),ag=Math.min(activeG,RD.length-1),list=all?RD.flat():RD[ag];let h=gtabs(RD.length,ag,RD.map(rd=>rd.map(([a,b])=>a+'-'+b)),all,'Раунд');list.forEach(([a,b])=>{const k=a+'-'+b,t=i=>`<div class="tile ${D[k]==i?'on':''}" data-k="${k}" data-v="${i}"><span class=e>${e(i)}</span></div>`;h+=`<div class=duel>${t(a)}<span class=vs>против</span>${t(b)}<div class=none>${bt(k,'both','Оба хорошие')}${bt(k,'none','Оба плохие')}</div></div>`});return h+gnext(RD.length,ag,all,'Раунд')}
  if(s==4)return `<div class=fourth-instruction><b>Нажмите дважды на сообщение, чтобы посмотреть, как выглядит реакция.</b><span>Каждое следующее двойное нажатие покажет следующий эмодзи.</span></div>`+cfg.msgs.map((m,mi)=>{const key=fourthMessageReactionKey(mi,P),ri=fourthMessageReactionState.get(key),chosen=Number.isInteger(ri)?P[ri]:null,reaction=chosen!=null?`<span class="message-reaction-slot has-reaction" data-message-reaction="${mi}" data-emoji="${esc(e(chosen))}" aria-label="Выбрана реакция ${esc(e(chosen))}"></span>`:`<span class="message-reaction-slot is-empty" data-message-reaction="${mi}" aria-label="Пустое место для реакции"></span>`;return `<div class=tgw style="--i:${mi}"><div class=bub data-message-preview="${mi}" data-preview-key="${esc(key)}" data-reaction-values="${P.join(',')}" role=button tabindex=0 aria-label="Дважды нажмите, чтобы посмотреть следующую реакцию"><div class=message-label>СООБЩЕНИЕ ${String(mi+1).padStart(2,'0')}</div><div class=message-copy>${esc(m)}</div><div class=message-footer>${reaction}</div></div></div>`+P.map((i,pi)=>`<div class=row style="--i:${mi*P.length+pi}"><span class=e style="margin:0;font-size:32px">${e(i)}</span><span class=dots style="margin-left:auto">${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}|${mi}" data-v=${v} class="${D[i+'|'+mi]>=v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}).join('');
@@ -894,12 +903,20 @@ function draw(){const[s,c]=eff(),{R,T,w}=c,P=R[s]||[];let h='';
   <dialog class=sheet id=sheet><div class=sh-h><h2 style="margin:0">Ваш бюллетень</h2><p id=smiss style="margin:4px 0 0"></p><p style="margin:2px 0 0">Всё можно поправить кнопками, потом подтвердите.</p></div><div id=sbody></div><div class=sh-f><button id=back>Назад</button><button class=go id=conf>Подтвердить и отправить</button></div></dialog>
   <div class=sticky><span id=cnt style="color:var(--mut);font-size:14px"></span><button class=go id=ok ${ro?'disabled':''}>Проверить и отправить</button></div>`}
  const done=view?0:(waiting?Math.min(s+1,6):Math.min(s,6));for(let k=0;k<done;k++){if(k==1&&!R[1].length)continue;const rows=T[k].slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]),qualified=rows.filter(x=>x[2]).length;h+=`<details class=result-fold><summary><span><small>АРХИВ · ЭТАП 0${k+1}</small><b>Итоги: ${N[k]}</b></span><strong>${qualified}/${rows.length} прошли <i>⌄</i></strong></summary><div class=result-infographic><div class=infographic-head><span>RESULTS / ${String(k+1).padStart(2,'0')}</span><b>${rows.length} КАНДИДАТОВ</b></div>${rows.map(([i,l,a,f],j)=>`<div class="res ${a?'':'out'}" style="--i:${j}"><i style="width:${Math.max(3,f*100)}%"></i><span class=rank-tag>${String(j+1).padStart(2,'0')}</span><span class=e>${e(i)}</span><span class=result-name>${esc(l)}</span><small>${k===0&&R[1].includes(i)?'РАССМОТРЕНИЕ':a?'ДАЛЬШЕ':'ВЫБЫЛ'}</small></div>`).join('')}</div></details>`}
- $('#app').innerHTML=h;{const dqs=new Set((c.dq||[]).map(e));$('#app').querySelectorAll('.tile,.res,.row,.crown').forEach(x=>{if(dqs.has((x.querySelector('.e')||x).textContent.trim())){x.classList.add('q');x.insertAdjacentHTML('beforeend','<span class=qb tabindex=0 title="'+QT+'">?</span>')}})}
+ $('#app').innerHTML=h;{const dqs=new Set((c.dq||[]).map(e));$('#app').querySelectorAll('.tile:not(.ot),.res,.row,.crown').forEach(x=>{if(dqs.has((x.querySelector('.e')||x).textContent.trim())){x.classList.add('q');x.insertAdjacentHTML('beforeend','<span class=qb tabindex=0 title="'+QT+'">?</span>')}})}
  $('#brand').textContent=ttl();document.title=ttl();count();updatePlanClock();if(s==0&&!waiting&&!view)initDeck(P);
  if((s==2||s==3)&&!view&&!waiting){const ak=(cfg.official?'o':'t')+s;if(!played[ak]){played[ak]=1;try{playShuffle(P,s==3?'duel':'sel',s==3?rounds(P)[0]:groups(P,gsz(P.length)))}catch{}}}
  $('#sheet')?.addEventListener('close',()=>{if(stage()==0)renderDeck();count()});
  $('#app').querySelectorAll('details.result-fold').forEach(d=>d.addEventListener('toggle',()=>{if(d.open){d.classList.remove('play-in');void d.offsetWidth;d.classList.add('play-in')}}));
 }
+$('#app').addEventListener('click',ev=>{
+ const b=ev.target.closest('.route-help-trigger');if(!b)return;
+ ev.preventDefault();
+ const host=b.parentElement,old=host.querySelector('.route-help-text');
+ if(old){old.remove();b.setAttribute('aria-expanded','false');return;}
+ const note=document.createElement('span');note.className='route-help-text';note.setAttribute('role','note');note.textContent=b.dataset.routeInfo||'Причина прохождения не указана.';
+ host.appendChild(note);b.setAttribute('aria-expanded','true');
+});
 $('#app').addEventListener('click',async ev=>{const t=ev.target.closest('[data-k],#ok,#back,#conf,#cp,.qb,#favbtn,[data-st],#vback,#revealWinner,#rzbtn,[data-g],.plus,#planArchive,#savePlanPage,#editStageCopy,#saveStageCopy,#cancelStageCopy');if(!t)return;
  if(t.dataset.st!=null&&!t.dataset.k){viewK=+t.dataset.st==eff()[0]?null:+t.dataset.st;return draw()}if(t.id==='editStageCopy'&&unlocked){editingStageCopy=+t.dataset.stage;return draw()}if(t.id==='cancelStageCopy'){editingStageCopy=null;return draw()}if(t.id==='saveStageCopy'&&unlocked){const k=+t.dataset.stage,title=$('#stageCopyTitle')?.value.trim()||N[k],body=$('#stageCopyBody')?.value.trim()||H[k];try{await setCfg({stageCopy:{...(cfg.stageCopy||{}),[k]:{title,body}}});editingStageCopy=null;toast('Текст этапа сохранён');draw()}catch{toast('Не удалось сохранить текст этапа')}return}if(t.id=='planArchive'){viewK=eff()[0];return draw()}if(t.id=='savePlanPage'){const plannedPage={eyebrow:$('#planEditEyebrow')?.value.trim()||DEFAULT_PLAN.eyebrow,title:$('#planEditTitle')?.value.trim()||DEFAULT_PLAN.title,body:$('#planEditBody')?.value.trim()||DEFAULT_PLAN.body,note:$('#planEditNote')?.value.trim()||''};try{await setCfg({plannedPage});toast('Текст страницы сохранён');draw()}catch{toast('Не удалось сохранить текст страницы')}return}if(t.classList.contains('plus')){tzK=t.dataset.tzk;$('#tz_file').value='';$('#tz_file').click();return}if(t.id=='vback'){viewK=null;return draw()}if(t.id=='revealWinner'){winnerRevealed=true;draw();window.scrollTo({top:0,behavior:'smooth'});return}if(t.dataset.g!=null&&!t.dataset.k){activeG=+t.dataset.g;draw();window.scrollTo({top:0,behavior:'smooth'});return}if(t.id=='rzbtn'){const c=eff()[1],rk=+t.dataset.rk;$('#r_grid').innerHTML=c.E[rk].map(i=>`<button type=button class=fv data-rv="${i}" style="font-size:30px;padding:4px 0">${e(i)}</button>`).join('');$('#rdlg').dataset.rk=rk;return $('#rdlg').showModal()}if(t.id=='favbtn')return openFav();if(t.classList.contains('qb'))return toast(QT);if(t.id=='ok')return openSheet();if(t.id=='back')return $('#sheet').close();
  if(t.id=='cp'){navigator.clipboard?.writeText(window._pt||'');return toast('Путь скопирован')}
