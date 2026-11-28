@@ -858,8 +858,11 @@ const LV=['Отсеян на старте','','Исключён на рассм�
 let viewK=null,activeG=0;const drafts={},norm=v=>Array.isArray(v)?(v.length==4?v:[v[0],(v[0]+v[1])/2,v[1],(v[0]+v[1])/2]):[v,v,v,v],omode=n=>n>=25?'A':n>=13?'B':'C',OTXT={A:n=>`Кандидатов много (${n}), поэтому быстрый отбор: одна общая оценка нейтральности от 1 до 5, с точностью до десятых долей балла.`,B:n=>`Кандидатов ${n}: оцените два главных критерия от 0 до 5.`,C:n=>`Кандидатов ${n}: полный разбор, четыре критерия от 0 до 5.`};
 const N=['Отсев','Рассмотрение','Отбор','Дуэли','Четвёрка','Финал'],CR=['Нейтральность','Гибкость','Без агрессии','Долговечность'],CRD=['Не приписывает сообщению лишнюю эмоцию.','Подходит к бытовым, серьёзным, смешным и бессмысленным сообщениям.','Не выглядит как насмешка, холодный ответ или укол.','Представьте десятки использований каждую неделю до конца февраля: не начнёт ли символ раздражать, выглядеть устаревшим или слишком заметным?'],
 H=['Свайпайте карточки: влево — нет, вверх — сомневаюсь, вправо — пусть проходит. Если все сказали одно и то же, решено сразу, иначе эмодзи уходит на рассмотрение.','Эти эмодзи оценили по-разному, поэтому решаем вместе: помиловать (эмодзи воскресает и идёт дальше) или не миловать (выбывает). Это голосование участников, организатору здесь ничего вводить не нужно. Проходимость считается так: «Ок» — 100%, «?» — 50%, «Нет» — 0%, в среднем по всем. Сверху самые проходимые. При равенстве голосов эмодзи остаётся.','Оцените по четырём критериям от 0 до 5. В «Долговечности» представьте не один удачный случай, а десятки использований каждую неделю с декабря по февраль: сохранится ли естественность и не начнёт ли символ раздражать?','В каждой паре выберите более нейтральный символ. Если оба хороши — отметьте «Оба хорошие» (каждый получает по 1 очку). Если оба плохие — «Оба плохие» (0 очков каждому). Обычная победа приносит 3 очка.','Насколько естественно эмодзи выглядит как ответ на сообщение? От 1 до 5.','Финал. Оцените обоих по семи критериям с разными весами. Побеждает тот, у кого больше итоговых очков из 100.'],
-CANDS='❤️ 👎 🔥 😘 👏 🤔 😱 🤬 🎉 🤩 🤢 🙏 👌 🥱 😇 🐳 ❤️‍🔥 🌚 🌭 💯 🤣 🏆 💔 🤨 😐 🍾 💋 🖕 😴 👻 🧑‍💻 👀 🎃 🙈 😨 ✍️ 🤗 🫡 ☃️ 💅 💘 🦄 😗 💊 🙊 😎 👾 🤷‍♂️ 🤷 🤷‍♀️ 😡 😂'.split(' '),
+CANDS='❤️ 👍 👎 🔥 🥰 👏 😁 🤔 🤯 😱 🤬 😢 🎉 🤩 🤮 💩 🙏 👌 🕊 🤡 🥱 🥴 😍 🐳 ❤️‍🔥 🌚 🌭 💯 🤣 ⚡ 🍌 🏆 💔 🤨 😐 🍓 🍾 💋 🖕 😈 😴 😭 🤓 👻 🧑‍💻 👀 🎃 🙈 😇 😨 ✍️ 🤗 🫡 🎅 ☃️ 💅 🤪 🗿 🆒 💘 🙉 🦄 😘 💊 🙊 😎 👾 🤷‍♂️ 🤷 🤷‍♀️ 😡 😂'.split(' '),
 MSG=['Да, конечно, ты прав','Я потерял все фотографии','АХАХАХАХА','Посылку привезут завтра','Спокойной ночи','Как скажешь, босс'];
+// Один канонический набор для первого этапа, личного фаворита и всех номинаций вне TOP 8.
+const ALL_CANDIDATE_INDICES=Object.freeze(CANDS.map((_,i)=>i));
+if(CANDS.length!==72||new Set(CANDS).size!==72)console.error('Candidate catalogue must contain exactly 72 unique stickers.');
 const $=s=>document.querySelector(s),avg=a=>a.length?a.reduce((p,q)=>p+q,0)/a.length:0,fmt=t=>t?new Date(t).toLocaleString('ru',{dateStyle:'long',timeStyle:'short'}):'—';
 // Организатор задаёт расписание по Москве, участники видят его в часовом поясе своего устройства.
 const MOSCOW_TZ='Europe/Moscow';
@@ -1113,7 +1116,7 @@ function ensureAwardDraft(){
 function awardVotingHTML(c){
  ensureAwardDraft();
  const top8=c.R[3]&&c.R[3].length?c.R[3]:c.R[2]||[];
- const optionsFor=def=>def.pool==='top8'?top8:CANDS.map((_,i)=>i);
+ const optionsFor=def=>def.pool==='top8'?[...top8]:ALL_CANDIDATE_INDICES;
  return `<section class=award-vote-panel><div class=award-vote-head><b>THE PEOPLE'S NOMINATIONS</b><small>FINAL BALLOT · 06 VOTES</small></div><p class=fav-hint>Выберите по одному кандидату в каждой номинации. Все голоса участников учитываются в церемонии. В двух специальных категориях голосование объединяется с результатами турнира.</p>`+
  AWARD_VOTE_DEFS.map(def=>{const pool=optionsFor(def),selected=awardDraft[def.key],shown=Number.isInteger(selected)?e(selected):'—';return `<div class=award-vote-row data-award-row="${def.key}"><div class=award-vote-icon>${def.icon}</div><div class=award-vote-copy><b>${def.title}</b><small>${def.desc}${def.key==='hiddenGem'?' Победитель также должен подтвердить статус андердога по стартовым фаворитам.':def.key==='wildcard'?' Результат учитывает и скачок в рейтинге, и голоса.':''}</small></div><div><select class=award-vote-select data-award-vote="${def.key}" aria-label="${def.title}"><option value="">Выбрать кандидата…</option>${pool.map(i=>`<option value="${i}" ${selected===i?'selected':''}>${e(i)} · №${String(i+1).padStart(2,'0')}</option>`).join('')}</select><span class="e award-vote-preview" data-emoji="${Number.isInteger(selected)?e(selected):''}">${shown}</span></div></div>`}).join('')+
  `<div class=award-vote-count id=awardVoteCount>${AWARD_VOTE_DEFS.filter(x=>Number.isInteger(awardDraft[x.key])).length} / ${AWARD_VOTE_DEFS.length} НОМИНАЦИЙ ВЫБРАНО</div></section>`;
@@ -1169,7 +1172,7 @@ function infoHTML(c){
 let favDraft=null,favGridBuilt=false;
 const renderFavGrid=()=>{
  const grid=$('#f_grid');
- // Build the 53 candidate buttons once; subsequent taps only toggle the selected state.
+ // Build all 72 candidate buttons once; subsequent taps only toggle the selected state.
  // Replacing innerHTML on every tap restarted all sticker players and made the whole sheet jump.
  if(!favGridBuilt||!grid.children.length){
   grid.innerHTML=CANDS.map((x,i)=>`<button type=button class="fv" data-fv="${i}" data-emoji="${x}" aria-label="Выбрать ${x}" aria-pressed="false" style="font-size:30px;padding:4px 0">${x}</button>`).join('');
