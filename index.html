@@ -67,6 +67,10 @@ details{background:var(--fill);border-radius:14px;padding:10px 14px;margin:8px 0
 .rxs{display:flex;gap:4px;margin:6px 0 0 6px;flex-wrap:wrap}.rx{background:rgba(51,144,236,.18);border-radius:99px;padding:2px 9px;font-size:16px}
 @media(prefers-color-scheme:dark){.tgw{background:#0e1621}.bub{background:#182533;color:#fff}}
 .gtabs{display:flex;gap:6px;overflow-x:auto;position:sticky;top:50px;z-index:3;margin:6px -18px 12px;padding:8px 18px;background:var(--bar);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}.gtabs button{white-space:nowrap;display:flex;flex-direction:column;align-items:center;padding:4px 14px;min-height:46px}.gtabs small{font-size:11px;opacity:.75;font-weight:500}
+/* Switching a group/round keeps the tab rail fixed; only candidate contents softly crossfade. */
+.group-results-swap{animation:groupContentsIn .34s cubic-bezier(.2,.75,.25,1) both;transform-origin:top center}
+@keyframes groupContentsIn{from{opacity:0;transform:translateY(7px);filter:blur(1.2px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
+
 .ctabs{display:flex;gap:8px;margin:14px 0 8px}.ctabs button{flex:1;display:flex;flex-direction:column;align-items:center;padding:6px 8px}.ctabs small{font-size:12px;opacity:.75}.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.ci{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:8px 10px}.ci .e{font-size:30px;margin:0}.ci .seg{margin-left:auto}.ci .seg button{padding:4px 8px;min-height:32px;font-size:13px}
 .sk{margin:4px 0 18px}.sk-tabs{display:flex;gap:6px;overflow-x:auto;padding:0 4px;margin-bottom:-1px}
 .sk-tab{border-radius:14px 14px 0 0;background:var(--fill);color:var(--mut);padding:8px 14px 10px;min-height:38px;white-space:nowrap;font-weight:600;font-size:14px}.sk-tab.on{background:var(--card);color:var(--ink);box-shadow:0 -4px 12px rgba(0,0,0,.05)}.sk-tab:disabled{opacity:.45;cursor:default}
@@ -186,14 +190,13 @@ main{position:relative}main::before{content:'✳  THE WINTER FILE  ✳';display:
 .stage-copy-tools label{display:grid;gap:5px;margin:8px 0;font-size:12px;color:var(--mut)}
 .stage-copy-tools textarea{width:100%;min-height:82px}
 .stage-copy-tools input{width:100%}
-.award-card{position:relative;overflow:hidden;min-height:150px;animation:resultRise .48s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*65ms)}
+.award-card{position:relative;overflow:hidden;min-width:0;min-height:150px;animation:resultRise .48s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*65ms)}
 .award-card::after{content:'';position:absolute;right:-20px;bottom:-29px;width:86px;height:86px;border:9px solid var(--tint);border-radius:50%;opacity:.09;pointer-events:none}
 .award-card .award-medal{display:block;font:italic 10px Georgia,serif;letter-spacing:.18em;color:var(--tint);margin-bottom:9px}
-.award-card .award-winners{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:5px 0 9px}
-.award-card .award-winners .e{font-size:35px;margin:0}
-.award-card b{display:block;font:700 16px Georgia,serif;text-transform:uppercase;letter-spacing:.01em}
-.award-card p{font-size:12px;margin:5px 0 0;line-height:1.45}
-.award-method{padding:10px 12px;margin:10px 0 14px;border-left:3px solid var(--tint);background:var(--fill);font-size:12px;color:var(--mut)}
+.award-card .award-winners{display:grid;grid-template-columns:repeat(auto-fit,minmax(30px,1fr));gap:4px;align-items:center;justify-items:center;width:100%;max-width:100%;min-width:0;margin:5px 0 9px}
+.award-card .award-winners .e{display:grid;place-items:center;width:100%;max-width:100%;min-width:0;font-size:clamp(20px,4.8vw,32px);line-height:1.12;margin:0;overflow:hidden}
+.award-card b{display:block;font:700 16px Georgia,serif;text-transform:uppercase;letter-spacing:.01em;overflow-wrap:anywhere}
+.award-card p{font-size:12px;margin:5px 0 0;line-height:1.45;overflow-wrap:anywhere}
 .locked-stage h1{max-width:16ch}
 @media(prefers-reduced-motion:reduce){.award-card{animation:none!important}}
 
@@ -427,6 +430,14 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 .message-reaction-slot.has-reaction{border-style:solid;border-color:color-mix(in srgb,var(--tint) 84%,transparent);background:color-mix(in srgb,var(--tint) 12%,transparent)}
 .message-reaction-slot.reaction-pop{animation:messageReactionPop .38s cubic-bezier(.18,.82,.22,1) both}
 @keyframes messageReactionPop{0%{opacity:.35;transform:scale(.78)}68%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:scale(1)}}
+.tgw{position:relative;overflow:visible}
+.message-reaction-animation{position:absolute;left:17px;bottom:calc(100% - 5px);z-index:12;display:grid;place-items:center;width:104px;height:104px;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.14));transform-origin:50% 80%;animation:fourthStickerBurst 1.45s cubic-bezier(.18,.82,.22,1) both}
+.message-reaction-animation tgs-player{display:block;width:100%;height:100%;background:transparent!important;--lottie-player-toolbar-height:0}
+.message-reaction-animation.fallback{font-size:74px;line-height:1}
+.message-reaction-animation.leaving{animation:fourthStickerLeave .22s ease-in both}
+@keyframes fourthStickerBurst{0%{opacity:0;transform:translateY(16px) scale(.42) rotate(-8deg)}26%{opacity:1;transform:translateY(-5px) scale(1.08) rotate(3deg)}44%{transform:translateY(0) scale(.98) rotate(-1deg)}58%,82%{opacity:1;transform:translateY(0) scale(1) rotate(0)}100%{opacity:0;transform:translateY(-10px) scale(.94)}}
+@keyframes fourthStickerLeave{to{opacity:0;transform:translateY(-12px) scale(.88)}}
+
 @media(prefers-color-scheme:dark){.bub{background:#171717;color:#fff;border-color:#494949}.bub::before{background:#171717}.message-reaction-slot{background:color-mix(in srgb,var(--tint) 16%,transparent);border-color:color-mix(in srgb,var(--tint) 78%,transparent)}.message-reaction-slot.is-empty{background:transparent;border-color:color-mix(in srgb,var(--tint) 34%,transparent)}}
 @media(max-width:520px){.bub{min-height:124px;padding:17px 17px 13px;border-radius:18px 18px 18px 6px}.message-copy{font-size:19px}.fourth-instruction{padding:11px 12px}}
 @media(prefers-reduced-motion:reduce){.message-reaction-slot.reaction-pop,.tgw{animation:none!important}}
@@ -696,10 +707,134 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 }
 .stage-recap .recap-rule{opacity:.9}
 
+
+/* Stage 2 quick rating: larger, tightly spaced and vertically centered 1–5 marks,
+   with a continuous tenth-step range placed exactly from the first to last mark. */
+#app .tile.ot .rating-scale{
+  position:relative!important;
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:44px 15px!important;
+  align-items:center!important;
+  justify-items:center!important;
+  gap:1px 0!important;
+  width:100%!important;
+  min-height:61px!important;
+  padding:0!important;
+  margin:0!important;
+  line-height:1!important;
+}
+#app .tile.ot .rating-mark{
+  display:grid!important;
+  place-items:center!important;
+  align-self:center!important;
+  justify-self:center!important;
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  min-height:42px!important;
+  margin:0!important;
+  padding:0!important;
+  border:1px solid var(--line)!important;
+  border-radius:50%!important;
+  background:var(--fill)!important;
+  color:var(--ink)!important;
+  font-size:23px!important;
+  font-weight:750!important;
+  font-variant-numeric:tabular-nums!important;
+  line-height:1!important;
+  text-align:center!important;
+  transform:none!important;
+  transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s ease,background .12s,color .12s,border-color .12s!important;
+  user-select:none!important;
+  -webkit-user-select:none!important;
+}
+#app .tile.ot .rating-mark.on,
+#app .tile.ot .rating-mark.half{
+  background:var(--fill)!important;
+  border-color:var(--line)!important;
+  color:var(--ink)!important;
+}
+#app .tile.ot .rating-mark.is-pressed{
+  transform:scale(1.14)!important;
+  background:var(--fill)!important;
+  border-color:var(--line)!important;
+  color:var(--ink)!important;
+  box-shadow:0 3px 10px rgba(0,0,0,.12)!important;
+}
+#app .tile.ot input.rating-slider{
+  position:absolute!important;
+  z-index:4!important;
+  left:10%!important;
+  top:0!important;
+  width:80%!important;
+  height:44px!important;
+  min-height:44px!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  background:transparent!important;
+  opacity:.001!important;
+  cursor:ew-resize!important;
+  touch-action:pan-y!important;
+  -webkit-appearance:none!important;
+  appearance:none!important;
+}
+#app .tile.ot input.rating-slider::-webkit-slider-runnable-track{height:44px;background:transparent;border:0}
+#app .tile.ot input.rating-slider::-webkit-slider-thumb{-webkit-appearance:none;width:1px;height:44px;background:transparent;border:0;box-shadow:none}
+#app .tile.ot input.rating-slider::-moz-range-track{height:44px;background:transparent;border:0}
+#app .tile.ot input.rating-slider::-moz-range-thumb{width:1px;height:44px;background:transparent;border:0;border-radius:0}
+#app .tile.ot .rating-readout{
+  grid-column:1/-1!important;
+  display:block!important;
+  align-self:center!important;
+  min-height:15px!important;
+  margin:0!important;
+  padding:0!important;
+  color:var(--mut)!important;
+  font-size:11px!important;
+  font-weight:650!important;
+  line-height:1!important;
+  font-variant-numeric:tabular-nums!important;
+  text-align:center!important;
+}
+#app .tile.ot .rating-scale:focus-within .rating-mark{outline-offset:2px}
+
+.durability-scale-hint{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 0 10px;color:var(--mut);font-size:11px;line-height:1.35}.durability-scale-hint span{width:50%;}.durability-scale-hint span:last-child{text-align:right}.durability-scale-hint b{color:var(--ink);font-size:12px}
+/* Final ceremony refinements: bronze-orange runner-up and editable final countdown. */
+.cmp .cb.runner-up i{background:#e58a35!important}
+@media(prefers-color-scheme:dark){.cmp .cb.runner-up i{background:#f0a04b!important}}
+.final-wait-screen{position:relative;margin:23px 0 30px;padding:clamp(24px,6vw,44px);overflow:hidden;background:linear-gradient(145deg,#29221d 0%,#171411 74%);color:#fff7e9;border:1px solid #6f5741;box-shadow:8px 8px 0 #c07a39,15px 15px 0 rgba(192,122,57,.2);animation:posterIn .8s cubic-bezier(.2,.8,.2,1) both}
+.final-wait-screen::before{content:'';position:absolute;right:-110px;top:-126px;width:300px;height:300px;border:2px solid #d5a35b;border-radius:50%;box-shadow:0 0 0 18px rgba(192,122,57,.15),0 0 0 42px rgba(213,163,91,.09),0 0 0 72px rgba(213,163,91,.05);pointer-events:none}
+.final-wait-screen::after{content:'THE FINAL';position:absolute;right:9px;bottom:-28px;color:rgba(255,247,233,.045);font:italic 76px/.9 Georgia,serif;letter-spacing:-.07em;pointer-events:none}
+.final-wait-overline,.final-wait-seal,.final-wait-title,.final-wait-copy,.final-wait-divider,.final-wait-date,.final-wait-count,.final-wait-count-label,.final-wait-foot,.final-wait-note,.final-wait-screen .waiting-organizer-photo,.final-wait-screen .waiting-photo-tools,.final-wait-screen .plan-editor{position:relative;z-index:1}
+.final-wait-overline{font-size:9px;font-weight:900;letter-spacing:.24em;color:#d9a85d;text-transform:uppercase}
+.final-wait-seal{display:inline-block;margin:24px 0 0;padding:6px 10px;border:1px solid #d08b46;color:#f0bd73;font-size:9px;font-weight:900;letter-spacing:.18em;transform:rotate(-2deg)}
+.final-wait-title{max-width:12ch;margin:21px 0 14px!important;color:#fff4df!important;font:700 clamp(38px,10vw,66px)/.94 Georgia,serif!important;letter-spacing:-.035em}
+.final-wait-copy{max-width:44ch;color:#e5d7c6;font:italic 15px/1.65 Georgia,serif}
+.final-wait-divider{height:5px;margin:25px 0 19px;background:linear-gradient(90deg,#c65c43 0 34%,#d7a152 34% 100%)}
+.final-wait-date{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:end;padding:12px 0;border-top:1px solid rgba(255,247,233,.25);border-bottom:1px solid rgba(255,247,233,.25)}
+.final-wait-date small{display:block;color:#d8a456;font-size:8px;letter-spacing:.2em;font-weight:900}.final-wait-date b{display:block;margin-top:5px;color:#fff2dc;font:700 clamp(15px,3vw,20px) Georgia,serif}.final-wait-date time{color:#fff2dc;text-align:right;font:italic clamp(16px,3.8vw,23px) Georgia,serif;white-space:nowrap}
+.final-wait-count{margin:19px 0 4px;color:#e0ad5c;font:italic clamp(23px,5.4vw,36px) Georgia,serif;letter-spacing:.02em}
+.final-wait-count-label{color:#c6b8a8;font-size:8px;font-weight:900;letter-spacing:.2em}
+.final-wait-foot{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-top:26px;padding-top:12px;border-top:1px solid rgba(255,247,233,.18);color:#bfb09e;font-size:8px;letter-spacing:.16em}.final-wait-foot strong{color:#e0ad5c}
+.final-wait-note{margin:15px 0 0!important;color:#d8c6b0!important;font:italic 12px/1.5 Georgia,serif}
+.final-wait-screen .plan-editor{background:#29231d;color:#f5ead8;border-color:#d5a35b}
+.final-wait-screen .plan-editor input,.final-wait-screen .plan-editor textarea{background:#1b1714;color:#fff7e9;border-color:#6f5741}
+.final-wait-screen .plan-editor button{background:#d08b46;color:#171411}
+.winner-title{margin-top:28px!important}
+@media(max-width:520px){.final-wait-date{grid-template-columns:1fr}.final-wait-date time{text-align:left}.final-wait-screen{box-shadow:5px 5px 0 #c07a39,9px 9px 0 rgba(192,122,57,.2)}}
+@media(prefers-reduced-motion:reduce){.final-wait-screen{animation:none!important}}
+
+#dlg{max-height:88vh;overflow:auto}
+@media(max-width:520px){#dlg{width:calc(100% - 16px);padding:16px}}
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
 <h3>Текст отдельной страницы «Запланировано»</h3><label>Надпись сверху<input id="a_plan_eyebrow" maxlength="60"></label><label>Заголовок<input id="a_plan_title" maxlength="100"></label><label>Основной текст<textarea id="a_plan_body" maxlength="500"></textarea></label><label>Нижняя подпись<input id="a_plan_note" maxlength="140"></label><div class="bar"><button type="button" id="a_plan_save">Сохранить текст страницы</button><span id="a_plan_ok" style="color:var(--mut);font-size:13px"></span></div>
+<h3>Особая страница после отправки финального бюллетеня</h3><p style="font-size:12px">Эту страницу увидят участники после отправки финального бюллетеня — до момента раскрытия победителя.</p><label>Надпись сверху<input id="a_final_wait_eyebrow" maxlength="70"></label><label>Заголовок<input id="a_final_wait_title" maxlength="120"></label><label>Основной текст<textarea id="a_final_wait_body" maxlength="700"></textarea></label><label>Нижняя подпись<input id="a_final_wait_note" maxlength="180"></label><div class="bar"><button type="button" id="a_final_wait_save">Сохранить страницу ожидания финала</button><span id="a_final_wait_ok" style="color:var(--mut);font-size:13px"></span></div>
+<h3>Текст объявления победителя</h3><p style="font-size:12px">Эта надпись появится под победившим символом на последней странице.</p><label>Заголовок<input id="a_winner_title" maxlength="120"></label><label>Подпись<textarea id="a_winner_body" maxlength="240"></textarea></label><div class="bar"><button type="button" id="a_winner_copy_save">Сохранить текст объявления</button><span id="a_winner_copy_ok" style="color:var(--mut);font-size:13px"></span></div>
 <details open><summary>Что делать</summary><ol><li>Протестируйте: стрелки ← → переключают этапы, «Добавить тестового соперника» голосует за второго игрока, «Сбросить» всё очищает.</li><li>Этап «Рассмотрение» заполнять не нужно: на нём сами участники голосуют по спорным эмодзи, а если спорных нет, он пропускается. Вам нужна только его дата.</li><li>Задайте название и даты, нажмите «Сохранить даты».</li><li>Участники входят по личному email и паролю. Доступ к бюллетеням и админским настройкам контролирует общая база Supabase.</li><li>Когда всё готово, нажмите «Официальный старт». Дальше всё идёт по датам само.</li></ol></details><div id="a_mode"></div><h3>Сообщения для Четвёрки</h3><p style="font-size:13px">По одному в строке. Участники увидят их как сообщения в Telegram и оценят, как под ними смотрится эмодзи.</p><textarea id="a_msgs" style="width:100%;min-height:110px"></textarea><div class="bar"><button type="button" id="a_msave">Сохранить сообщения</button><span id="a_mok" style="color:var(--mut);font-size:13px"></span></div><h3>Расписание по московскому времени</h3><p class="schedule-time-note">Все даты вводятся по Москве (МСК, UTC+3). Участникам сайт автоматически покажет время по часовому поясу их устройства.</p><h3>Заполнить автоматически</h3><label>Старт первого этапа · МСК<input type="datetime-local" id="a_t0"></label><label>Часов на этап<input type="number" id="a_h" value="24" style="width:90px"></label><div class="bar"><button type="button" id="a_fill">Заполнить даты</button></div>
 <h3>Даты вручную</h3><div id="a_t"></div><div class="bar"><button class="go" id="a_save">Сохранить даты</button><button value="c">Закрыть</button></div></form></dialog>
 <dialog id="authdlg"><form method="dialog"><h3 style="margin-top:0">Вход в архив</h3><p>Войдите или создайте аккаунт. При регистрации укажите имя — вы автоматически добавитесь в состав турнира как участник.</p><label>Имя (для регистрации)<input id="auth_name" maxlength="30" autocomplete="name" placeholder="Как вас показывать" required></label><label>Email<input id="auth_email" type="email" autocomplete="username" required placeholder="you@example.com"></label><label>Пароль<input id="auth_password" type="password" autocomplete="current-password" minlength="8" required placeholder="Минимум 8 символов"></label><p id="auth_status" style="font-size:13px;min-height:18px"></p><div class="bar"><button type="button" class="go" id="auth_signin">Войти</button><button type="button" id="auth_signup">Создать аккаунт</button><button value="c">Закрыть</button></div></form></dialog>
@@ -708,7 +843,7 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 <dialog id="rdlg"><form method="dialog"><h3 style="margin-top:0">Воскрешение</h3><p>Выберите одного из вылетевших или пропустите.</p><div id="r_grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(60px,1fr));max-height:50vh;overflow:auto"></div><div class="bar"><button type="button" id="r_skip">Пропустить</button><button value="c">Закрыть</button></div></form></dialog>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="./config.js"></script>
 <script>
-const FC=[['Универсальность',25,'Работает ли на любом сообщении?'],['Долговечность',20,'Представьте, что вы ставите эту реакцию много раз в неделю с декабря по февраль: не начнёт ли она раздражать, выглядеть устаревшей или терять естественность?'],['Без пассивной агрессии',15,'Не звучит ли как сарказм?'],['Чистота смысла',15,'«Просто увидел», без объяснений'],['Естественность в быту',10,'Выглядит как обычная реакция'],['Первое впечатление',5,'Что почувствовали сразу'],['Удобство каждый день',10,'Хочется ли ставить его постоянно?']];
+const FC=[['Универсальность',25,'Работает ли на любом сообщении?'],['Долговечность',20,'Насколько вероятно, что реакция останется естественной при частом использовании — несколько раз в неделю с декабря по февраль?'],['Без пассивной агрессии',15,'Не звучит ли как сарказм?'],['Чистота смысла',15,'«Просто увидел», без объяснений'],['Естественность в быту',10,'Выглядит как обычная реакция'],['Первое впечатление',5,'Что почувствовали сразу'],['Удобство каждый день',10,'Хочется ли ставить его постоянно?']];
 const AWARD_VOTE_DEFS=[
  {key:'hiddenGem',icon:'💎',title:'HIDDEN GEM',desc:'Самый недооценённый участник среди TOP 8.',pool:'top8'},
  {key:'coldPerfection',icon:'🧊',title:'COLD PERFECTION',desc:'Самый эстетичный символ — исключительно личный вкус.',pool:'all'},
@@ -718,7 +853,7 @@ const AWARD_VOTE_DEFS=[
  {key:'timelessIcon',icon:'♾️',title:'TIMELESS ICON',desc:'Кандидат, который не устареет и после этой зимы.',pool:'all'}
 ];
 const LV=['Отсеян на старте','','Исключён на рассмотрении','Остановился на отборе','Остановился в дуэлях','Остановился в четвёрке','Финалист','Победитель'];
-let viewK=null,activeG=0;const drafts={},norm=v=>Array.isArray(v)?(v.length==4?v:[v[0],(v[0]+v[1])/2,v[1],(v[0]+v[1])/2]):[v,v,v,v],omode=n=>n>=25?'A':n>=13?'B':'C',OTXT={A:n=>`Кандидатов много (${n}), поэтому быстрый отбор: одна общая оценка нейтральности от 1 до 5.`,B:n=>`Кандидатов ${n}: оцените два главных критерия от 0 до 5.`,C:n=>`Кандидатов ${n}: полный разбор, четыре критерия от 0 до 5.`};
+let viewK=null,activeG=0;const drafts={},norm=v=>Array.isArray(v)?(v.length==4?v:[v[0],(v[0]+v[1])/2,v[1],(v[0]+v[1])/2]):[v,v,v,v],omode=n=>n>=25?'A':n>=13?'B':'C',OTXT={A:n=>`Кандидатов много (${n}), поэтому быстрый отбор: одна общая оценка нейтральности от 1 до 5, с точностью до десятых долей балла.`,B:n=>`Кандидатов ${n}: оцените два главных критерия от 0 до 5.`,C:n=>`Кандидатов ${n}: полный разбор, четыре критерия от 0 до 5.`};
 const N=['Отсев','Рассмотрение','Отбор','Дуэли','Четвёрка','Финал'],CR=['Нейтральность','Гибкость','Без агрессии','Долговечность'],CRD=['Не приписывает сообщению лишнюю эмоцию.','Подходит к бытовым, серьёзным, смешным и бессмысленным сообщениям.','Не выглядит как насмешка, холодный ответ или укол.','Представьте десятки использований каждую неделю до конца февраля: не начнёт ли символ раздражать, выглядеть устаревшим или слишком заметным?'],
 H=['Свайпайте карточки: влево — нет, вверх — сомневаюсь, вправо — пусть проходит. Если все сказали одно и то же, решено сразу, иначе эмодзи уходит на рассмотрение.','Эти эмодзи оценили по-разному, поэтому решаем вместе: помиловать (эмодзи воскресает и идёт дальше) или не миловать (выбывает). Это голосование участников, организатору здесь ничего вводить не нужно. Проходимость считается так: «Ок» — 100%, «?» — 50%, «Нет» — 0%, в среднем по всем. Сверху самые проходимые. При равенстве голосов эмодзи остаётся.','Оцените по четырём критериям от 0 до 5. В «Долговечности» представьте не один удачный случай, а десятки использований каждую неделю с декабря по февраль: сохранится ли естественность и не начнёт ли символ раздражать?','В каждой паре выберите более нейтральный символ. Если оба хороши — отметьте «Оба хорошие» (каждый получает по 1 очку). Если оба плохие — «Оба плохие» (0 очков каждому). Обычная победа приносит 3 очка.','Насколько естественно эмодзи выглядит как ответ на сообщение? От 1 до 5.','Финал. Оцените обоих по семи критериям с разными весами. Побеждает тот, у кого больше итоговых очков из 100.'],
 CANDS='❤️ 👎 🔥 😘 👏 🤔 😱 🤬 🎉 🤩 🤢 🙏 👌 🥱 😇 🐳 ❤️‍🔥 🌚 🌭 💯 🤣 🏆 💔 🤨 😐 🍾 💋 🖕 😴 👻 🧑‍💻 👀 🎃 🙈 😨 ✍️ 🤗 🫡 ☃️ 💅 💘 🦄 😗 💊 🙊 😎 👾 🤷‍♂️ 🤷 🤷‍♀️ 😡 😂'.split(' '),
@@ -755,6 +890,9 @@ const V=k=>Object.values(bal).map(x=>x['b'+k]).filter(Boolean);
 // Local-only preview state for the Fourth stage: it never changes the ballot or Supabase data.
 const fourthMessageReactionState=new Map(),fourthMessageReactionKey=(mi,P)=>`${cfg.official?'official':'test'}:${uid||'guest'}:${P.join('-')}:${mi}`;
 const DEFAULT_PLAN={eyebrow:'THE INTERMISSION · WINTER FILE',title:'Следующая глава уже назначена.',body:'Текущий этап завершён для вас. Архив остаётся открыт, а следующая часть турнира начнётся строго по расписанию.',note:'Сохраняйте спокойствие. Решение уже близко.'};
+const DEFAULT_FINAL_WAIT={eyebrow:'THE FINAL COUNTDOWN · WINTER 2026/27',title:'Последняя глава почти открыта.',body:'Ваш финальный бюллетень принят. Последний подсчёт уже близко к завершению. Совсем скоро станет известно, какой символ получит право стать официальной реакцией этой зимы на целых три месяца.',note:'Три месяца. Один символ. Момент, которого ждали все участники.'};
+const DEFAULT_WINNER_COPY={title:'Официальный символ на три месяца',body:'Один символ. С декабря по февраль. Новая зимняя эпоха.'};
+const winnerCopyValue=()=>({...DEFAULT_WINNER_COPY,...(cfg.winnerCopy||{})});
 const waitKey=()=>`last-neutral-wait-${cfg.official?'official':'test'}-${uid||'guest'}`;
 function savedWait(){try{const v=localStorage.getItem(waitKey());return v==null?null:+v}catch{return null}}
 function setSavedWait(v){try{if(v==null)localStorage.removeItem(waitKey());else localStorage.setItem(waitKey(),String(v))}catch{}}
@@ -777,7 +915,7 @@ function compute(){const all=CANDS.map((_,i)=>i),R=[all],T=[],v0=V(0),n=v0.lengt
  all.forEach(i=>{if(p[i]==null)p[i]=0});const t3=[...P3].sort((a,b)=>p[b]-p[a]||s2[b]-s2[a]).slice(0,4),mx=Math.max(1,...Object.values(p)),E3=all.filter(i=>!t3.includes(i));rz[3]=rzf(3,E3);R[4]=rz[3]!=null?[...t3,rz[3]]:t3;T[3]=P3.map(i=>[i,p[i].toFixed(1)+' очк.',R[4].includes(i),p[i]/mx]);
  const v4=V(4),s4={};R[4].forEach(i=>{const a=[];v4.forEach(x=>cfg.msgs.forEach((_,m)=>{const q=x[i+'|'+m];if(q)a.push(+q)}));s4[i]=avg(a)});
  const t4=[...R[4]].sort((a,b)=>s4[b]-s4[a]||p[b]-p[a]).slice(0,2);T[4]=R[4].map(i=>[i,s4[i].toFixed(2)+' / 5',t4.includes(i),s4[i]/5]);R[5]=t4;
- const v5=V(5),fs={},hv={};t4.forEach(i=>{fs[i]=0;FC.forEach(([_n,wt],ci)=>{fs[i]+=wt*avg(v5.map(x=>+x[i+'|'+ci]).filter(Boolean))/10});hv[i]=v5.filter(x=>x.v==i).length});
+ const v5=V(5),fs={},hv={};t4.forEach(i=>{fs[i]=0;FC.forEach(([_n,wt],ci)=>{fs[i]+=wt*avg(v5.map(x=>+x[i+'|'+ci]).filter(Number.isFinite))/10});hv[i]=v5.filter(x=>x.v==i).length});
  const[a,b]=t4,w=t4.length<2?a:Math.abs(fs[a]-fs[b])>1e-9?(fs[a]>fs[b]?a:b):hv[a]>hv[b]?a:hv[b]>hv[a]?b:null;
  T[5]=t4.map(i=>[i,fs[i].toFixed(1)+' / 100',i===w,fs[i]/100]);return{R,T,w,out,dq,fs,E:{0:E0,2:E2,3:E3},rz,pass,kept,rev,n,reviewFinished:NP>0&&v1.length>=NP}}
 // этап «Рассмотрение» пропускается сам, если спорных нет
@@ -805,12 +943,12 @@ function form(s,P,all,c){c=c||compute();
    direct:'Все участники выбрали «Ок» — эмодзи прошёл сразу.',
    pending:'Причина прохождения появится после завершения голосования.'
   };
-  const cards=list.map(i=>{const why=reason(i),controls=m=='A'?`<div class=dots>${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}" data-v=${v} class="${D[i]>=v?'on':''}">${v}</button>`).join('')}</div>`:`<div class=ctl>${cr.map((cj,j)=>{const v=(D[i]||[])[j]??0;return`<label class=sl2><small title="${CRD[cj]}">${CRD[cj]} <span aria-hidden="true">ⓘ</span></small><input type=range min=0 max=5 value=${v} data-k="${i}" data-j=${j} data-n=${cr.length}><output>${v}</output></label>`}).join('')}</div>`;return`<div class="tile ot route-${why}"><span class=e>${e(i)}</span><div class="route-help"><button type=button class=route-help-trigger data-route-info="${esc(reasonText[why])}" aria-label="Почему этот эмодзи прошёл дальше?" aria-expanded="false">?</button></div><div class=ot-control-wrap>${controls}</div></div>`}).join('');
-  return gtabs(G.length,ag,G,all,'Группа')+cards+gnext(G.length,ag,all,'Группа')
+  const cards=list.map(i=>{const why=reason(i),currentRating=D[i]==null?3:Number(D[i]),ratingText=D[i]==null?'—':`${Number.isInteger(currentRating)?currentRating:currentRating.toFixed(1).replace('.',',')} / 5`,controls=m=='A'?`<div class="dots rating-scale">${[1,2,3,4,5].map(v=>`<span class="rating-mark" data-mark="${v}">${v}</span>`).join('')}<output class=rating-readout>${ratingText}</output><input class=rating-slider type=range min=1 max=5 step=0.1 value=${currentRating} data-rating=1 data-k="${i}" aria-label="Оценка нейтральности от 1 до 5, точность до десятых долей"></div>`:`<div class=ctl>${cr.map((cj,j)=>{const v=(D[i]||[])[j]??0;return`<label class=sl2><small title="${CRD[cj]}">${CRD[cj]} <span aria-hidden="true">ⓘ</span></small><input type=range min=0 max=5 value=${v} data-k="${i}" data-j=${j} data-n=${cr.length}><output>${v}</output></label>`}).join('')}</div>`;return`<div class="tile ot route-${why}"><span class=e>${e(i)}</span><div class="route-help"><button type=button class=route-help-trigger data-route-info="${esc(reasonText[why])}" aria-label="Почему этот эмодзи прошёл дальше?" aria-expanded="false">?</button></div><div class=ot-control-wrap>${controls}</div></div>`}).join('');
+  return gtabs(G.length,ag,G,all,'Группа')+`<div class=group-results-swap>${cards}</div>`+gnext(G.length,ag,all,'Группа')
  }
- if(s==3){const RD=rounds(P),ag=Math.min(activeG,RD.length-1),list=all?RD.flat():RD[ag];let h=gtabs(RD.length,ag,RD.map(rd=>rd.map(([a,b])=>a+'-'+b)),all,'Раунд');list.forEach(([a,b])=>{const k=a+'-'+b,t=i=>`<div class="tile ${D[k]==i?'on':''}" data-k="${k}" data-v="${i}"><span class=e>${e(i)}</span></div>`;h+=`<div class=duel>${t(a)}<span class=vs>против</span>${t(b)}<div class=none>${bt(k,'both','Оба хорошие')}${bt(k,'none','Оба плохие')}</div></div>`});return h+gnext(RD.length,ag,all,'Раунд')}
+ if(s==3){const RD=rounds(P),ag=Math.min(activeG,RD.length-1),list=all?RD.flat():RD[ag];let h=gtabs(RD.length,ag,RD.map(rd=>rd.map(([a,b])=>a+'-'+b)),all,'Раунд'),content='';list.forEach(([a,b])=>{const k=a+'-'+b,t=i=>`<div class="tile ${D[k]==i?'on':''}" data-k="${k}" data-v="${i}"><span class=e>${e(i)}</span></div>`;content+=`<div class=duel>${t(a)}<span class=vs>против</span>${t(b)}<div class=none>${bt(k,'both','Оба хорошие')}${bt(k,'none','Оба плохие')}</div></div>`});return h+`<div class=group-results-swap>${content}</div>`+gnext(RD.length,ag,all,'Раунд')}
  if(s==4)return `<div class=fourth-instruction><b>Нажмите дважды на сообщение, чтобы посмотреть, как выглядит реакция.</b><span>Каждое следующее двойное нажатие покажет следующий эмодзи.</span></div>`+cfg.msgs.map((m,mi)=>{const key=fourthMessageReactionKey(mi,P),ri=fourthMessageReactionState.get(key),chosen=Number.isInteger(ri)?P[ri]:null,reaction=chosen!=null?`<span class="message-reaction-slot has-reaction" data-message-reaction="${mi}" data-emoji="${esc(e(chosen))}" aria-label="Выбрана реакция ${esc(e(chosen))}"></span>`:`<span class="message-reaction-slot is-empty" data-message-reaction="${mi}" aria-label="Пустое место для реакции"></span>`;return `<div class=tgw style="--i:${mi}"><div class=bub data-message-preview="${mi}" data-preview-key="${esc(key)}" data-reaction-values="${P.join(',')}" role=button tabindex=0 aria-label="Дважды нажмите, чтобы посмотреть следующую реакцию"><div class=message-label>СООБЩЕНИЕ ${String(mi+1).padStart(2,'0')}</div><div class=message-copy>${esc(m)}</div><div class=message-footer>${reaction}</div></div></div>`+P.map((i,pi)=>`<div class=row style="--i:${mi*P.length+pi}"><span class=e style="margin:0;font-size:32px">${e(i)}</span><span class=dots style="margin-left:auto">${[1,2,3,4,5].map(v=>`<button data-dot=1 data-k="${i}|${mi}" data-v=${v} class="${D[i+'|'+mi]>=v?'on':''}">${v}</button>`).join('')}</span></div>`).join('')}).join('');
- return`<p style="margin-top:0">Оцените обоих финалистов по семи критериям от 1 до 10. У критериев разный вес: чем он выше, тем сильнее влияет на итог из 100.</p>`+FC.map(([n,wt,d],ci)=>`<div class=tile style="margin-bottom:12px"><b>${n}</b> <span class=chip>вес ${wt}%</span><p style="margin:2px 0 8px;font-size:13px">${d}</p>${P.map(i=>{const v=D[i+'|'+ci]??5;return`<label class=sl style="grid-template-columns:44px 1fr 24px"><span style="font-size:28px">${e(i)}</span><input type=range min=1 max=10 value=${v} data-k="${i}|${ci}" data-fin=1><output>${v}</output></label>`}).join('')}</div>`).join('')+`<div class=tile><b>Голос сердца</b><p style="margin:2px 0 8px;font-size:13px">Решает только при равенстве очков.</p><div class=seg>${P.map(i=>bt('v',i,`<span style="font-size:28px">${e(i)}</span>`)).join('')}</div></div>`}
+ return`<p style="margin-top:0">Оцените обоих финалистов по семи критериям от 0 до 10. У критериев разный вес: чем он выше, тем сильнее влияет на итог из 100.</p>`+FC.map(([n,wt,d],ci)=>`<div class=tile style="margin-bottom:12px"><b>${n}</b> <span class=chip>вес ${wt}%</span><p style="margin:2px 0 8px;font-size:13px">${d}</p>${ci===1?`<div class="durability-scale-hint"><span><b>0</b> — быстро надоест, начнёт раздражать</span><span><b>10</b> — останется естественной всю зиму</span></div>`:''}${P.map(i=>{const v=D[i+'|'+ci]??5;return`<label class=sl style="grid-template-columns:44px 1fr 24px"><span style="font-size:28px">${e(i)}</span><input type=range min=0 max=10 value=${v} data-k="${i}|${ci}" data-fin=1 aria-label="${n}: от 0 до 10"><output>${v}</output></label>`}).join('')}</div>`).join('')+`<div class=tile><b>Голос сердца</b><p style="margin:2px 0 8px;font-size:13px">Решает только при равенстве очков.</p><div class=seg>${P.map(i=>bt('v',i,`<span style="font-size:28px">${e(i)}</span>`)).join('')}</div></div>`}
 let hist=[],curP=[],busy=false;
 const deckHTML=()=>`<div id=deck></div><div class=acts><button class="rb un" data-act=undo aria-label="Отменить">↶</button><button class="rb no" data-act=no aria-label="Нет">✕</button><button class="rb dbt" data-act=doubt aria-label="Сомневаюсь">?</button><button class="rb ok" data-act=pass aria-label="Пусть проходит">✓</button></div><p class=hint>Влево — нет, вверх — сомневаюсь, вправо — пусть проходит.</p><div id=cats></div>`;
 let catTab=null;
@@ -958,7 +1096,7 @@ function pathHTML(w,c){const{R,T,out,fs}=c,Rn=[...R,[w]],ms=cfg.msgs,f1=a=>a.toF
  st.push({t:'Дуэли',s:`${lab(3)} · ${rk(3)}`,ch:[L+Dr==0?`Все ${W} дуэлей выиграл без поражений`:`Побед ${W}, ничьих ${Dr}, поражений ${L}`,lost!=null?`Проиграл только ${e(lost)}`:hard?`Тяжелее всего далась победа над ${e(hard[0])}`:''].filter(Boolean),g:gone(3)});
  const v4=V(4),pm=ms.map((_,m)=>avg(v4.map(x=>+x[w+'|'+m]).filter(Boolean))),bm=pm.indexOf(Math.max(...pm)),wm=pm.indexOf(Math.min(...pm));
  st.push({t:'Четвёрка',s:`${lab(4)} · ${rk(4)}`,ch:ms.length?[`Лучше всего на «${esc(ms[bm])}»: ${f1(pm[bm])}`,`Хуже всего на «${esc(ms[wm])}»: ${f1(pm[wm])}`]:[],g:gone(4)});
- const rv=R[5].find(i=>i!=w),v5=V(5),cs=FC.map(([n],ci)=>{const g=i=>avg(v5.map(x=>+x[i+'|'+ci]).filter(Boolean));return[n,g(w)-(rv!=null?g(rv):0)]}).sort((x,y)=>y[1]-x[1]);
+ const rv=R[5].find(i=>i!=w),v5=V(5),cs=FC.map(([n],ci)=>{const g=i=>avg(v5.map(x=>+x[i+'|'+ci]).filter(Number.isFinite));return[n,g(w)-(rv!=null?g(rv):0)]}).sort((x,y)=>y[1]-x[1]);
  st.push({t:'Финал',s:rv!=null?`${fs[w].toFixed(1)} : ${fs[rv].toFixed(1)} очков`:`${fs[w].toFixed(1)} очков`,ch:[rv!=null?`Против ${e(rv)}, разрыв ${(fs[w]-fs[rv]).toFixed(1)}`:'',`Сильнее всего оторвался: ${cs[0][0].toLowerCase()}`,`Слабее всего: ${cs[cs.length-1][0].toLowerCase()}`].filter(Boolean),g:rv!=null?e(rv)+' (серебро)':''});
  const flow=[R[0].length,R[2].length,R[3].length,R[4].length,R[5].length,1].join(' → ');
  window._pt=e(w)+' — путь победителя\n'+flow+'\n'+st.map(x=>`${x.t}: ${x.s}. ${x.ch.join('; ')}`).join('\n');
@@ -1019,11 +1157,11 @@ function infoHTML(c){
  // 11 — Peacekeeper, using the explicit anti-aggression score from qualification.
  if(top8.length){const calm=i=>mean(v2.filter(x=>x[i]!=null).map(x=>norm(x[i])[2]));const eligible=top8.filter(i=>v2.some(x=>x[i]!=null));if(eligible.length){const mx=Math.max(...eligible.map(calm));add('🕊️','PEACEKEEPER',eligible.filter(i=>Math.abs(calm(i)-mx)<1e-8),`Лучшая средняя оценка по критерию «Без пассивной агрессии»: ${mx.toFixed(2)} из 5.`,`Среднее значение третьего критерия отбора среди TOP 8.`)}}
  const n0=R[0].length,fun=[['Старт',n0],['Отбор',R[2].length],['Дуэли',R[3].length],['Четвёрка',R[4].length],['Финал',R[5].length],['Победитель',w==null?0:1]];
- const sil=R[5].find(i=>i!==w),cmp=FC.map(([n,wt],ci)=>{const g=i=>mean(v5.map(x=>+x[i+'|'+ci]).filter(Boolean)),a=w!=null?g(w):0,b=sil!=null?g(sil):0;return`<div class=cmp><small>${n} · вес ${wt}% · ${a.toFixed(1)} : ${b.toFixed(1)}</small><div class="cb g"><i style="width:${a*10}%"></i></div><div class=cb><i style="width:${b*10}%"></i></div></div>`}).join('');
+ const sil=R[5].find(i=>i!==w),cmp=FC.map(([n,wt],ci)=>{const g=i=>mean(v5.map(x=>+x[i+'|'+ci]).filter(Number.isFinite)),a=w!=null?g(w):0,b=sil!=null?g(sil):0;return`<div class=cmp><small>${n} · вес ${wt}% · ${a.toFixed(1)} : ${b.toFixed(1)}</small><div class="cb g"><i style="width:${a*10}%"></i></div><div class="cb runner-up"><i style="width:${b*10}%"></i></div></div>`}).join('');
  const fl=favBallots.map(x=>({n:x.n||'без имени',f:x.fav,l:reached(x.fav)})),mxl=Math.max(0,...fl.map(x=>x.l));
  return`<h2>Итоги в картинках</h2>`+fun.map(([n,k],i)=>`<div class=fn><span>${n}</span><div class="fb ${i===5?'g':''}" style="width:${Math.max(8,k/n0*100)}%"><b>${k}</b></div></div>`).join('')
- +`<h2>Финал: за счёт чего</h2><p>${w!=null?e(w)+' золотом':''}${sil!=null?', '+e(sil)+' синим':''}. Итог: ${w!=null?fs[w].toFixed(1):'—'}${sil!=null?' : '+fs[sil].toFixed(1):''} из 100.</p>`+cmp
- +`<h2>THE NEUTRAL AWARDS</h2><div class=award-method>В программе есть три способа получить награду: точный подсчёт этапов, прямое голосование и гибрид — голосование плюс статистика турнира. Спорные категории без понятной формулы убраны.</div><div class=grid>${awards.map((a,j)=>`<div class="tile award-card" style="--i:${j}"><span class=award-medal>${a.icon} · AWARD ${String(j+1).padStart(2,'0')}</span><div class=award-winners>${a.ids.map(i=>`<span class=e>${e(i)}</span>`).join('')}</div><b>${a.title}</b><span class=award-vote-tag>${a.kind}</span><p>${esc(a.reason)}</p><p><strong>Подсчёт:</strong> ${esc(a.formula)}</p></div>`).join('')}</div>`
+ +`<h2>Финал: за счёт чего</h2><p>${w!=null?e(w)+' — золото':''}${sil!=null?', '+e(sil)+' — второе место, оранжевый акцент':''}. Итог: ${w!=null?fs[w].toFixed(1):'—'}${sil!=null?' : '+fs[sil].toFixed(1):''} из 100.</p>`+cmp
+ +`<h2>THE NEUTRAL AWARDS</h2><div class=grid>${awards.map((a,j)=>`<div class="tile award-card" style="--i:${j}"><span class=award-medal>${a.icon} · AWARD ${String(j+1).padStart(2,'0')}</span><div class=award-winners>${a.ids.map(i=>`<span class=e>${e(i)}</span>`).join('')}</div><b>${a.title}</b><p>${esc(a.reason)}</p></div>`).join('')}</div>`
  +(fl.length?`<h2>Проклятие фаворита</h2>`+fl.map(x=>`<div class=res><span class=e>${e(x.f)}</span><span>${esc(x.n)}</span><small>${reachedName(x.l)}</small></div>`).join('')+`<p>${fl.some(x=>x.f===w)?'Победитель был чьим-то фаворитом.':'Победитель не был ничьим фаворитом.'} Лучший прогноз: ${fl.filter(x=>x.l===mxl).map(x=>esc(x.n)).join(', ')}.</p>`:'')
 }
 let favDraft=null,favGridBuilt=false;
@@ -1096,6 +1234,13 @@ const tzDate=k=>cfg.official?(cfg.starts?.[k]?fmt(cfg.starts[k]):'дата по�
 function plannedPageHTML(s,c){const k=nextScheduledStage(s,c),t=cfg.starts?.[k]?Date.parse(cfg.starts[k]):0,page={...DEFAULT_PLAN,...(cfg.plannedPage||{})},teaser=tz[k]||{},personalPhoto=tz._waiting?.img||'';
  const editor=unlocked?`<div class=plan-editor><label>Надпись сверху<input id=planEditEyebrow maxlength=60 value="${esc(page.eyebrow)}"></label><label>Заголовок<input id=planEditTitle maxlength=100 value="${esc(page.title)}"></label><label>Текст<textarea id=planEditBody maxlength=500>${esc(page.body)}</textarea></label><label>Подпись<input id=planEditNote maxlength=140 value="${esc(page.note)}"></label><button type=button id=savePlanPage>Сохранить текст</button></div>`:'';
  return`<section class=planned-screen><div class=plan-overline>${esc(page.eyebrow)}</div><h1 class=plan-title>${esc(page.title)}</h1><p class=plan-copy>${esc(page.body)}</p>${personalPhoto?`<img class=waiting-organizer-photo src="${personalPhoto}" alt="Фото организатора">`:''}${unlocked?`<div class=waiting-photo-tools><button type=button class=plus data-tzk="_waiting">${personalPhoto?'Заменить фото организатора':'＋ Добавить моё фото на страницу ожидания'}</button></div>`:''}${teaser.img?`<img class=tzi src="${teaser.img}" alt="" style="position:relative;z-index:1;max-height:210px;border:1px solid var(--gold);border-radius:0">`:''}<div class=plan-rule></div><div class=plan-date><div><small>СЛЕДУЮЩЕЕ СОБЫТИЕ</small><b>${k===6?'ИТОГИ / КОРОНАЦИЯ':k===0?'ОТКРЫТИЕ ТУРНИРА':N[k]}</b></div><time>${t?new Date(t).toLocaleString('ru',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'ДАТА НЕ НАЗНАЧЕНА'}</time></div><div id=planCountdown class=plan-count data-target="${t||0}">${countdownText(t)}</div><div class=plan-count-label>ОБРАТНЫЙ ОТСЧЁТ ДО ОТКРЫТИЯ</div><div class=plan-bottom><span>THE NEUTRAL PROJECT</span><strong>FILE / ${String(k+1).padStart(2,'0')} OF 07</strong></div>${page.note?`<p class=plan-copy style="font-size:12px;margin:18px 0 0">${esc(page.note)}</p>`:''}${editor}${unlocked?`<button type=button class=plus data-tzk=${k}>＋ Добавить афишу этапа</button>`:''}</section>${unlocked&&teaser.note?`<p class=gone>Подпись организатора: ${esc(teaser.note)}</p>`:''}${s>=0?`<div class=bar><button type=button id=planArchive>Открыть архив текущего этапа ↗</button></div>`:''}`}
+function finalWaitingPageHTML(s,c){
+ const t=cfg.starts?.[6]?Date.parse(cfg.starts[6]):0,
+  page={...DEFAULT_FINAL_WAIT,...(cfg.finalWaitPage||{})},
+  personalPhoto=tz._waiting?.img||'',
+  editor=unlocked?`<div class=plan-editor><div class=plan-editor-title>ORGANIZER / FINAL WAIT PAGE</div><label>Надпись сверху<input id=finalWaitEyebrow maxlength=70 value="${esc(page.eyebrow)}"></label><label>Заголовок<input id=finalWaitTitle maxlength=120 value="${esc(page.title)}"></label><label>Основной текст<textarea id=finalWaitBody maxlength=700>${esc(page.body)}</textarea></label><label>Нижняя подпись<input id=finalWaitNote maxlength=180 value="${esc(page.note)}"></label><button type=button id=saveFinalWaitPage>Сохранить текст ожидания финала</button></div>`:'';
+ return`<section class=final-wait-screen><div class=final-wait-overline>${esc(page.eyebrow)}</div><div class=final-wait-seal>FINAL BALLOT · SEALED</div><h1 class=final-wait-title>${esc(page.title)}</h1><p class=final-wait-copy>${esc(page.body)}</p>${personalPhoto?`<img class=waiting-organizer-photo src="${personalPhoto}" alt="Фото организатора">`:''}${unlocked?`<div class=waiting-photo-tools><button type=button class=plus data-tzk="_waiting">${personalPhoto?'Заменить фото организатора':'＋ Добавить моё фото на страницу ожидания'}</button></div>`:''}<div class=final-wait-divider></div><div class=final-wait-date><div><small>СЛЕДУЮЩЕЕ СОБЫТИЕ</small><b>РАСКРЫТИЕ ФИНАЛА</b></div><time>${t?new Date(t).toLocaleString('ru',{day:'2-digit',month:'long',hour:'2-digit',minute:'2-digit'}):'Дата ещё не назначена'}</time></div><div id=planCountdown class=final-wait-count data-target="${t||0}">${countdownText(t)}</div><div class=final-wait-count-label>ДО ОБЪЯВЛЕНИЯ ОФИЦИАЛЬНОГО СИМВОЛА</div><div class=final-wait-foot><span>THE NEUTRAL PROJECT</span><strong>THE FINAL / 06</strong></div>${page.note?`<p class=final-wait-note>${esc(page.note)}</p>`:''}${editor}</section>`;
+}
 function stageClosedPhrase(k){return ['ещё не начался','ещё не началось','ещё не начался','ещё не начались','ещё не началась','ещё не начался'][k]||'ещё не начался'}
 function stageCopyValue(k){const x=(cfg.stageCopy||{})[k]||{};return{title:x.title||N[k]||'Этап',body:x.body||H[k]||'Этот этап пока закрыт.'}}
 function stageCopyToolsHTML(k){if(!unlocked)return'';const x=stageCopyValue(k),editing=editingStageCopy===k;return editing?`<div class=stage-copy-tools><div class=admin-tag>ORGANIZER / EDIT THIS PAGE</div><label>Заголовок<input id=stageCopyTitle maxlength=70 value="${esc(x.title)}"></label><label>Текст страницы<textarea id=stageCopyBody maxlength=700>${esc(x.body)}</textarea></label><div class=bar><button type=button id=saveStageCopy data-stage=${k}>Сохранить текст</button><button type=button id=cancelStageCopy>Отмена</button></div></div>`:`<div class=stage-copy-tools><div class=admin-tag>ORGANIZER MODE</div><button type=button id=editStageCopy data-stage=${k}>✎ Изменить текст этой страницы</button></div>`}
@@ -1140,15 +1285,15 @@ function draw(){const[s,c]=eff(),{R,T,w}=c,P=R[s]||[];let h='';
  if(!cfg.official)h+='<div class=banner>Тестовый режим: ваши голоса в итог не попадут.</div>';
  h+=headHTML(s,c,cur,waiting&&!view);
  if(view){if(viewK>s)h+=lockedStageHTML(viewK,c,s);else h+=viewHTML(T,viewK,waiting)}
- else if(waiting)h+=plannedPageHTML(s,c);
- else if(s==6)h+=w!=null?(winnerRevealed?`<div class=win><div class=winner-kicker>THE SUCCESSOR · WINTER 2026/27</div><span class=crown>${e(w)}</span><h2 style="margin-top:28px">Официальный нейтральный символ</h2><p class=winner-caption>Один символ. Три месяца. Новая эпоха.</p></div>`+pathHTML(w,c)+infoHTML(c):finalIntroHTML(c)):`<p>В финале ничья. Решение за организатором.</p>`;
+ else if(waiting)h+=(s===5?finalWaitingPageHTML(s,c):plannedPageHTML(s,c));
+ else if(s==6)h+=w!=null?(winnerRevealed?(()=>{const copy=winnerCopyValue();return `<div class=win><div class=winner-kicker>THE SUCCESSOR · WINTER 2026/27</div><span class=crown>${e(w)}</span><h2 class=winner-title>${esc(copy.title)}</h2><p class=winner-caption>${esc(copy.body)}</p></div>`+pathHTML(w,c)+infoHTML(c)})():finalIntroHTML(c)):`<p>В финале ничья. Решение за организатором.</p>`;
  else if(s<0)h+=plannedPageHTML(s,c);
  else{const dk=(cfg.official?'o':'t')+s;D=drafts[dk]||(drafts[dk]=JSON.parse(JSON.stringify((bal[uid]||{})['b'+s]||{})));const sent=!!(bal[uid]||{})['b'+s],ro=!uid||!canW;
   h+=stageRecapHTML(s,c);h+=`<p>${stageCopyValue(s).body+(s==2?' '+OTXT[omode(P.length)](P.length)+(P.length>12?' Список разбит на группы, одинаковые для всех: оценивайте их по очереди вкладками.':''):s==3?' Дуэли идут раундами по 4 пары, переключайте раунды вкладками.':'')}</p>${unlocked?stageCopyToolsHTML(s):''}${s==0||!myName()?`<div class=bar><input id=myname placeholder="Ваше имя" maxlength=30 value="${myName().replace(/"/g,'')}" style="flex:1"></div>`:''}${s==0?favBar():''}${(()=>{const x=s==2?c.rz[0]:s==3?c.rz[2]:s==4?c.rz[3]:null;return x!=null?`<p>🕊 Воскрешён: ${e(x)}. Он добавлен в этот этап, оцените его тоже.</p>`:''})()}${rkOf(s,c)!=null?rzBar(rkOf(s,c),c):''}${s===5?awardVotingHTML(c):''}<div class=bar><span style="color:var(--mut);font-size:14px">${cfg.official?'Закрывается: '+fmt(cfg.starts?.[s+1])+'.':'Этап переключает организатор.'} Проголосовали (${V(s).length}): ${Object.values(bal).filter(x=>x['b'+s]).map(x=>x.n||'без имени').join(', ')||'пока никто'}.${sent?' Ваш бюллетень принят, его можно менять до закрытия.':''}</span></div>${ro?'<p>Для голосования войдите в подтверждённый аккаунт. При первом входе вы автоматически добавитесь в турнир под именем из регистрации.</p>':''}${form(s,P,false,c)}
   <dialog class=sheet id=sheet><div class=sh-h><h2 style="margin:0">Ваш бюллетень</h2><p id=smiss style="margin:4px 0 0"></p><p style="margin:2px 0 0">Всё можно поправить кнопками, потом подтвердите.</p></div><div id=sbody></div><div class=sh-f><button id=back>Назад</button><button class=go id=conf>Подтвердить и отправить</button></div></dialog>
   <div class=sticky><span id=cnt style="color:var(--mut);font-size:14px"></span><button class=go id=ok ${ro?'disabled':''}>Проверить и отправить</button></div>`}
  const done=view?0:(waiting?Math.min(s+1,6):Math.min(s,6));for(let k=0;k<done;k++){if(k==1&&!R[1].length)continue;const rows=T[k].slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]),qualified=rows.filter(x=>x[2]).length;h+=`<details class=result-fold><summary><span><small>АРХИВ · ЭТАП 0${k+1}</small><b>Итоги: ${N[k]}</b></span><strong>${qualified}/${rows.length} прошли <i>⌄</i></strong></summary><div class=result-infographic><div class=infographic-head><span>RESULTS / ${String(k+1).padStart(2,'0')}</span><b>${rows.length} КАНДИДАТОВ</b></div>${rows.map(([i,l,a,f],j)=>{const reviewOutcome=k===0&&R[1].includes(i)?(c.reviewFinished?(c.kept.includes(i)?'РАССМОТРЕНИЕ → ПОМИЛОВАН':'РАССМОТРЕНИЕ → ВЫБЫЛ'):'РАССМОТРЕНИЕ'):null;return `<div class="res ${a?'':'out'}" style="--i:${j}"><i style="width:${Math.max(3,f*100)}%"></i><span class=rank-tag>${String(j+1).padStart(2,'0')}</span><span class=e>${e(i)}</span><span class=result-name>${esc(l)}</span><small class="${reviewOutcome?'review-outcome':''}">${reviewOutcome||(a?'ДАЛЬШЕ':'ВЫБЫЛ')}</small></div>`}).join('')}</div></details>`}
- $('#app').innerHTML=h;{const dqs=new Set((c.dq||[]).map(e));$('#app').querySelectorAll('.tile:not(.ot),.res,.row,.crown').forEach(x=>{if(dqs.has((x.querySelector('.e')||x).textContent.trim())){x.classList.add('q');x.insertAdjacentHTML('beforeend','<span class=qb tabindex=0 title="'+QT+'">?</span>')}})}
+ $('#app').innerHTML=h;if(s!==6){const dqs=new Set((c.dq||[]).map(e));$('#app').querySelectorAll('.tile:not(.ot),.res,.row,.crown').forEach(x=>{if(dqs.has((x.querySelector('.e')||x).textContent.trim())){x.classList.add('q');x.insertAdjacentHTML('beforeend','<span class=qb tabindex=0 title="'+QT+'">?</span>')}})}
  $('#brand').textContent=ttl();document.title=ttl();count();updatePlanClock();if(s==0&&!waiting&&!view)initDeck(P);
  if((s==2||s==3)&&!view&&!waiting){const ak=(cfg.official?'o':'t')+s;if(!played[ak]){played[ak]=1;try{playShuffle(P,s==3?'duel':'sel',s==3?rounds(P)[0]:groups(P,gsz(P.length)))}catch{}}}
  $('#sheet')?.addEventListener('close',()=>{if(stage()==0)renderDeck();count()});
@@ -1162,13 +1307,20 @@ $('#app').addEventListener('click',ev=>{
  const note=document.createElement('span');note.className='route-help-text';note.setAttribute('role','note');note.textContent=b.dataset.routeInfo||'Причина прохождения не указана.';
  host.appendChild(note);b.setAttribute('aria-expanded','true');
 });
-$('#app').addEventListener('click',async ev=>{const t=ev.target.closest('[data-k],#ok,#back,#conf,#cp,.qb,#favbtn,[data-st],#vback,#revealWinner,#rzbtn,[data-g],.plus,#planArchive,#savePlanPage,#editStageCopy,#saveStageCopy,#cancelStageCopy');if(!t)return;
- if(t.dataset.st!=null&&!t.dataset.k){viewK=+t.dataset.st==eff()[0]?null:+t.dataset.st;return draw()}if(t.id==='editStageCopy'&&unlocked){editingStageCopy=+t.dataset.stage;return draw()}if(t.id==='cancelStageCopy'){editingStageCopy=null;return draw()}if(t.id==='saveStageCopy'&&unlocked){const k=+t.dataset.stage,title=$('#stageCopyTitle')?.value.trim()||N[k],body=$('#stageCopyBody')?.value.trim()||H[k];try{await setCfg({stageCopy:{...(cfg.stageCopy||{}),[k]:{title,body}}});editingStageCopy=null;toast('Текст этапа сохранён');draw()}catch{toast('Не удалось сохранить текст этапа')}return}if(t.id=='planArchive'){viewK=eff()[0];return draw()}if(t.id=='savePlanPage'){const plannedPage={eyebrow:$('#planEditEyebrow')?.value.trim()||DEFAULT_PLAN.eyebrow,title:$('#planEditTitle')?.value.trim()||DEFAULT_PLAN.title,body:$('#planEditBody')?.value.trim()||DEFAULT_PLAN.body,note:$('#planEditNote')?.value.trim()||''};try{await setCfg({plannedPage});toast('Текст страницы сохранён');draw()}catch{toast('Не удалось сохранить текст страницы')}return}if(t.classList.contains('plus')){tzK=t.dataset.tzk;$('#tz_file').value='';$('#tz_file').click();return}if(t.id=='vback'){viewK=null;return draw()}if(t.id=='revealWinner'){winnerRevealed=true;draw();window.scrollTo({top:0,behavior:'smooth'});return}if(t.dataset.g!=null&&!t.dataset.k){activeG=+t.dataset.g;draw();window.scrollTo({top:0,behavior:'smooth'});return}if(t.id=='rzbtn'){const c=eff()[1],rk=+t.dataset.rk;$('#r_grid').innerHTML=c.E[rk].map(i=>`<button type=button class=fv data-rv="${i}" style="font-size:30px;padding:4px 0">${e(i)}</button>`).join('');$('#rdlg').dataset.rk=rk;return $('#rdlg').showModal()}if(t.id=='favbtn')return openFav();if(t.classList.contains('qb'))return toast(QT);if(t.id=='ok')return openSheet();if(t.id=='back')return $('#sheet').close();
+$('#app').addEventListener('click',async ev=>{const t=ev.target.closest('[data-k],#ok,#back,#conf,#cp,.qb,#favbtn,[data-st],#vback,#revealWinner,#rzbtn,[data-g],.plus,#planArchive,#savePlanPage,#saveFinalWaitPage,#editStageCopy,#saveStageCopy,#cancelStageCopy');if(!t)return;
+ if(t.dataset.st!=null&&!t.dataset.k){viewK=+t.dataset.st==eff()[0]?null:+t.dataset.st;return draw()}if(t.id==='editStageCopy'&&unlocked){editingStageCopy=+t.dataset.stage;return draw()}if(t.id==='cancelStageCopy'){editingStageCopy=null;return draw()}if(t.id==='saveStageCopy'&&unlocked){const k=+t.dataset.stage,title=$('#stageCopyTitle')?.value.trim()||N[k],body=$('#stageCopyBody')?.value.trim()||H[k];try{await setCfg({stageCopy:{...(cfg.stageCopy||{}),[k]:{title,body}}});editingStageCopy=null;toast('Текст этапа сохранён');draw()}catch{toast('Не удалось сохранить текст этапа')}return}if(t.id=='planArchive'){viewK=eff()[0];return draw()}if(t.id=='savePlanPage'){const plannedPage={eyebrow:$('#planEditEyebrow')?.value.trim()||DEFAULT_PLAN.eyebrow,title:$('#planEditTitle')?.value.trim()||DEFAULT_PLAN.title,body:$('#planEditBody')?.value.trim()||DEFAULT_PLAN.body,note:$('#planEditNote')?.value.trim()||''};try{await setCfg({plannedPage});toast('Текст страницы сохранён');draw()}catch{toast('Не удалось сохранить текст страницы')}return}if(t.id=='saveFinalWaitPage'){const finalWaitPage={eyebrow:$('#finalWaitEyebrow')?.value.trim()||DEFAULT_FINAL_WAIT.eyebrow,title:$('#finalWaitTitle')?.value.trim()||DEFAULT_FINAL_WAIT.title,body:$('#finalWaitBody')?.value.trim()||DEFAULT_FINAL_WAIT.body,note:$('#finalWaitNote')?.value.trim()||''};try{await setCfg({finalWaitPage});toast('Текст ожидания финала сохранён');draw()}catch{toast('Не удалось сохранить текст ожидания финала')}return}if(t.classList.contains('plus')){tzK=t.dataset.tzk;$('#tz_file').value='';$('#tz_file').click();return}if(t.id=='vback'){viewK=null;return draw()}if(t.id=='revealWinner'){winnerRevealed=true;draw();window.scrollTo({top:0,behavior:'smooth'});return}if(t.dataset.g!=null&&!t.dataset.k){const keepY=window.scrollY;activeG=+t.dataset.g;draw();requestAnimationFrame(()=>window.scrollTo(0,keepY));return}if(t.id=='rzbtn'){const c=eff()[1],rk=+t.dataset.rk;$('#r_grid').innerHTML=c.E[rk].map(i=>`<button type=button class=fv data-rv="${i}" style="font-size:30px;padding:4px 0">${e(i)}</button>`).join('');$('#rdlg').dataset.rk=rk;return $('#rdlg').showModal()}if(t.id=='favbtn')return openFav();if(t.classList.contains('qb'))return toast(QT);if(t.id=='ok')return openSheet();if(t.id=='back')return $('#sheet').close();
  if(t.id=='cp'){navigator.clipboard?.writeText(window._pt||'');return toast('Путь скопирован')}
  if(t.id=='conf'){const s=eff()[0],nm=($('#myname')?.value||'').trim()||myName();if(!nm){$('#sheet').close();return toast('Сначала введите своё имя')}try{localStorage.setItem('nm',nm)}catch{}if(s==0&&favv()==null){$('#sheet').close();return toast('Сначала выберите фаворита')}if(s==5){if(D.v==null){$('#sheet').close();return toast('Выберите фаворита финала — это последний пункт бюллетеня')}ensureAwardDraft();const missingVotes=AWARD_VOTE_DEFS.filter(x=>!Number.isInteger(awardDraft[x.key]));if(missingVotes.length){$('#sheet').close();return toast('Заполните все номинации: осталось '+missingVotes.length)}compute().R[5].forEach(i=>FC.forEach((_x,ci)=>{if(D[i+'|'+ci]==null)D[i+'|'+ci]=5}))}try{await db.doc((cfg.official?'ballots/':'tballots/')+uid).set({...(bal[uid]||{}),n:nm,['b'+s]:D,...(s===5?{awardVotes:{...awardDraft}}:{})});if(s===5){try{localStorage.removeItem(`last-neutral-awards-${cfg.official?'official':'test'}-${uid}`)}catch{} }if(cfg.official&&s<6)setSavedWait(s);$('#sheet').close();toast('Бюллетень принят');if(cfg.official&&s<6){viewK=null;draw();window.scrollTo({top:0,behavior:'smooth'})}}catch(x){toast('Не удалось сохранить: '+(x.code||'ошибка'))}return}
  const k=t.dataset.k,v=isNaN(t.dataset.v)?t.dataset.v:+t.dataset.v;if(t.type=='range')return;D[k]=v;
  $('#app').querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.classList.toggle('on',t.dataset.dot?+x.dataset.v<=v:x==t));count()});
-$('#app').addEventListener('input',ev=>{const t=ev.target;if(t.type!='range')return;if(t.dataset.fin)D[t.dataset.k]=+t.value;else(D[t.dataset.k]=D[t.dataset.k]||Array(+t.dataset.n||4).fill(0))[+t.dataset.j]=+t.value;t.nextElementSibling.textContent=t.value;count()});
+$('#app').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.rating)return;if(t.type!='range')return;if(t.dataset.fin)D[t.dataset.k]=+t.value;else(D[t.dataset.k]=D[t.dataset.k]||Array(+t.dataset.n||4).fill(0))[+t.dataset.j]=+t.value;t.nextElementSibling.textContent=t.value;count()});
+let pressedRatingInput=null;
+function updatePressedRatingMark(input){const wrap=input?.closest('.rating-scale');if(!wrap)return;const target=Math.max(1,Math.min(5,Math.round(Number(input.value))));wrap.querySelectorAll('.rating-mark').forEach(mark=>mark.classList.toggle('is-pressed',+mark.dataset.mark===target));}
+function clearPressedRatingMark(){if(!pressedRatingInput)return;pressedRatingInput.closest('.rating-scale')?.querySelectorAll('.rating-mark').forEach(mark=>mark.classList.remove('is-pressed'));pressedRatingInput=null;}
+document.addEventListener('pointerdown',ev=>{const t=ev.target.closest?.('input[data-rating]');if(!t)return;clearPressedRatingMark();pressedRatingInput=t;updatePressedRatingMark(t);},true);
+document.addEventListener('pointerup',clearPressedRatingMark,true);
+document.addEventListener('pointercancel',clearPressedRatingMark,true);
+document.addEventListener('input',ev=>{const t=ev.target;if(!t.matches('input[data-rating]'))return;const value=Math.max(1,Math.min(5,Math.round(Number(t.value)*10)/10));D[t.dataset.k]=value;t.value=String(value);t.setAttribute('aria-valuetext',`${Number.isInteger(value)?value:value.toFixed(1).replace('.',',')} из 5`);const wrap=t.closest('.rating-scale');if(wrap){if(pressedRatingInput===t)updatePressedRatingMark(t);const out=wrap.querySelector('.rating-readout');if(out)out.textContent=`${Number.isInteger(value)?value:value.toFixed(1).replace('.',',')} / 5`}count()});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.tagName=='SELECT'&&t.dataset.j!==undefined){(D[t.dataset.k]=D[t.dataset.k]||[0,0,0,0])[+t.dataset.j]=+t.value;count()}});
 // админка: только даты
 const readStarts=()=>[0,1,2,3,4,5,6].map(i=>{const v=$('#t'+i)?.value,d=v?zonedInputToDate(v,MOSCOW_TZ):null;return d?d.toISOString():cfg.starts?.[i]||null}),
@@ -1192,7 +1344,7 @@ $('#a_mode').onclick=async ev=>{const id=ev.target.id;if(!id)return;const s=cfg.
  if(id=='m_test')await setCfg({official:false,testStage:0});
  if(id=='m_go'){const st=readStarts();if(!st[0])return toast('Сначала задайте даты');if(!confirm('Запустить турнир? Все тестовые голоса будут удалены.'))return;await clearCol('tballots');await setCfg({official:true,starts:st,title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast('Турнир запущен')}
 }catch{toast('Не удалось выполнить')}};
-const openAdmin=()=>{$('#a_t').innerHTML=[...N.map(n=>'Начало: '+n+(n=='Рассмотрение'?' (само пропускается, если спорных нет)':'')),'Конец турнира'].map((n,i)=>`<label>${n} · МСК<input type=datetime-local id=t${i} value="${loc(cfg.starts?.[i])}"></label>`).join('');$('#a_title').value=cfg.title||'';const pp={...DEFAULT_PLAN,...(cfg.plannedPage||{})};$('#a_plan_eyebrow').value=pp.eyebrow;$('#a_plan_title').value=pp.title;$('#a_plan_body').value=pp.body;$('#a_plan_note').value=pp.note;$('#a_msgs').value=(cfg.msgs||[]).join('\n');renderMode();$('#dlg').showModal()};
+const openAdmin=()=>{$('#a_t').innerHTML=[...N.map(n=>'Начало: '+n+(n=='Рассмотрение'?' (само пропускается, если спорных нет)':'')),'Конец турнира'].map((n,i)=>`<label>${n} · МСК<input type=datetime-local id=t${i} value="${loc(cfg.starts?.[i])}"></label>`).join('');$('#a_title').value=cfg.title||'';const pp={...DEFAULT_PLAN,...(cfg.plannedPage||{})},fw={...DEFAULT_FINAL_WAIT,...(cfg.finalWaitPage||{})},wc=winnerCopyValue();$('#a_plan_eyebrow').value=pp.eyebrow;$('#a_plan_title').value=pp.title;$('#a_plan_body').value=pp.body;$('#a_plan_note').value=pp.note;$('#a_final_wait_eyebrow').value=fw.eyebrow;$('#a_final_wait_title').value=fw.title;$('#a_final_wait_body').value=fw.body;$('#a_final_wait_note').value=fw.note;$('#a_winner_title').value=wc.title;$('#a_winner_body').value=wc.body;$('#a_msgs').value=(cfg.msgs||[]).join('\n');renderMode();$('#dlg').showModal()};
 const CODE='WINTER-7319';let unlocked=false;
 $('#adm').onclick=()=>{if(memberRole!=='admin')return toast('Нет прав организатора');if(unlocked)return openAdmin();$('#c_in').value='';$('#cdlg').showModal()};
 $('#c_ok').onclick=ev=>{ev.preventDefault();if($('#c_in').value.trim().toUpperCase()!==CODE)return toast('Неверный код');if(memberRole!=='admin')return toast('Для панели нужны права организатора в общей базе');unlocked=true;$('#cdlg').close();openAdmin();draw()};
@@ -1200,6 +1352,8 @@ $('#dlg').addEventListener('close',()=>{if(unlocked)draw()});
 $('#a_fill').onclick=()=>{const t0=zonedInputToDate($('#a_t0').value,MOSCOW_TZ),hr=+$('#a_h').value||24;if(!t0)return toast('Укажите старт первого этапа по МСК');for(let i=0;i<7;i++)$('#t'+i).value=loc(new Date(t0.getTime()+i*hr*36e5).toISOString())};
 $('#a_title_save').onclick=async()=>{const title=$('#a_title').value.trim();if(!title)return toast('Введите название турнира');try{await setCfg({title});$('#brand').textContent=title;document.title=title;$('#a_title_ok').textContent='Название сохранено ✓';toast('Название турнира сохранено')}catch{toast('Не удалось сохранить название')}};
 $('#a_plan_save').onclick=async()=>{const plannedPage={eyebrow:$('#a_plan_eyebrow').value.trim()||DEFAULT_PLAN.eyebrow,title:$('#a_plan_title').value.trim()||DEFAULT_PLAN.title,body:$('#a_plan_body').value.trim()||DEFAULT_PLAN.body,note:$('#a_plan_note').value.trim()||''};try{await setCfg({plannedPage});$('#a_plan_ok').textContent='Сохранено ✓';toast('Текст страницы «Запланировано» сохранён')}catch{toast('Не удалось сохранить текст страницы')}};
+$('#a_final_wait_save').onclick=async()=>{const finalWaitPage={eyebrow:$('#a_final_wait_eyebrow').value.trim()||DEFAULT_FINAL_WAIT.eyebrow,title:$('#a_final_wait_title').value.trim()||DEFAULT_FINAL_WAIT.title,body:$('#a_final_wait_body').value.trim()||DEFAULT_FINAL_WAIT.body,note:$('#a_final_wait_note').value.trim()||''};try{await setCfg({finalWaitPage});$('#a_final_wait_ok').textContent='Сохранено ✓';toast('Текст ожидания финала сохранён')}catch{toast('Не удалось сохранить текст ожидания финала')}};
+$('#a_winner_copy_save').onclick=async()=>{const winnerCopy={title:$('#a_winner_title').value.trim()||DEFAULT_WINNER_COPY.title,body:$('#a_winner_body').value.trim()||DEFAULT_WINNER_COPY.body};try{await setCfg({winnerCopy});$('#a_winner_copy_ok').textContent='Сохранено ✓';toast('Текст объявления победителя сохранён')}catch{toast('Не удалось сохранить текст объявления')}};
 $('#a_save').onclick=async ev=>{ev.preventDefault();try{const pp={eyebrow:$('#a_plan_eyebrow').value.trim()||DEFAULT_PLAN.eyebrow,title:$('#a_plan_title').value.trim()||DEFAULT_PLAN.title,body:$('#a_plan_body').value.trim()||DEFAULT_PLAN.body,note:$('#a_plan_note').value.trim()||''};await setCfg({starts:readStarts(),title:$('#a_title').value.trim(),msgs:readMsgs(),plannedPage:pp});$('#dlg').close();toast('Расписание сохранено')}catch{toast('Не удалось сохранить')}};
 $('#a_msave').onclick=async()=>{const o=$('#a_mok');if(!$('#a_msgs').value.trim()){o.textContent='Введите хотя бы одно сообщение';return}
  try{await setCfg({msgs:readMsgs()});o.textContent='Сохранено ✓';setTimeout(()=>o.textContent='',2500)}catch{o.textContent='Не удалось сохранить'}};
@@ -1408,7 +1562,7 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
   }catch(err){console.warn('TGS animation unavailable:',err);if(opened&&id===token)status.textContent='НЕ УДАЛОСЬ ЗАГРУЗИТЬ TGS-ПЛЕЕР. НУЖЕН ИНТЕРНЕТ.'}
  }
  function cancel(){if(timer){clearTimeout(timer);timer=null}}
- function playFourthReaction(bubble){
+ async function playFourthReaction(bubble){
   const values=(bubble.dataset.reactionValues||'').split(',').map(Number).filter(Number.isInteger);
   if(!values.length)return;
   const key=bubble.dataset.previewKey||('message:'+bubble.dataset.messagePreview);
@@ -1423,12 +1577,47 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
   slot.classList.remove('is-empty');
   slot.classList.add('has-reaction');
   slot.setAttribute('aria-label','Выбрана реакция '+value);
-  // The chosen emoji is intentionally not printed beside or inside the reaction marker.
-  // Its single colored outline is the preview; the marker pop plays once per double tap.
+  // The pill remains a simple color outline; the actual Telegram sticker plays briefly above the message.
   slot.replaceChildren();
   slot.classList.remove('reaction-pop');
   void slot.offsetWidth;
   slot.classList.add('reaction-pop');
+  const host=bubble.closest('.tgw')||bubble.parentElement;
+  host.querySelectorAll('.message-reaction-animation').forEach(node=>node.remove());
+  const burst=document.createElement('span');
+  burst.className='message-reaction-animation';
+  burst.setAttribute('aria-hidden','true');
+  host.appendChild(burst);
+  const token=String(Number(host.dataset.reactionBurstToken||0)+1);
+  host.dataset.reactionBurstToken=token;
+  const path=TGS_ASSETS[value];
+  const finish=()=>{
+   if(host.dataset.reactionBurstToken!==token||!burst.isConnected)return;
+   burst.classList.add('leaving');
+   setTimeout(()=>{if(burst.isConnected&&host.dataset.reactionBurstToken===token)burst.remove()},240);
+  };
+  const fallback=()=>{
+   if(host.dataset.reactionBurstToken!==token||!burst.isConnected)return;
+   burst.classList.add('fallback');burst.textContent=value;
+   setTimeout(finish,850);
+  };
+  if(!path){fallback();return}
+  try{
+   await loadTgsPlayer();
+   if(!burst.isConnected||host.dataset.reactionBurstToken!==token)return;
+   const player=document.createElement('tgs-player');
+   player.setAttribute('autoplay','');
+   player.setAttribute('mode','normal');
+   player.setAttribute('speed','0.88');
+   player.setAttribute('src',TGS_BASE+path);
+   player.setAttribute('aria-label','Telegram reaction '+value);
+   player.style.width='100%';player.style.height='100%';
+   player.addEventListener('error',fallback,{once:true});
+   player.addEventListener('complete',finish,{once:true});
+   burst.appendChild(player);
+   // A hard stop is a safety net for TGS files that do not dispatch a completion event.
+   setTimeout(finish,2300);
+  }catch(err){console.warn('Fourth-stage TGS reaction unavailable:',err);fallback()}
  }
  let lastMessageTap=null;
  document.addEventListener('pointerup',ev=>{
