@@ -909,6 +909,74 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
  .certificate-paper{display:flex!important;width:100%!important;height:100%!important;min-height:100%!important;padding:25px 48px!important;border-width:11px!important;box-shadow:none!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 
+
+/* MID-CENTURY TROPHY ROOM — scoped to account awards only */
+#settingsdlg .personal-rewards{margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}
+#settingsdlg .personal-rewards-kicker{font:800 9px Arial,sans-serif;letter-spacing:.24em;color:#B96F58}
+#settingsdlg .personal-rewards h3{font:700 26px/1.05 Georgia,serif;letter-spacing:-.03em;color:var(--ink);text-transform:none}
+.reward-room-summary{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:11px 0 13px;color:var(--mut);font-size:11px}
+.reward-room-summary b{font:700 13px Arial,sans-serif;letter-spacing:.14em;color:#66857C}
+.reward-room-kicker{font:800 9px Arial,sans-serif;letter-spacing:.18em;color:#B96F58}
+.reward-main-card{display:grid;grid-template-columns:minmax(155px, .9fr) minmax(0,1.1fr);align-items:center;gap:12px;padding:13px;border:1px solid rgba(198,155,91,.58);border-radius:5px;background:#282724;color:#F1E7D4;box-shadow:0 16px 38px rgba(0,0,0,.17);overflow:hidden}
+.reward-main-card:before{content:'01 / DISTINCTION';top:11px;left:auto;right:13px;color:#C69B5B;font-size:8px;letter-spacing:.2em}
+.reward-main-visual{min-width:0}
+.reward-main-copy{text-align:left;padding:22px 6px 12px}
+.reward-main-copy small{color:#C69B5B;font:800 9px Arial,sans-serif;letter-spacing:.2em}
+.reward-main-copy b{font:700 clamp(20px,4vw,27px)/1.08 Georgia,serif;letter-spacing:-.02em;text-transform:uppercase;color:#F1E7D4}
+.reward-main-copy p{color:#D8CBB7;font:italic 13px/1.55 Georgia,serif;margin:9px 0 15px;max-width:38ch}
+.reward-main-open{background:#B96F58;color:#fff4e7;border:0;border-radius:2px;font:800 10px Arial,sans-serif;letter-spacing:.06em;padding:9px 12px;min-height:36px}
+.trophy-stage{position:relative;display:grid;place-items:center;height:220px;margin:2px auto;perspective:1100px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none;isolation:isolate;overflow:visible}
+.trophy-stage:focus-visible{outline:2px solid #C69B5B;outline-offset:3px}
+.trophy-stage.dragging{cursor:grabbing}
+.trophy-stage:before{content:'';position:absolute;width:72%;aspect-ratio:1;border:1px solid rgba(198,155,91,.25);border-radius:50%;box-shadow:0 0 0 13px rgba(198,155,91,.035),0 0 0 33px rgba(198,155,91,.025)}
+.trophy-orbit{position:absolute;width:76%;height:29%;border:1px solid rgba(198,155,91,.38);border-radius:50%;transform:rotate(-25deg) rotateX(68deg);pointer-events:none}
+.trophy-orbit-two{width:63%;height:23%;border-color:rgba(185,111,88,.5);transform:rotate(38deg) rotateX(68deg)}
+.trophy-plinth{position:absolute;bottom:19px;width:98px;height:16px;transform:perspective(140px) rotateX(54deg);background:#B96F58;box-shadow:0 8px 0 #75513f,0 13px 15px rgba(0,0,0,.34)}
+.trophy-plinth i{position:absolute;left:8px;right:8px;top:-5px;height:5px;background:#E8D2A4}
+.trophy-plinth b{position:absolute;left:20px;right:20px;bottom:-13px;height:12px;background:#66857C;transform:skewX(-28deg)}
+.trophy-model{position:relative;width:158px;height:174px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-28deg);transition:transform .06s linear;will-change:transform;pointer-events:none;filter:drop-shadow(0 19px 13px rgba(0,0,0,.4))}
+.trophy-slices,.trophy-face{position:absolute;inset:0;transform-style:preserve-3d}
+.trophy-slice{position:absolute;inset:0;transform:translateZ(var(--z));backface-visibility:hidden}
+.trophy-slice svg,.trophy-svg-face{display:block;width:100%;height:100%;overflow:visible}
+.trophy-slice svg{filter:brightness(.53) saturate(.7)}
+.trophy-front{transform:translateZ(14px);backface-visibility:hidden}
+.trophy-back{transform:rotateY(180deg) translateZ(14px);backface-visibility:hidden;filter:brightness(.5)}
+.trophy-stage-index{position:absolute;bottom:0;left:0;color:#C69B5B;font:700 8px Arial,sans-serif;letter-spacing:.2em}
+.trophy-stage-mini{height:105px;width:100px;min-width:100px;margin:0;perspective:850px;overflow:hidden}
+.trophy-stage-mini:before{width:66%;border-color:rgba(198,155,91,.2);box-shadow:none}
+.trophy-stage-mini .trophy-orbit{width:70%;height:24%}
+.trophy-stage-mini .trophy-plinth{bottom:4px;width:55px;height:9px;box-shadow:0 4px 0 #75513f,0 7px 8px rgba(0,0,0,.22)}
+.trophy-stage-mini .trophy-plinth i{height:3px;top:-3px}
+.trophy-stage-mini .trophy-plinth b{height:6px;bottom:-7px;left:12px;right:12px}
+.trophy-stage-mini .trophy-model{width:72px;height:82px;filter:drop-shadow(0 8px 5px rgba(0,0,0,.3))}
+.reward-list{display:grid;grid-template-columns:1fr;gap:0;margin:13px 0;border-top:1px solid var(--line)}
+.reward-achievement{display:flex;align-items:center;gap:12px;padding:10px 0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+.reward-mini-stage{flex:0 0 100px;width:100px;background:#282724;border-radius:3px}
+.reward-mini-copy{display:grid;gap:4px;min-width:0}
+.reward-mini-index{color:#B96F58;font:800 8px Arial,sans-serif;letter-spacing:.18em}
+.reward-mini-copy>b{color:var(--ink);font:700 14px/1.18 Georgia,serif;letter-spacing:.01em}
+.reward-mini-copy>small{font:12px/1.42 Georgia,serif;color:var(--mut)}
+.reward-diploma-btn{justify-self:start;margin-top:3px;padding:7px 10px;border:1px solid #C69B5B;border-radius:2px;background:transparent;color:var(--ink);font:800 9px Arial,sans-serif;letter-spacing:.07em}
+.reward-number,.reward-mini-icon{display:none!important}
+.reward-footnote{font:italic 11px Georgia,serif}
+.reward-print-row{margin-top:12px}
+.reward-print-row .go{width:100%;min-width:0;background:#282724;color:#F1E7D4;border:1px solid #C69B5B;border-radius:2px;font:800 11px Arial,sans-serif;letter-spacing:.08em}
+#awardDetailDialog{width:min(720px,calc(100vw - 22px));max-width:720px;padding:0;border:1px solid #C69B5B;border-radius:4px;background:#282724;color:#F1E7D4;overflow:hidden;box-shadow:0 28px 90px rgba(0,0,0,.5)}
+#awardDetailDialog::backdrop{background:rgba(19,18,16,.78);backdrop-filter:blur(8px)}
+.award-detail-shell{position:relative;display:grid;grid-template-columns:minmax(210px,.95fr) minmax(0,1.05fr);gap:10px;align-items:center;padding:26px 26px 24px;min-height:360px}
+.award-detail-close{position:absolute;right:10px;top:10px;z-index:5;min-width:34px;width:34px;height:34px;min-height:34px;padding:0;border:1px solid rgba(241,231,212,.35);border-radius:50%;background:transparent;color:#F1E7D4;font-size:23px}
+#award_detail_stage .trophy-stage{height:285px}
+#award_detail_stage .trophy-model{width:205px;height:228px}
+.award-detail-kicker{color:#C69B5B;font:800 9px Arial,sans-serif;letter-spacing:.22em}
+.award-detail-copy h2{color:#F1E7D4;font:700 clamp(24px,5vw,36px)/1.05 Georgia,serif;text-transform:uppercase;margin:10px 0}
+.award-detail-copy>p{color:#E0D3BF;font:italic 15px/1.55 Georgia,serif}
+.award-detail-proof{margin:18px 0 16px;padding-top:13px;border-top:1px solid rgba(241,231,212,.24)}
+.award-detail-proof small{color:#C69B5B;font:800 8px Arial,sans-serif;letter-spacing:.18em}
+.award-detail-proof p{color:#D0C2AD;font:13px/1.5 Georgia,serif;margin:5px 0}
+#download_one_diploma{width:100%;min-width:0;background:#B96F58;color:#fff4e7;border-radius:2px;font:800 10px Arial,sans-serif;letter-spacing:.08em}
+@media(max-width:520px){.reward-main-card{grid-template-columns:1fr;gap:0}.reward-main-visual .trophy-stage{height:190px}.reward-main-copy{padding:10px 9px 12px}.reward-mini-stage{flex-basis:88px;width:88px}.trophy-stage-mini{width:88px}.award-detail-shell{grid-template-columns:1fr;padding:35px 20px 20px;gap:0}.award-detail-shell #award_detail_stage .trophy-stage{height:200px}.award-detail-shell #award_detail_stage .trophy-model{width:145px;height:165px}.award-detail-copy h2{font-size:25px}}
+@media(prefers-reduced-motion:reduce){.trophy-model{transition:none!important}}
+
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Настройки аккаунта и организатора" aria-label="Настройки">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><section id="diplomaPrint" aria-hidden="true"></section><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
@@ -918,7 +986,8 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 <details open><summary>Что делать</summary><ol><li>Протестируйте: стрелки ← → переключают этапы, «Добавить тестового соперника» голосует за второго игрока, «Сбросить» всё очищает.</li><li>Этап «Рассмотрение» автоматически пропускается, если спорных эмодзи нет. Даты всех этапов можно рассчитать автоматически через длительность и паузу или изменить вручную.</li><li>Задайте название и даты, нажмите «Сохранить даты».</li><li>Участники входят по личному email и паролю. Доступ к бюллетеням и админским настройкам контролирует общая база Supabase.</li><li>Когда всё готово, нажмите «Официальный старт» и подтвердите запуск дважды. Для полного перезапуска есть отдельная красная кнопка: она также требует два подтверждения, удаляет официальные и тестовые бюллетени всех участников и очищает даты расписания, чтобы новый запуск точно начался с первого этапа.</li></ol></details><div id="a_mode"></div><h3>Сообщения для Четвёрки</h3><p style="font-size:13px">По одному в строке. Участники увидят их как сообщения в Telegram и оценят, как под ними смотрится эмодзи.</p><textarea id="a_msgs" style="width:100%;min-height:110px"></textarea><div class="bar"><button type="button" id="a_msave">Сохранить сообщения</button><span id="a_mok" style="color:var(--mut);font-size:13px"></span></div><h3>Расписание по московскому времени</h3><p class="schedule-time-note">Все даты вводятся по Москве (МСК, UTC+3). Участникам сайт автоматически покажет время по часовому поясу их устройства.</p><h3>Заполнить автоматически</h3><p style="font-size:13px">Укажи, сколько длится голосование и сколько длится пауза после закрытия этапа. Например: 30 минут на этап + 30 минут паузы = следующий этап откроется через час. В паузу голосование закрыто и показывается страница ожидания. Финальные итоги откроются сразу после окончания последнего этапа.</p><label>Старт первого этапа · МСК<input type="datetime-local" id="a_t0"></label><label>Длительность каждого этапа · минут<input type="number" id="a_duration_min" min="1" max="10080" step="1" value="1440" style="width:110px"></label><label>Пауза между этапами · минут<input type="number" id="a_pause_min" min="0" max="10080" step="1" value="0" style="width:110px"></label><div class="bar"><button type="button" id="a_fill">Рассчитать и заполнить даты</button></div>
 <h3>Даты вручную</h3><div id="a_t"></div><div class="bar"><button class="go" id="a_save">Сохранить даты</button><button value="c">Закрыть</button></div></form></dialog>
 <dialog id="authdlg"><form method="dialog"><h3 style="margin-top:0">Вход в архив</h3><p>Войдите или создайте аккаунт. При регистрации укажите имя — вы автоматически добавитесь в состав турнира как участник.</p><label>Имя (для регистрации)<input id="auth_name" maxlength="30" autocomplete="name" placeholder="Как вас показывать" required></label><label>Email<input id="auth_email" type="email" autocomplete="username" required placeholder="you@example.com"></label><label>Пароль<input id="auth_password" type="password" autocomplete="current-password" minlength="8" required placeholder="Минимум 8 символов"></label><p id="auth_status" style="font-size:13px;min-height:18px"></p><div class="bar"><button type="button" class="go" id="auth_signin">Войти</button><button type="button" id="auth_signup">Создать аккаунт</button><button value="c">Закрыть</button></div></form></dialog>
-<dialog id="settingsdlg"><form method="dialog"><h3 style="margin-top:0">Настройки</h3><div id="settings_admin_entry_wrap" class="bar" hidden><button type="button" class="go" id="settings_admin_entry">Ввести код организатора</button></div><h3>Настройки аккаунта</h3><p>Имя и цвет будут видны остальным участникам в списках голосования и итогах. Email остаётся личным и не меняется.</p><label>Имя в турнире<input id="profile_name" maxlength="30" autocomplete="nickname" placeholder="Как вас показывать" required></label><label class="profile-color-row">Свой цвет имени<input id="profile_color" type="color" value="#8b7bff" aria-label="Выбрать цвет имени"></label><div class="profile-color-preview"><span>Так вас увидят:</span><b id="profile_color_preview_name">Участник</b><span>✦</span></div><label>Email<input id="profile_email" type="email" readonly aria-readonly="true"></label><p id="profile_status" role="status" aria-live="polite" style="font-size:13px;min-height:18px"></p><div class="profile-save-row"><button type="button" class="go" id="profile_save">Сохранить профиль</button><button value="c">Закрыть</button></div><section class="personal-rewards"><span class="personal-rewards-kicker">THE PRIVATE TROPHY ROOM</span><h3>Мои достижения</h3><div id="personal_rewards_content"><div class="rewards-locked"><span>🏆</span><p>Трофеи откроются после завершения финала. Здесь появятся достижения за участие, голосование, прогнозы и забавные совпадения.</p></div></div><div class="reward-print-row" id="reward_print_row" hidden><button type="button" class="go" id="print_diploma">Распечатать диплом</button></div></section></form></dialog>
+<dialog id="settingsdlg"><form method="dialog"><h3 style="margin-top:0">Настройки</h3><div id="settings_admin_entry_wrap" class="bar" hidden><button type="button" class="go" id="settings_admin_entry">Ввести код организатора</button></div><h3>Настройки аккаунта</h3><p>Имя и цвет будут видны остальным участникам в списках голосования и итогах. Email остаётся личным и не меняется.</p><label>Имя в турнире<input id="profile_name" maxlength="30" autocomplete="nickname" placeholder="Как вас показывать" required></label><label class="profile-color-row">Свой цвет имени<input id="profile_color" type="color" value="#8b7bff" aria-label="Выбрать цвет имени"></label><div class="profile-color-preview"><span>Так вас увидят:</span><b id="profile_color_preview_name">Участник</b><span>✦</span></div><label>Email<input id="profile_email" type="email" readonly aria-readonly="true"></label><p id="profile_status" role="status" aria-live="polite" style="font-size:13px;min-height:18px"></p><div class="profile-save-row"><button type="button" class="go" id="profile_save">Сохранить профиль</button><button value="c">Закрыть</button></div><section class="personal-rewards"><span class="personal-rewards-kicker">THE PRIVATE TROPHY ROOM</span><h3>Мои достижения</h3><div id="personal_rewards_content"><div class="rewards-locked"><span>🏆</span><p>Трофейная комната откроется после финала. Награды выдаются только за точные прогнозы, сильные решения и редкие совпадения — не за простое присутствие.</p></div></div><div class="reward-print-row" id="reward_print_row" hidden><button type="button" class="go" id="download_all_diplomas">Скачать все дипломы · PDF</button></div></section></form></dialog>
+<dialog id="awardDetailDialog"><div class="award-detail-shell"><button type="button" id="close_award_detail" class="award-detail-close" aria-label="Закрыть">×</button><div id="award_detail_stage"></div><div class="award-detail-copy"><span class="award-detail-kicker">PERSONAL DISTINCTION</span><h2 id="award_detail_title"></h2><p id="award_detail_description"></p><div class="award-detail-proof"><small>ОСНОВАНИЕ НАГРАДЫ</small><p id="award_detail_proof"></p></div><button type="button" class="go" id="download_one_diploma">Скачать диплом PDF</button></div></div></dialog>
 <dialog id="cdlg"><form method="dialog"><h3 style="margin-top:0">Код организатора</h3><input id="c_in" type="text" autocomplete="off" style="width:100%" placeholder="Введите код"><div class="bar"><button class="go" id="c_ok">Войти</button><button value="c">Отмена</button></div></form></dialog>
 <dialog id="fdlg"><form method="dialog" class="fav-dialog-form"><h3 style="margin-top:0">Личный фаворит</h3><p>Выберите одного кандидата. Удерживайте эмодзи, чтобы посмотреть его Telegram-анимацию. Выбор сохранится после нажатия «Подтвердить выбор» и останется скрытым до итогов.</p><div id="f_grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(60px,1fr));max-height:55vh;overflow:auto"></div><div class="bar fav-actions"><button type="button" id="f_cancel">Закрыть без сохранения</button><button type="button" class="go" id="f_confirm" disabled>Подтвердить выбор</button></div></form></dialog>
 <dialog id="rdlg"><form method="dialog"><h3 style="margin-top:0">Воскрешение</h3><p>Выберите одного из вылетевших или пропустите.</p><div id="r_grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(60px,1fr));max-height:50vh;overflow:auto"></div><div class="bar"><button type="button" id="r_skip">Пропустить</button><button value="c">Закрыть</button></div></form></dialog>
@@ -1278,73 +1347,185 @@ function infoHTML(c){
 
 function candidateDepth(i,c){const R=c.R||[];return i===c.w?6:R[5]?.includes(i)?5:R[4]?.includes(i)?4:R[3]?.includes(i)?3:R[2]?.includes(i)?2:R[1]?.includes(i)?1:0}
 const candidateDepthName=['вылетел после первого отсева','дошёл до рассмотрения','прошёл в отбор','TOP 8','TOP 4','финал','победитель'];
+const TROPHY_PALETTE={ink:'#282724',cream:'#F1E7D4',gold:'#C69B5B',light:'#E8D2A4',rust:'#B96F58',teal:'#66857C',shade:'#76563D'};
+const TROPHY_ART={
+ crown:`<path d="M35 83 67 106 88 38 119 95 153 38 176 106 207 83 188 177 54 177Z" fill="#C69B5B" stroke="#76563D" stroke-width="6" stroke-linejoin="round"/><path d="M51 150H191L185 177H57Z" fill="#B96F58"/><path d="M69 112 88 54 119 111 153 54 173 112Z" fill="#E8D2A4" opacity=".8"/><circle cx="88" cy="38" r="8" fill="#E8D2A4"/><circle cx="153" cy="38" r="8" fill="#E8D2A4"/><circle cx="119" cy="95" r="8" fill="#E8D2A4"/>`,
+ compass:`<circle cx="120" cy="120" r="83" fill="#66857C" stroke="#76563D" stroke-width="7"/><circle cx="120" cy="120" r="66" fill="#F1E7D4" stroke="#C69B5B" stroke-width="6"/><path d="M120 43 139 103 197 120 139 137 120 197 101 137 43 120 101 103Z" fill="#B96F58" stroke="#76563D" stroke-width="4"/><path d="M120 59 129 111 181 120 129 129 120 181 111 129 59 120 111 111Z" fill="#C69B5B"/><circle cx="120" cy="120" r="13" fill="#282724" stroke="#F1E7D4" stroke-width="5"/>`,
+ gem:`<path d="M53 74 87 36H153L188 74 120 207Z" fill="#66857C" stroke="#76563D" stroke-width="7" stroke-linejoin="round"/><path d="M53 74H188L120 207Z" fill="#C69B5B"/><path d="M87 36 105 74 120 207 53 74Z" fill="#E8D2A4"/><path d="M153 36 135 74 120 207 188 74Z" fill="#B96F58"/><path d="M87 36 105 74H135L153 36Z" fill="#F1E7D4"/>`,
+ medal:`<path d="M81 28H112L120 98 88 93Z" fill="#66857C" stroke="#76563D" stroke-width="5"/><path d="M128 28H159L152 93 120 98Z" fill="#B96F58" stroke="#76563D" stroke-width="5"/><circle cx="120" cy="145" r="65" fill="#C69B5B" stroke="#76563D" stroke-width="7"/><circle cx="120" cy="145" r="49" fill="#F1E7D4" stroke="#E8D2A4" stroke-width="5"/><path d="M120 105 132 132 161 135 139 154 145 183 120 168 95 183 101 154 79 135 108 132Z" fill="#B96F58"/>`,
+ radar:`<path d="M120 25C173 25 215 67 215 120S173 215 120 215 25 173 25 120 67 25 120 25Z" fill="#282724" stroke="#C69B5B" stroke-width="8"/><circle cx="120" cy="120" r="72" fill="none" stroke="#66857C" stroke-width="7"/><circle cx="120" cy="120" r="45" fill="none" stroke="#B96F58" stroke-width="7"/><path d="M120 120 188 71A82 82 0 0 1 199 120Z" fill="#C69B5B" opacity=".75"/><circle cx="120" cy="120" r="18" fill="#E8D2A4" stroke="#76563D" stroke-width="5"/>`,
+ scales:`<path d="M111 41H129V189H111Z" fill="#C69B5B" stroke="#76563D" stroke-width="5"/><path d="M51 80 120 55 189 80" fill="none" stroke="#B96F58" stroke-width="11" stroke-linecap="round"/><path d="M65 80 43 133H87Z M175 80 153 133H197Z" fill="#66857C" stroke="#76563D" stroke-width="5" stroke-linejoin="round"/><path d="M86 190H154L169 211H71Z" fill="#B96F58" stroke="#76563D" stroke-width="5"/><circle cx="120" cy="55" r="12" fill="#E8D2A4" stroke="#76563D" stroke-width="4"/>`,
+ arrow:`<path d="M37 174 150 61 176 87 63 200Z" fill="#C69B5B" stroke="#76563D" stroke-width="6" stroke-linejoin="round"/><path d="M133 36 205 18 187 90Z" fill="#B96F58" stroke="#76563D" stroke-width="6" stroke-linejoin="round"/><path d="M37 174 16 226 68 205Z" fill="#66857C" stroke="#76563D" stroke-width="6" stroke-linejoin="round"/><path d="M94 118 118 142" stroke="#F1E7D4" stroke-width="9" stroke-linecap="round"/>`,
+ rosette:`<path d="M80 148 66 220 119 190 174 220 160 148Z" fill="#B96F58" stroke="#76563D" stroke-width="5"/><circle cx="120" cy="106" r="78" fill="#66857C" stroke="#76563D" stroke-width="7"/><circle cx="120" cy="106" r="57" fill="#C69B5B" stroke="#F1E7D4" stroke-width="5"/><circle cx="120" cy="106" r="38" fill="#282724"/><path d="M120 74 130 96 155 99 137 116 141 140 120 128 99 140 103 116 85 99 110 96Z" fill="#E8D2A4"/>`,
+ eye:`<path d="M22 120Q120 28 218 120Q120 212 22 120Z" fill="#F1E7D4" stroke="#76563D" stroke-width="8"/><path d="M53 120Q120 57 187 120Q120 183 53 120Z" fill="#66857C"/><circle cx="120" cy="120" r="34" fill="#B96F58" stroke="#76563D" stroke-width="5"/><circle cx="120" cy="120" r="14" fill="#282724"/><path d="M120 18V38M35 42 50 58M205 42 190 58" stroke="#C69B5B" stroke-width="8" stroke-linecap="round"/>`
+};
+function trophyFaceSvg(model,back=false){
+ const art=TROPHY_ART[model]||TROPHY_ART.compass;
+ const base=back?'#493D31':'#282724';
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 250" class="trophy-svg-face" aria-hidden="true"><path d="M120 8 226 68V183L120 242 14 183V68Z" fill="${back?base:'#F1E7D4'}" opacity=".12"/>${art}</svg>`;
+}
+function trophyStageMarkup(award,mini=false){
+ const back=trophyFaceSvg(award.model,true),front=trophyFaceSvg(award.model,false);
+ const slices=Array.from({length:9},(_,i)=>`<span class="trophy-slice" style="--z:${-14+i*3.5}px">${front}</span>`).join('');
+ return `<div class="trophy-stage${mini?' trophy-stage-mini':''}" data-trophy-stage tabindex="0" role="application" aria-label="Трёхмерный трофей ${esc(award.title)}. Перетаскивайте мышью или пальцем, стрелки клавиатуры тоже вращают."><span class="trophy-orbit trophy-orbit-one"></span><span class="trophy-orbit trophy-orbit-two"></span><div class="trophy-plinth"><i></i><b></b></div><div class="trophy-model" data-model="${award.model}"><div class="trophy-slices">${slices}</div><div class="trophy-face trophy-back">${back}</div><div class="trophy-face trophy-front">${front}</div></div><span class="trophy-stage-index">${mini?'':'✦ 0'+(award.number||1)}</span></div>`;
+}
 function personalAwardsFor(personId,c=compute()){
  if(!cfg.official||!personId)return null;
- const own=balO[personId];if(!own)return{awards:[],fav:null,depth:null,participants:0};
- const people=Object.entries(balO).filter(([,b])=>b&&Object.keys(b).some(k=>/^b[0-5]$/.test(k)));
- const fav=Number.isInteger(own.fav)?own.fav:null;
+ const own=balO[personId];if(!own)return{awards:[],fav:null,depth:null};
+ const people=Object.entries(balO).filter(([,b])=>b&&[0,1,2,3,4,5].some(i=>b['b'+i]!=null));
+ const fav=Number.isInteger(own.fav)&&own.fav>=0&&own.fav<CANDS.length?own.fav:null;
  const depth=fav==null?null:candidateDepth(fav,c);
- const favPeople=Object.entries(balO).filter(([,b])=>Number.isInteger(b?.fav)&&b.fav>=0&&b.fav<CANDS.length);
+ const favPeople=Object.entries(balO).filter(([,b])=>Number.isInteger(b?.fav)&&b.fav>=0&&b.fav<CANDS.length&&[0,1,2,3,4,5].some(i=>b['b'+i]!=null));
  const counts=CANDS.map(()=>0);favPeople.forEach(([,b])=>counts[b.fav]++);
  const ownCount=fav==null?0:counts[fav];
  const awards=[];
- const add=(key,icon,title,description,detail)=>{if(!awards.some(a=>a.key===key))awards.push({key,icon,title,description,detail:detail||description})};
- const stages=[0,1,2,3,4,5].filter(i=>own['b'+i]!=null&&own['b'+i]!==false);
- const stageCount=stages.length;
- const stageNames=['Отсев','Рассмотрение','Отбор','Дуэли','Четвёрка','Финал'];
- const nominationDefs=typeof AWARD_VOTE_DEFS!=='undefined'?AWARD_VOTE_DEFS:[];
- const nominationCount=nominationDefs.filter(x=>Number.isInteger(own.awardVotes?.[x.key])).length;
- // A small entry-level distinction ensures that genuine participation is remembered.
- if(stageCount>=1)add('first-footprint','🪶','ПЕРВЫЙ СЛЕД','Ты оставил(а) свой голос в истории зимнего турнира. Это достижение за реальное участие, а не случайная раздача.','Отправлен хотя бы один официальный бюллетень.');
- if(stageCount>=4)add('steady-presence','🧊','СТАЛЬНОЕ СПОКОЙСТВИЕ',`Ты прошёл(ла) через ${stageCount} из 6 этапов и не пропал(а) по дороге.`,`Отправлено ${stageCount} официальных бюллетеней из 6.`);
- if(stageCount===6)add('full-season','📡','НА СВЯЗИ ДО ФИНАЛА','Ни одного пропущенного этапа: ты был(а) частью турнира от первого голосования до финального решения.','Отправлены все 6 официальных бюллетеней.');
- if(nominationCount>=1)add('award-eye','🔍','ВНИМАТЕЛЬНЫЙ СУДЬЯ',`Ты принял(а) участие в выборе специальных номинаций: ${nominationCount} из ${nominationDefs.length||6}.`,`Заполнено ${nominationCount} специальных номинаций.`);
- if(nominationDefs.length&&nominationCount===nominationDefs.length)add('jury-master','⚖️','АКАДЕМИЯ ВКУСА','Ты не пропустил(а) ни одной специальной номинации и помог(ла) определить характер турнира.','Заполнены все специальные номинации финального бюллетеня.');
- if(fav!=null){
-  const bestDepth=favPeople.length?Math.max(...favPeople.map(([,b])=>candidateDepth(b.fav,c))):depth;
-  const bestCount=favPeople.filter(([,b])=>candidateDepth(b.fav,c)===bestDepth).length;
-  if(depth===bestDepth)add('best-prediction','🎯','САМЫЙ ДАЛЬНИЙ ВЫСТРЕЛ',`Твой фаворит дошёл до «${candidateDepthName[depth]}» — это лучший результат среди личных фаворитов участников${bestCount>1?`. Совпадение у ${bestCount} участников.`:'.'}`,`Твой личный фаворит прошёл дальше всех фаворитов участников: ${candidateDepthName[depth]}.`);
-  if(c.w!=null&&fav===c.w)add('champion-pick','🥇','НАЗВАЛ ЧЕМПИОНА','Твой личный фаворит стал главным победителем «Последнего нейтрала».','Личный фаворит совпал с победителем турнира.');
-  if(c.w!=null&&c.R[5]?.includes(fav)&&fav!==c.w)add('silver-pick','🥈','СЕРЕБРЯНОЕ ЧУТЬЁ','Твой фаворит дошёл до финала и занял второе место. До короны не хватило одного шага.','Личный фаворит занял второе место.');
-  if(depth>=3)add('top-eight-scout','🧭','РАЗВЕДЧИК TOP 8',`Твой выбор добрался до ${candidateDepthName[depth]}. Это сильная ставка.`,`Личный фаворит вошёл в TOP 8 или прошёл дальше.`);
-  if(ownCount===1&&depth>=2)add('lone-wolf','🦄','ЕДИНОРОГ',`Ты был(а) единственным участником, выбравшим ${e(fav)} личным фаворитом. И он прошёл до «${candidateDepthName[depth]}».`,`Только один участник выбрал этот фаворит, и он прошёл как минимум в отбор.`);
-  if(depth<3)add('loyal-heart','🪦','ВЕРНОСТЬ ДО ПОСЛЕДНЕГО',`Твой фаворит остановился на этапе «${candidateDepthName[depth]}», но ты не предал(а) свой выбор. Это тоже часть истории турнира.`,`Личный фаворит не вошёл в TOP 8, но остался твоим выбором.`);
-  if(favPeople.length&&ownCount===Math.max(...counts))add('crowd-signal','📣','ПОЙМАЛ ВОЛНУ',`Твой фаворит оказался среди самых популярных личных выборов: ${ownCount} участник(а).`,`Твой выбор разделил первое место по числу стартовых фаворитов.`);
-  if(favPeople.length&&ownCount===1&&depth===0)add('deep-underground','🕳️','ИЗ ПОДПОЛЬЯ','Ты выбрал(а) кандидата, которого больше никто не поставил в фавориты. Даже если он рано выбыл, у него был один настоящий поклонник.','Единственный стартовый выбор кандидата, выбывшего после первого отсева.');
+ const add=(key,title,description,proof,model)=>{if(!awards.some(a=>a.key===key))awards.push({key,title,description,detail:proof,model,number:awards.length+1})};
+ const top8=c.R[3]||[],top4=c.R[4]||[],finalists=c.R[5]||[];
+ const runnerUp=c.w==null?null:finalists.find(i=>i!==c.w);
+ // Personal favourite: awarded for genuinely rare prediction outcomes, never for mere participation.
+ if(fav!=null&&c.w!=null){
+  const favoriteDepths=favPeople.map(([,b])=>candidateDepth(b.fav,c));
+  const bestDepth=favoriteDepths.length?Math.max(...favoriteDepths):depth;
+  if(fav===c.w)add('champion-pick','НАЗВАЛ ЧЕМПИОНА','Твой личный фаворит стал победителем всего турнира. Ты угадал не просто сильного кандидата, а финальный выбор участников.','Личный фаворит совпал с победителем турнира.', 'crown');
+  else if(fav===runnerUp)add('silver-pick','СЕРЕБРЯНОЕ ЧУТЬЁ','Твой фаворит дошёл до последней пары и занял второе место. Один шаг отделил прогноз от победы.','Личный фаворит стал финалистом и занял второе место.','medal');
+  else if(favPeople.length>=3&&depth===bestDepth&&depth>=3)add('best-prediction','САМЫЙ ДАЛЬНИЙ ВЫСТРЕЛ',`Среди всех личных фаворитов участников именно твой прошёл дальше всех — до этапа «${candidateDepthName[depth]}». Награда может достаться нескольким участникам при равном результате.`,`Твой фаворит достиг этапа «${candidateDepthName[depth]}» — лучший результат среди личных фаворитов (${favPeople.length} выборов).`,'compass');
+  if(favPeople.length>=5&&ownCount===1&&depth>=3)add('hidden-gem','АЛМАЗ В ТЕНИ',`Твой выбор поддержал только ты, но он не затерялся: ${e(fav)} дошёл до ${candidateDepthName[depth]}. Редкий вкус, подтверждённый результатом.`,`Единственный личный выбор этого кандидата среди ${favPeople.length} участников; он прошёл до ${candidateDepthName[depth]}.`,'gem');
+  const mostPopular=favPeople.length?Math.max(...counts):0;
+  if(favPeople.length>=5&&ownCount===mostPopular&&mostPopular>=2&&depth>=4)add('crowd-instinct','ЧУВСТВО ВОЛНЫ',`Ты выбрал популярного фаворита — и он выдержал давление турнира, дойдя до ${candidateDepthName[depth]}. Совпали коллективное чутьё и сильный результат.`,`Твой фаворит разделил первое место по количеству стартовых выборов (${ownCount}) и вошёл в TOP 4 или финал.`,'rosette');
  }
- // Distinctions based on the actual official ballots, not on the personal favourite.
- if(stageCount>=2&&stageCount<6)add('midnight-regular','🌙','ПОСТОЯННЫЙ ГОСТЬ','Ты возвращался(ась) к турниру снова и снова. Не полный марафон, но уже заметная часть истории.','Отправлено от двух до пяти официальных бюллетеней.');
- if(own.awardVotes&&nominationCount>=3)add('sharp-tongue','🗣️','ГОЛОС ЭКСПЕРТА','Ты не ограничился(ась) основным голосованием и высказался(ась) по нескольким специальным номинациям.','Заполнено не менее трёх специальных номинаций.');
- const participation=people.length;
- return{awards,fav,depth,participants:favPeople.length,ownCount,bestDepth:favPeople.length?Math.max(...favPeople.map(([,b])=>candidateDepth(b.fav,c))):null,bestCount:favPeople.length?favPeople.filter(([,b])=>candidateDepth(b.fav,c)===Math.max(...favPeople.map(([,b])=>candidateDepth(b.fav,c)))).length:0,stageCount,nominationCount,participation};
+ // An early, verifiable call on the eventual winner.
+ if(c.w!=null&&own.b0&&own.b0[c.w]==='pass'&&(!((c.R[1]||[]).includes(c.w))||own.b1?.[c.w]==='keep'))add('early-signal','УВИДЕЛ С ПЕРВОГО ЭТАПА','Ты поставил победителя в число тех, кто должен пройти, ещё на самом первом отсеве. Если кандидат проходил рассмотрение, ты и там сохранил ему место.','На первом этапе отмечен «Ок» для будущего победителя; на рассмотрении — «Помиловать», если он туда попал.','eye');
+ // Stage 0 radar: strong recall of the eventual TOP 8 with a meaningful precision threshold.
+ if(top8.length>=6&&own.b0){
+  const passIds=Object.keys(own.b0).filter(k=>own.b0[k]==='pass'&&/^\d+$/.test(k)).map(Number).filter(i=>i>=0&&i<CANDS.length);
+  const hits=top8.filter(i=>own.b0[i]==='pass').length,recall=hits/top8.length,precision=passIds.length?hits/passIds.length:0;
+  if(hits>=5&&recall>=.625&&precision>=.5)add('top8-radar','РАДАР TOP 8',`Уже на первом этапе ты отметил «Ок» для ${hits} из ${top8.length} будущих участников TOP 8 — и не разбрасывался одобрением без разбора.`,`На первом отсеве верно отмечено ${hits}/${top8.length} кандидатов TOP 8; точность среди всех пропущенных дальше — ${Math.round(precision*100)}%.`,'radar');
+ }
+ // Duel forecast: participant's pairwise choices are compared with the final aggregate duel table.
+ if(own.b3&&top8.length>=6&&c.T[3]?.length){
+  const scoreById=new Map(c.T[3].map(row=>[row[0],Number(row[3])])),P=top8;let judged=0,correct=0;
+  for(let a=0;a<P.length;a++)for(let b=a+1;b<P.length;b++){
+   const i=P[a],j=P[b],key=i+'-'+j,raw=own.b3[key];if(raw==null||raw==='both'||raw==='none')continue;
+   const si=scoreById.get(i),sj=scoreById.get(j);if(!Number.isFinite(si)||!Number.isFinite(sj)||Math.abs(si-sj)<1e-8)continue;
+   const predicted=Number(raw);if(predicted!==i&&predicted!==j)continue;
+   judged++;if(predicted===(si>sj?i:j))correct++;
+  }
+  const rate=judged?correct/judged:0;
+  if(judged>=12&&rate>=.8)add('duel-analyst','АРБИТР БЕЗ ПРОМАХА',`Твои решения в дуэлях совпали с итоговым порядком восьмёрки в ${correct} из ${judged} решающих пар. Это редкая точность на длинной дистанции.`,`Совпадение с итоговой таблицей дуэлей: ${correct}/${judged} (${Math.round(rate*100)}%).`,'scales');
+ }
+ // A jury distinction is earned only by correctly identifying at least three category winners.
+ const directKeys=['coldPerfection','otherworldly','vibeCreator','timelessIcon'];
+ const awardBallots=Object.values(balO).filter(b=>b?.awardVotes&&typeof b.awardVotes==='object');
+ if(own.awardVotes&&awardBallots.length>=3){
+  let hits=0,valid=0;
+  directKeys.forEach(key=>{
+   const chosen=own.awardVotes[key];if(!Number.isInteger(chosen))return;
+   const tally=CANDS.map((_,i)=>awardBallots.filter(b=>b.awardVotes?.[key]===i).length),max=Math.max(...tally);
+   if(max>0){valid++;if(tally[chosen]===max)hits++;}
+  });
+  if(valid>=4&&hits>=3)add('jury-eye','ЧУТЬЁ ЖЮРИ',`Ты угадал победителей ${hits} из четырёх субъективных номинаций. Твой личный вкус почти совпал с общим решением жюри.`,`Твои выборы совпали с победителями голосований в ${hits} из 4 категорий: Cold Perfection, Otherworldly, Vibe Creator и Timeless Icon.`,'rosette');
+ }
+ return{awards,fav,depth,stageCount:people.length,favoriteCount:favPeople.length,ownCount};
 }
-const TROPHY_SVG=`<svg class="trophy-svg back" viewBox="0 0 220 230" aria-hidden="true"><defs><linearGradient id="cupGoldBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d6418"/><stop offset=".45" stop-color="#e8b94f"/><stop offset="1" stop-color="#74470f"/></linearGradient></defs><path d="M66 37H154V58C154 108 137 138 110 138S66 108 66 58Z" fill="url(#cupGoldBack)" stroke="#7a4e16" stroke-width="4"/><path d="M66 48H30C30 91 49 112 78 116M154 48H190C190 91 171 112 142 116" fill="none" stroke="#bc8428" stroke-width="13" stroke-linecap="round"/><path d="M110 139V177M78 179H142L153 193H67Z" fill="#a96e1d" stroke="#74470f" stroke-width="3"/><path d="M57 194H163V211H57Z" fill="#9a6118" stroke="#74470f" stroke-width="3"/></svg><svg class="trophy-svg front" viewBox="0 0 220 230" role="img" aria-label="Золотой трофей"><defs><linearGradient id="cupGoldFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".22" stop-color="#f6d46b"/><stop offset=".55" stop-color="#c58b28"/><stop offset=".78" stop-color="#ffe18a"/><stop offset="1" stop-color="#9d6419"/></linearGradient><linearGradient id="cupStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d5717"/><stop offset=".45" stop-color="#ffe49a"/><stop offset="1" stop-color="#946018"/></linearGradient></defs><ellipse cx="110" cy="216" rx="65" ry="8" fill="#805017" opacity=".28"/><path d="M66 30H154V54C154 107 137 139 110 139S66 107 66 54Z" fill="url(#cupGoldFront)" stroke="#8f5b1c" stroke-width="4"/><path d="M66 45H29C29 89 48 111 78 116" fill="none" stroke="#dba63e" stroke-width="14" stroke-linecap="round"/><path d="M154 45H191C191 89 172 111 142 116" fill="none" stroke="#c58a27" stroke-width="14" stroke-linecap="round"/><path d="M77 42H143V59C143 94 132 119 110 119S77 94 77 59Z" fill="none" stroke="#fff0ad" stroke-width="3" opacity=".76"/><path d="M110 138V177" stroke="url(#cupStem)" stroke-width="17"/><path d="M79 177H141L151 194H69Z" fill="url(#cupGoldFront)" stroke="#8e5a18" stroke-width="3"/><path d="M58 194H162V211H58Z" fill="url(#cupGoldFront)" stroke="#8e5a18" stroke-width="3"/><path d="M110 55L115 68L129 68L118 77L122 91L110 82L98 91L102 77L91 68L105 68Z" fill="#fff5c3" stroke="#d7a13e" stroke-width="1.5"/></svg>`;
-function mountTrophy3D(){
- const scene=$('.trophy-stage');if(!scene)return;const model=scene.querySelector('.trophy-model');if(!model)return;
- let dragging=false,lastX=0,lastY=0,rx=-8,ry=-18;
- const paint=()=>{model.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
- scene.onpointerdown=ev=>{dragging=true;lastX=ev.clientX;lastY=ev.clientY;scene.classList.add('dragging');try{scene.setPointerCapture(ev.pointerId)}catch{}};
- scene.onpointermove=ev=>{if(!dragging)return;const dx=ev.clientX-lastX,dy=ev.clientY-lastY;lastX=ev.clientX;lastY=ev.clientY;ry+=dx*.75;rx=Math.max(-36,Math.min(36,rx-dy*.48));paint()};
- const stop=()=>{dragging=false;scene.classList.remove('dragging')};scene.onpointerup=stop;scene.onpointercancel=stop;scene.onlostpointercapture=stop;
- scene.ondblclick=()=>{rx=-8;ry=-18;paint()};
+function mountTrophy3D(root=document){
+ const scenes=root.querySelectorAll?root.querySelectorAll('[data-trophy-stage]'):[];
+ scenes.forEach(scene=>{
+  if(scene.dataset.rotationReady==='1')return;scene.dataset.rotationReady='1';
+  const model=scene.querySelector('.trophy-model');if(!model)return;
+  let dragging=false,lastX=0,lastY=0,rx=-8,ry=-28,pointerId=null;
+  const paint=()=>{model.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};paint();
+  const stop=ev=>{if(pointerId!=null&&ev?.pointerId!=null&&ev.pointerId!==pointerId)return;dragging=false;scene.classList.remove('dragging');pointerId=null};
+  scene.addEventListener('pointerdown',ev=>{if(ev.pointerType==='mouse'&&ev.button!==0)return;dragging=true;pointerId=ev.pointerId;lastX=ev.clientX;lastY=ev.clientY;scene.classList.add('dragging');ev.preventDefault();try{scene.setPointerCapture(ev.pointerId)}catch{}},{passive:false});
+  scene.addEventListener('pointermove',ev=>{if(!dragging||pointerId!==ev.pointerId)return;ev.preventDefault();const dx=ev.clientX-lastX,dy=ev.clientY-lastY;lastX=ev.clientX;lastY=ev.clientY;ry+=dx*.9;rx=Math.max(-65,Math.min(65,rx-dy*.7));paint()},{passive:false});
+  scene.addEventListener('pointerup',stop);scene.addEventListener('pointercancel',stop);scene.addEventListener('lostpointercapture',stop);
+  scene.addEventListener('dblclick',ev=>{ev.preventDefault();rx=-8;ry=-28;paint()});
+  scene.addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')ry-=12;else if(ev.key==='ArrowRight')ry+=12;else if(ev.key==='ArrowUp')rx=Math.max(-65,rx-10);else if(ev.key==='ArrowDown')rx=Math.min(65,rx+10);else if(ev.key==='Home'){rx=-8;ry=-28}else return;ev.preventDefault();paint()});
+ });
 }
 function renderPersonalAwards(){
  const host=$('#personal_rewards_content'),printRow=$('#reward_print_row');if(!host)return;
- const c=compute();if(!cfg.official||stage()!==6){host.innerHTML='<div class="rewards-locked"><span>🏆</span><p>Трофеи запечатаны до финала. После завершения турнира здесь появятся личные достижения за участие, голосование, прогнозы и особые совпадения.</p></div>';if(printRow)printRow.hidden=true;return;}
- const data=personalAwardsFor(uid,c);if(!data||!data.awards.length){host.innerHTML='<div class="rewards-locked"><span>✨</span><p>В личном архиве пока нет достижений. Они выдаются за отправленные бюллетени, участие в номинациях и результаты личного выбора.</p></div>';if(printRow)printRow.hidden=true;return;}
- const main=data.awards.find(a=>a.key==='best-prediction'||a.key==='champion-pick')||data.awards[0];
- host.innerHTML=`<div class="reward-main-card"><div class="trophy-stage" role="img" aria-label="Интерактивный трёхмерный трофей. Перетаскивайте мышью или пальцем, чтобы вращать."><div class="trophy-halo"></div><span class="trophy-award-mark">${main.icon}</span><div class="trophy-model">${TROPHY_SVG}<span class="trophy-face-emoji">${data.fav==null?'✦':e(data.fav)}</span></div></div><div class="reward-main-copy"><small>YOUR PRIVATE TROPHY ROOM</small><b>${main.title}</b><p>${main.description}</p></div><p class="trophy-instruction">Потяни трофей мышью или пальцем, чтобы покрутить · двойной клик — вернуть</p></div><div class="reward-list">${data.awards.map((a,j)=>`<article class="reward-mini reward-achievement"><div class="reward-mini-icon">${a.icon}</div><div class="reward-mini-copy"><b>${a.title}</b><small>${a.description}</small><button type="button" class="reward-diploma-btn" data-print-award="${a.key}">Открыть диплом ↗</button></div><span class="reward-number">${String(j+1).padStart(2,'0')}</span></article>`).join('')}</div><p class="reward-footnote">Получено достижений: <b>${data.awards.length}</b>${data.fav!=null?` · Твой фаворит: <b style="color:${profileColor((balO[uid]||{}).accent_color)}">${e(data.fav)}</b> · ${candidateDepthName[data.depth]}`:''}</p>`;
- if(printRow)printRow.hidden=true;requestAnimationFrame(mountTrophy3D);
- host.querySelectorAll('[data-print-award]').forEach(btn=>btn.addEventListener('click',()=>printPersonalDiploma(btn.dataset.printAward)));
+ const c=compute();if(!cfg.official||stage()!==6){host.innerHTML='<div class="rewards-locked"><span>✦</span><p>Трофейная комната откроется после завершения финала. Награды выдаются только за точные прогнозы, сильные решения и редкие совпадения — не за простое присутствие.</p></div>';if(printRow)printRow.hidden=true;return;}
+ const data=personalAwardsFor(uid,c);if(!data||!data.awards.length){host.innerHTML='<div class="rewards-locked"><span>—</span><p>В этот раз трофеи не присуждены. Здесь нет наград за посещение или формальное участие: только за результат, который действительно выделяется. Твои решения останутся в архиве.</p></div>';if(printRow)printRow.hidden=true;return;}
+ const main=data.awards[0];
+ host.innerHTML=`<div class="reward-room-summary"><span class="reward-room-kicker">PERSONAL TROPHY ROOM / WINTER FILE</span><b>${data.awards.length} ${data.awards.length===1?'ОТЛИЧИЕ':'ОТЛИЧИЯ'}</b><span>Только достижения, подтверждённые результатами</span></div><div class="reward-main-card"><div class="reward-main-visual">${trophyStageMarkup(main,false)}</div><div class="reward-main-copy"><small>ГЛАВНОЕ ОТЛИЧИЕ</small><b>${esc(main.title)}</b><p>${esc(main.description)}</p><button type="button" class="reward-main-open" data-open-award="${main.key}">Открыть трофей и диплом ↗</button></div></div><div class="reward-list">${data.awards.map((a,j)=>`<article class="reward-mini reward-achievement"><div class="reward-mini-stage">${trophyStageMarkup(a,true)}</div><div class="reward-mini-copy"><span class="reward-mini-index">ОТЛИЧИЕ 0${j+1}</span><b>${esc(a.title)}</b><small>${esc(a.description)}</small><button type="button" class="reward-diploma-btn" data-open-award="${a.key}">Открыть трофей ↗</button></div></article>`).join('')}</div><p class="reward-footnote">Трофеи закреплены за твоим официальным аккаунтом. Каждая награда имеет отдельный диплом PDF.</p>`;
+ if(printRow)printRow.hidden=false;
+ host.querySelectorAll('[data-open-award]').forEach(btn=>btn.addEventListener('click',()=>openAwardDetail(btn.dataset.openAward)));
+ requestAnimationFrame(()=>mountTrophy3D(host));
 }
-function printPersonalDiploma(awardKey){
- const data=personalAwardsFor(uid,compute());if(!data?.awards?.length)return toast('Личные достижения ещё не готовы');
- const award=data.awards.find(a=>a.key===awardKey);if(!award)return toast('Диплом этой награды не найден');
- const name=window.currentDisplayName||myName()||'Участник',color=profileColor(window.currentAccentColor),date=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
- const favLine=data.fav!=null?`Личный фаворит ${e(data.fav)} · ${candidateDepthName[data.depth]}`:'Награда за участие в турнире';
- const html=`<div class="certificate-paper" style="--certificate-accent:${color}"><div class="certificate-corner certificate-corner-a">✦</div><div class="certificate-kicker">THE LAST NEUTRAL · WINTER 2026/27</div><div class="certificate-mark">🏆</div><div class="certificate-award-icon">${award.icon}</div><h1 class="certificate-title">Диплом достижений</h1><p class="certificate-subtitle">Настоящий диплом вручается</p><div class="certificate-name">${esc(name)}</div><p class="certificate-subtitle">за получение специальной награды турнира</p><div class="certificate-single-award">${esc(award.title)}</div><p class="certificate-reason">${esc(award.detail||award.description)}</p><div class="certificate-favorite">${data.fav==null?'✦':e(data.fav)}</div><p class="certificate-subtitle">${favLine}</p><div class="certificate-footer"><span>«Последний нейтрал» · Зимний сезон 2026/27</span><span>${date}</span><span>THE NEUTRAL PROJECT</span></div></div>`;
- $('#diplomaPrint').innerHTML=html;window.print();
+let activeAwardDetailKey=null;
+function openAwardDetail(key){
+ const data=personalAwardsFor(uid,compute()),award=data?.awards?.find(a=>a.key===key);if(!award)return toast('Эта награда больше недоступна');
+ activeAwardDetailKey=key;$('#award_detail_stage').innerHTML=trophyStageMarkup(award,false);$('#award_detail_title').textContent=award.title;$('#award_detail_description').textContent=award.description;$('#award_detail_proof').textContent=award.detail;$('#awardDetailDialog').showModal();requestAnimationFrame(()=>mountTrophy3D($('#awardDetailDialog')));
 }
+function drawWrappedText(ctx,text,x,y,maxWidth,lineHeight,maxLines=4){
+ const words=String(text||'').split(/\s+/).filter(Boolean);let line='',lines=[];
+ for(let i=0;i<words.length;i++){
+  const test=line?line+' '+words[i]:words[i];
+  if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=words[i];if(lines.length===maxLines-1){const remaining=words.slice(i+1).length>0;while(ctx.measureText(line+(remaining?'…':'')).width>maxWidth&&line.length>2)line=line.slice(0,-1);if(remaining)line+='…';lines.push(line);line='';break;}}
+  else line=test;
+ }
+ if(line&&lines.length<maxLines)lines.push(line);
+ lines.forEach((v,i)=>ctx.fillText(v,x,y+i*lineHeight));
+ return y+lines.length*lineHeight;
+}
+function svgImage(svg){return new Promise((resolve,reject)=>{const blob=new Blob([svg],{type:'image/svg+xml'}),url=URL.createObjectURL(blob),img=new Image();img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('Не удалось подготовить изображение трофея'))};img.src=url})}
+async function renderDiplomaJpeg(award,name,number){
+ const W=1680,H=1188,canvas=document.createElement('canvas');canvas.width=W;canvas.height=H;const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#F1E7D4';ctx.fillRect(0,0,W,H);
+ ctx.strokeStyle='#282724';ctx.lineWidth=3;ctx.strokeRect(34,34,W-68,H-68);ctx.strokeStyle='#B96F58';ctx.lineWidth=11;ctx.beginPath();ctx.moveTo(52,52);ctx.lineTo(52,H-52);ctx.stroke();
+ // 1960s geometric field: concentric rings, ruled lines and offset rectangles.
+ ctx.save();ctx.translate(380,575);ctx.fillStyle='#282724';ctx.beginPath();ctx.arc(0,0,292,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#66857C';ctx.lineWidth=4;ctx.beginPath();ctx.arc(0,0,244,0,Math.PI*2);ctx.stroke();ctx.strokeStyle='#C69B5B';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,210,0,Math.PI*2);ctx.stroke();
+ ctx.globalAlpha=.34;for(let i=-3;i<=3;i++){ctx.strokeStyle='#F1E7D4';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-245,i*52);ctx.lineTo(245,i*52);ctx.stroke()}ctx.globalAlpha=1;ctx.restore();
+ // A beveled, side-turned trophy, intentionally rotated 45 degrees.
+ const image=await svgImage(trophyFaceSvg(award.model,false));ctx.save();ctx.translate(380,565);ctx.rotate(-Math.PI/4);ctx.shadowColor='rgba(0,0,0,.38)';ctx.shadowBlur=42;ctx.shadowOffsetX=18;ctx.shadowOffsetY=28;
+ for(let k=22;k>=1;k--){ctx.globalAlpha=.82;ctx.filter='brightness(.48) saturate(.65)';ctx.drawImage(image,-208+k*.75,-225+k*.75,416,450)}ctx.globalAlpha=1;ctx.filter='none';ctx.shadowBlur=0;ctx.shadowOffsetX=0;ctx.shadowOffsetY=0;ctx.drawImage(image,-208,-225,416,450);ctx.restore();
+ ctx.strokeStyle='#282724';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(720,100);ctx.lineTo(720,H-100);ctx.stroke();
+ ctx.fillStyle='#B96F58';ctx.fillRect(770,132,90,8);ctx.fillStyle='#282724';ctx.font='700 21px Arial,sans-serif';ctx.letterSpacing='7px';ctx.fillText('PERSONAL DISTINCTION',770,106);
+ ctx.fillStyle='#66857C';ctx.font='700 18px Arial,sans-serif';ctx.letterSpacing='4px';ctx.fillText(`AWARD / 0${number}`,770,194);
+ ctx.fillStyle='#282724';ctx.font='700 66px Georgia,serif';ctx.letterSpacing='0px';let y=300;y=drawWrappedText(ctx,award.title,770,y,790,78,2);
+ ctx.fillStyle='#B96F58';ctx.fillRect(770,y+14,175,5);y+=88;
+ ctx.fillStyle='#76563D';ctx.font='italic 25px Georgia,serif';ctx.fillText('Это отличие присуждается',770,y);y+=60;
+ ctx.fillStyle='#282724';ctx.font='700 48px Georgia,serif';y=drawWrappedText(ctx,name,770,y,790,58,2)+18;
+ ctx.fillStyle='#76563D';ctx.font='700 16px Arial,sans-serif';ctx.letterSpacing='3px';ctx.fillText('ЗА ЧТО ВРУЧЕНА НАГРАДА',770,y);y+=40;
+ ctx.fillStyle='#282724';ctx.font='italic 26px Georgia,serif';ctx.letterSpacing='0px';y=drawWrappedText(ctx,award.detail||award.description,770,y,790,39,4);
+ ctx.strokeStyle='#C69B5B';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(770,H-175);ctx.lineTo(W-100,H-175);ctx.stroke();
+ ctx.fillStyle='#76563D';ctx.font='700 15px Arial,sans-serif';ctx.letterSpacing='3px';ctx.fillText('WINTER RECORD  /  2026—27',770,H-125);ctx.textAlign='right';ctx.fillText('ЛИЧНЫЙ АРХИВ',W-100,H-125);ctx.textAlign='left';
+ ctx.fillStyle='#66857C';ctx.beginPath();ctx.arc(W-125,125,32,0,Math.PI*2);ctx.fill();ctx.fillStyle='#F1E7D4';ctx.font='700 20px Georgia,serif';ctx.textAlign='center';ctx.fillText(String(number).padStart(2,'0'),W-125,132);ctx.textAlign='left';
+ return canvas.toDataURL('image/jpeg',.94).split(',')[1];
+}
+function base64Bytes(text){const raw=atob(text),out=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)out[i]=raw.charCodeAt(i);return out}
+function makeMultiPagePdf(jpegPages){
+ const enc=new TextEncoder(),parts=[],offsets=[0];let length=0;
+ const addBytes=b=>{parts.push(b);length+=b.length},addText=t=>addBytes(enc.encode(t));
+ addText('%PDF-1.4\n%âãÏÓ\n');
+ const count=jpegPages.length,totalObjects=2+count*3,pageIds=jpegPages.map((_,i)=>3+i*3);
+ offsets[1]=length;addText('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+ offsets[2]=length;addText(`2 0 obj\n<< /Type /Pages /Kids [${pageIds.map(id=>id+' 0 R').join(' ')}] /Count ${count} >>\nendobj\n`);
+ jpegPages.forEach((b64,i)=>{
+  const pageId=3+i*3,imgId=pageId+1,contentId=pageId+2,jpeg=base64Bytes(b64),stream=enc.encode('q\n842 0 0 595 0 0 cm\n/Im0 Do\nQ');
+  offsets[pageId]=length;addText(`${pageId} 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /XObject << /Im0 ${imgId} 0 R >> >> /Contents ${contentId} 0 R >>\nendobj\n`);
+  offsets[imgId]=length;addText(`${imgId} 0 obj\n<< /Type /XObject /Subtype /Image /Width 1680 /Height 1188 /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);addBytes(jpeg);addText('\nendstream\nendobj\n');
+  offsets[contentId]=length;addText(`${contentId} 0 obj\n<< /Length ${stream.length} >>\nstream\n`);addBytes(stream);addText('\nendstream\nendobj\n');
+ });
+ const xref=length;addText(`xref\n0 ${totalObjects+1}\n0000000000 65535 f \n`);for(let i=1;i<=totalObjects;i++)addText(String(offsets[i]).padStart(10,'0')+' 00000 n \n');addText(`trailer\n<< /Size ${totalObjects+1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+function saveBlob(blob,filename){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)}
+function safeFileName(value){return String(value||'participant').normalize('NFKD').replace(/[^a-z0-9а-яё_-]+/gi,'-').replace(/^-+|-+$/g,'').slice(0,50)||'participant'}
+async function downloadAwardDiplomas(keys){
+ const data=personalAwardsFor(uid,compute());if(!data?.awards?.length)return toast('Пока нет наград для дипломов');
+ const list=keys?data.awards.filter(a=>keys.includes(a.key)):data.awards;if(!list.length)return toast('Награда не найдена');
+ const button=$('#download_all_diplomas');if(button)button.disabled=true;toast('Собираю PDF…');
+ try{
+  const name=window.currentDisplayName||myName()||'Участник',pages=[];
+  for(let i=0;i<list.length;i++)pages.push(await renderDiplomaJpeg(list[i],name,i+1));
+  const pdf=makeMultiPagePdf(pages),prefix=safeFileName(name),filename=list.length===1?`diplom-${prefix}-${safeFileName(list[0].key)}.pdf`:`diplomy-${prefix}.pdf`;
+  saveBlob(pdf,filename);toast(list.length===1?'Диплом скачан в PDF':`Скачан PDF со всеми дипломами: ${list.length} стр.`);
+ }catch(err){console.error('PDF generation failed',err);toast('Не удалось собрать PDF. Попробуй ещё раз.')}finally{if(button)button.disabled=false}
+}
+$('#download_all_diplomas').onclick=()=>downloadAwardDiplomas();
+$('#download_one_diploma').onclick=()=>{if(activeAwardDetailKey)downloadAwardDiplomas([activeAwardDetailKey])};
+$('#close_award_detail').onclick=()=>$('#awardDetailDialog').close();
 
 let favDraft=null,favGridBuilt=false;
 const renderFavGrid=()=>{
@@ -1568,7 +1749,7 @@ function openAccountSettings(){
  $('#settings_admin_entry_wrap').hidden=memberRole!=='admin';
  renderPersonalAwards();
  $('#settingsdlg').showModal();
- requestAnimationFrame(mountTrophy3D);
+ requestAnimationFrame(()=>mountTrophy3D($('#settingsdlg')));
 }
 $('#adm').onclick=openAccountSettings;
 $('#settings_admin_entry').onclick=()=>{
