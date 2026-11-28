@@ -1007,12 +1007,105 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 .planned-page-photo-actions button{min-width:0;min-height:38px;padding:8px 11px;border:1px solid var(--line);border-radius:2px;background:var(--card);color:var(--ink);font:800 10px Arial,sans-serif;letter-spacing:.05em}
 .planned-page-photo-actions .planned-page-upload{background:var(--tint);border-color:var(--tint);color:white}
 .planned-page-photo-note{margin:8px 0 0;color:var(--mut);font-size:10px;line-height:1.45}
+
+.planned-photo-frame{position:relative;z-index:1;display:block;width:min(var(--planned-photo-width,90%),620px);aspect-ratio:var(--planned-photo-ratio,16 / 9);margin:20px auto 12px;overflow:hidden;border:1px solid var(--gold);background:#211e1a;box-shadow:5px 5px 0 color-mix(in srgb,var(--gold) 28%,transparent)}
+.planned-photo-frame .planned-page-photo-image{display:block;width:100%;height:100%;max-height:none;margin:0;border:0;box-shadow:none;object-fit:cover;object-position:var(--planned-photo-x,50%) var(--planned-photo-y,50%);transform:scale(var(--planned-photo-zoom,1));transform-origin:center;}
+.planned-page-photo-controls{display:grid;gap:12px;margin-top:13px;padding:13px;border:1px solid var(--line);background:var(--card)}
+.planned-page-photo-controls-title{color:var(--gold);font:900 9px Arial,sans-serif;letter-spacing:.16em}
+.planned-page-photo-control{display:grid;grid-template-columns:1fr auto;gap:7px 12px;align-items:center;margin:0!important;color:var(--mut);font:800 9px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.planned-page-photo-control input[type=range]{grid-column:1 / -1;width:100%;accent-color:var(--tint);padding:0!important;min-height:22px;background:transparent!important;border:0!important;cursor:ew-resize}
+.planned-page-photo-control output{color:var(--gold);font:800 11px Arial,sans-serif;letter-spacing:normal}
+.planned-page-photo-ratio{display:grid;gap:6px;color:var(--mut);font:800 9px Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.planned-page-photo-ratio select{width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:2px;background:var(--fill);color:var(--ink);font:13px Arial,sans-serif}
+.planned-page-photo-reset{justify-self:start;min-height:34px;padding:7px 10px;border:1px solid var(--line);border-radius:2px;background:transparent;color:var(--ink);font:800 9px Arial,sans-serif;letter-spacing:.06em}
+.planned-page-photo-thumb .planned-photo-frame{width:100%;max-width:100%;margin:0;border:0;box-shadow:none}
+
 .planned-page-editor-status{min-height:18px;margin:8px 0;color:var(--mut);font-size:12px}
 .planned-page-editor-actions{display:flex;gap:8px;flex-wrap:wrap}
 .planned-page-editor-actions button{min-width:0}
 .planned-page-editor-actions .go{flex:1;background:var(--ink);color:var(--bg);border-color:var(--gold)}
 @media(max-width:760px){.planned-page-editor-grid{grid-template-columns:1fr;gap:16px}.planned-page-preview-column .planned-screen{margin-top:9px}.planned-page-editor-shell{padding:14px}}
 @media(max-width:520px){#plannedPageEditorDialog{width:calc(100vw - 12px);max-height:96vh}.planned-page-editor-actions{display:grid;grid-template-columns:1fr}.planned-page-editor-actions button{width:100%;min-height:44px}.planned-page-control-card{padding:12px}}
+
+
+/* DARK APPEARANCE — keep the planned page legible in the same warm mid-century palette. */
+@media (prefers-color-scheme: dark){
+  /* Public-facing intermission poster: never use the dark-mode black page token as text. */
+  .planned-screen{
+    background:#382b22!important;
+    color:#f2e6d2!important;
+    border-color:#72563e!important;
+    box-shadow:8px 8px 0 #a94b38,14px 14px 0 rgba(181,138,77,.38)!important;
+  }
+  .planned-screen .plan-title{color:#f4ead8!important}
+  .planned-screen .plan-copy{color:rgba(244,234,216,.84)!important}
+  .planned-screen .plan-date{border-top-color:rgba(244,234,216,.27)!important;border-bottom-color:rgba(244,234,216,.27)!important}
+  .planned-screen .plan-date b,
+  .planned-screen .plan-date time{color:#f4ead8!important}
+  .planned-screen .plan-date small,
+  .planned-screen .plan-overline,
+  .planned-screen .plan-count,
+  .planned-screen .plan-date small,
+  .planned-screen .plan-bottom strong{color:#d8b576!important}
+  .planned-screen .plan-count-label{color:rgba(244,234,216,.72)!important}
+  .planned-screen .plan-bottom{color:rgba(244,234,216,.68)!important}
+  .planned-screen .plan-rule{background:linear-gradient(90deg,#bd5945 0 57%,#d1a966 57% 100%)!important}
+  .planned-screen .waiting-organizer-photo{border-color:#c49b60!important;box-shadow:5px 5px 0 rgba(196,155,96,.28)!important}
+
+  /* Dedicated editor and live preview. */
+  #plannedPageEditorDialog{
+    background:#29231d!important;
+    color:#f3e7d4!important;
+    border-color:#b58a4d!important;
+  }
+  .planned-page-editor-head{border-bottom-color:rgba(226,205,174,.22)!important}
+  .planned-page-editor-head h2{color:#f4ead8!important}
+  .planned-page-editor-head p{color:#c8b69d!important}
+  .planned-page-editor-x{color:#f4ead8!important;border-color:#78654f!important;background:#342a21!important}
+  .planned-page-editor-kicker,
+  .planned-page-pane-label{color:#d8b576!important}
+  .planned-page-control-card{
+    background:#352a20!important;
+    color:#f3e7d4!important;
+    border-color:#70583f!important;
+    box-shadow:5px 5px 0 rgba(181,138,77,.18)!important;
+  }
+  .planned-page-control-card label,
+  .planned-page-photo-heading{color:#d1bea2!important}
+  .planned-page-control-card input,
+  .planned-page-control-card textarea{
+    background:#211a15!important;
+    color:#fff3df!important;
+    border-color:#786047!important;
+    caret-color:#e3bd78!important;
+  }
+  .planned-page-control-card input::placeholder,
+  .planned-page-control-card textarea::placeholder{color:#aa9880!important;opacity:1}
+  .planned-page-photo-block{border-top-color:rgba(226,205,174,.22)!important}
+  .planned-page-photo-thumb{
+    background:#211a15!important;
+    color:#c8b69d!important;
+    border-color:#b58a4d!important;
+  }
+  .planned-page-photo-thumb img{background:#211a15!important}
+  .planned-page-photo-controls{background:#211a15!important;border-color:#70583f!important}
+  .planned-page-photo-control{color:#d1bea2!important}
+  .planned-page-photo-control output{color:#e0bb7a!important}
+  .planned-page-photo-ratio{color:#d1bea2!important}
+  .planned-page-photo-ratio select{background:#211a15!important;color:#fff3df!important;border-color:#786047!important}
+  .planned-page-photo-reset{background:#30261e!important;color:#f2e6d2!important;border-color:#786047!important}
+  .planned-photo-frame{background:#211a15!important;border-color:#c49b60!important}
+  .planned-page-photo-thumb>span{color:#e0bb7a!important;border-color:#b58a4d!important}
+  .planned-page-photo-actions button{background:#30261e!important;color:#f2e6d2!important;border-color:#786047!important}
+  .planned-page-photo-actions .planned-page-upload{background:#a94b38!important;color:#fff4e5!important;border-color:#c16a51!important}
+  .planned-page-photo-note,
+  .planned-page-editor-status{color:#c8b69d!important}
+  .planned-page-editor-actions .go{background:#d0a765!important;color:#241b14!important;border-color:#e0bf82!important}
+  .planned-page-editor-actions button:not(.go){background:#3d3025!important;color:#e8d7bd!important;border-color:#786047!important}
+  .planned-page-preview-column .planned-screen{border-color:#72563e!important}
+  .planned-page-preview-column .plan-title{color:#f4ead8!important}
+  .planned-page-preview-column .plan-copy{color:rgba(244,234,216,.84)!important}
+}
 
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Настройки аккаунта и организатора" aria-label="Настройки">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><section id="diplomaPrint" aria-hidden="true"></section><input type="file" id="tz_file" accept="image/*" hidden aria-label="Загрузить фотографию для страницы ожидания">
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
@@ -1033,7 +1126,17 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
      <label>Заголовок<input id="plannedEditTitle" maxlength="100"></label>
      <label>Основной текст<textarea id="plannedEditBody" maxlength="500" rows="5"></textarea></label>
      <label>Нижняя подпись<input id="plannedEditNote" maxlength="140"></label>
-     <div class="planned-page-photo-block"><div class="planned-page-photo-heading">ФОТОГРАФИЯ НА СТРАНИЦЕ</div><div id="plannedPagePhotoThumb" class="planned-page-photo-thumb"><span>＋</span><small>Фотография ещё не добавлена</small></div><div class="planned-page-photo-actions"><button type="button" id="plannedPageUpload" class="planned-page-upload">＋ Добавить фотографию</button><button type="button" id="plannedPageRemovePhoto" class="planned-page-remove" hidden>Удалить фото</button></div><p class="planned-page-photo-note">Изображение появится на странице у всех участников. Можно заменить или удалить его позже.</p></div>
+     <div class="planned-page-photo-block"><div class="planned-page-photo-heading">ФОТОГРАФИЯ НА СТРАНИЦЕ</div><div id="plannedPagePhotoThumb" class="planned-page-photo-thumb"><span>＋</span><small>Фотография ещё не добавлена</small></div><div class="planned-page-photo-actions"><button type="button" id="plannedPageUpload" class="planned-page-upload">＋ Добавить фотографию</button><button type="button" id="plannedPageRemovePhoto" class="planned-page-remove" hidden>Удалить фото</button></div>
+      <div id="plannedPagePhotoControls" class="planned-page-photo-controls" hidden>
+       <div class="planned-page-photo-controls-title">РАЗМЕР И КАДРИРОВАНИЕ</div>
+       <label class="planned-page-photo-control">Размер фотографии <output id="plannedPhotoWidthValue">90%</output><input id="plannedEditPhotoWidth" type="range" min="25" max="100" step="1" value="90"></label>
+       <label class="planned-page-photo-control">Увеличение внутри кадра <output id="plannedPhotoZoomValue">100%</output><input id="plannedEditPhotoZoom" type="range" min="100" max="250" step="5" value="100"></label>
+       <label class="planned-page-photo-control">Сдвиг по горизонтали <output id="plannedPhotoXValue">50%</output><input id="plannedEditPhotoX" type="range" min="0" max="100" step="1" value="50"></label>
+       <label class="planned-page-photo-control">Сдвиг по вертикали <output id="plannedPhotoYValue">50%</output><input id="plannedEditPhotoY" type="range" min="0" max="100" step="1" value="50"></label>
+       <label class="planned-page-photo-ratio">Форма кадра<select id="plannedEditPhotoRatio"><option value="16 / 9">Широкий · 16:9</option><option value="4 / 3">Классический · 4:3</option><option value="1 / 1">Квадрат · 1:1</option><option value="4 / 5">Вертикальный · 4:5</option></select></label>
+       <button type="button" id="plannedPagePhotoReset" class="planned-page-photo-reset">Сбросить кадрирование</button>
+      </div>
+      <p class="planned-page-photo-note">Размер меняет ширину фотографии на странице, увеличение и сдвиги позволяют выбрать нужную часть снимка. Всё видно сразу в предпросмотре.</p></div>
      <p id="plannedPageEditorStatus" class="planned-page-editor-status" role="status" aria-live="polite"></p>
      <div class="planned-page-editor-actions"><button type="button" id="plannedPageSave" class="go">Сохранить страницу</button><button type="button" id="plannedPageEditorBack">Назад к настройкам</button></div>
     </div>
@@ -1746,10 +1849,19 @@ function headHTML(s,c,cur,planned=false){const{R}=c,vis=[0,1,2,3,4,5].filter(i=>
  return`<div class=sk><div class=sk-tabs>${vis.map(i=>`<button type=button data-st=${i} title="${stageLabel(i)}" class="sk-tab ${i==cur?'on':''} ${i>s?'locked':''} ${i<s?'done':''}"><b>${num(i)}</b><small>${stageLabel(i)}</small></button>`).join('')}</div>
  <div class=sk-body><div class=sk-bar><div><small class=sk-kicker>${planned?'ПЕРЕРЫВ МЕЖДУ ЭТАПАМИ':cur<0?'ДО НАЧАЛА ТУРНИРА':cur>s?'ДОСТУП ПОКА ЗАКРЫТ':cur===6?'ФИНАЛЬНЫЙ АРХИВ':`ЭТАП ${String(num(cur)).padStart(2,'0')}`}</small><b>${name}</b></div><span>${planned?'ОЖИДАНИЕ':cur>s?'СКОРО':'АРХИВ / LIVE'}</span></div>${pool.length?`<div class=sk-sq>${pool.slice(0,6).map((i,k)=>`<span class=sq style="--r:${[-4,3,-2,5,-3,2][k]}deg">${e(i)}</span>`).join('')}${pool.length>6?`<span class="sq more">+${pool.length-6}</span>`:''}</div>`:''}</div></div>`}
 const tzDate=k=>cfg.official?(cfg.starts?.[k]?fmt(cfg.starts[k]):'дата пока не назначена'):'в тестовом режиме этап открывает организатор';
+function plannedPhotoSettings(page={}){
+ const num=(v,d,min,max)=>Math.max(min,Math.min(max,Number.isFinite(Number(v))?Number(v):d));
+ const ratioOptions=['16 / 9','4 / 3','1 / 1','4 / 5'];
+ return{width:num(page.photoWidth,90,25,100),zoom:num(page.photoZoom,100,100,250),x:num(page.photoX,50,0,100),y:num(page.photoY,50,0,100),ratio:ratioOptions.includes(page.photoRatio)?page.photoRatio:'16 / 9'};
+}
+function plannedPhotoFrameHTML(src,page={},thumb=false){
+ const p=plannedPhotoSettings(page),style=`--planned-photo-width:${p.width}%;--planned-photo-ratio:${p.ratio};--planned-photo-zoom:${p.zoom/100};--planned-photo-x:${p.x}%;--planned-photo-y:${p.y}%`;
+ return`<div class="planned-photo-frame${thumb?' planned-photo-frame-thumb':''}" style="${style}"><img class="planned-page-photo-image" src="${src}" alt="Фотография на странице «Запланировано»"></div>`;
+}
 function plannedPageHTML(s,c,editorPreview=false,pageOverride=null){
  const k=nextScheduledStage(s,c),t=cfg.starts?.[k]?Date.parse(cfg.starts[k]):0,page={...DEFAULT_PLAN,...(pageOverride||cfg.plannedPage||{})},teaser=tz[k]||{},plannedPhoto=tz._planned?.img||tz._waiting?.img||'';
  const editor=!editorPreview&&unlocked?`<div class=plan-editor><label>Надпись сверху<input id=planEditEyebrow maxlength=60 value="${esc(page.eyebrow)}"></label><label>Заголовок<input id=planEditTitle maxlength=100 value="${esc(page.title)}"></label><label>Текст<textarea id=planEditBody maxlength=500>${esc(page.body)}</textarea></label><label>Подпись<input id=planEditNote maxlength=140 value="${esc(page.note)}"></label><button type=button id=savePlanPage>Сохранить текст</button></div>`:'';
- return`<section class=planned-screen><div class=plan-overline>${esc(page.eyebrow)}</div><h1 class=plan-title>${esc(page.title)}</h1><p class=plan-copy>${esc(page.body)}</p>${plannedPhoto?`<img class=waiting-organizer-photo src="${plannedPhoto}" alt="Фото на странице ожидания">`:''}${teaser.img?`<img class=tzi src="${teaser.img}" alt="Афиша следующего этапа" style="position:relative;z-index:1;max-height:210px;border:1px solid var(--gold);border-radius:0">`:''}<div class=plan-rule></div><div class=plan-date><div><small>СЛЕДУЮЩЕЕ СОБЫТИЕ</small><b>${k===6?'ИТОГИ / КОРОНАЦИЯ':k===0?'ОТКРЫТИЕ ТУРНИРА':N[k]}</b></div><time>${t?new Date(t).toLocaleString('ru',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'ДАТА НЕ НАЗНАЧЕНА'}</time></div><div id="${editorPreview?'plannedPagePreviewCountdown':'planCountdown'}" class=plan-count data-target="${t||0}">${countdownText(t)}</div><div class=plan-count-label>ОБРАТНЫЙ ОТСЧЁТ ДО ОТКРЫТИЯ</div><div class=plan-bottom><span>THE NEUTRAL PROJECT</span><strong>FILE / ${String(k+1).padStart(2,'0')} OF 07</strong></div>${page.note?`<p class=plan-copy style="font-size:12px;margin:18px 0 0">${esc(page.note)}</p>`:''}${editor}${!editorPreview&&unlocked?`<div class=waiting-photo-tools><button type=button class=plus data-tzk="_planned">${plannedPhoto?'＋ Заменить фотографию страницы':'＋ Добавить фотографию на страницу'}</button></div><button type=button class=plus data-tzk=${k}>＋ Добавить афишу этапа</button>`:''}</section>${!editorPreview&&unlocked&&teaser.note?`<p class=gone>Подпись организатора: ${esc(teaser.note)}</p>`:''}${!editorPreview&&s>=0?`<div class=bar><button type=button id=planArchive>Открыть архив текущего этапа ↗</button></div>`:''}`;
+ return`<section class=planned-screen><div class=plan-overline>${esc(page.eyebrow)}</div><h1 class=plan-title>${esc(page.title)}</h1><p class=plan-copy>${esc(page.body)}</p>${plannedPhoto?plannedPhotoFrameHTML(plannedPhoto,page):''}${teaser.img?`<img class=tzi src="${teaser.img}" alt="Афиша следующего этапа" style="position:relative;z-index:1;max-height:210px;border:1px solid var(--gold);border-radius:0">`:''}<div class=plan-rule></div><div class=plan-date><div><small>СЛЕДУЮЩЕЕ СОБЫТИЕ</small><b>${k===6?'ИТОГИ / КОРОНАЦИЯ':k===0?'ОТКРЫТИЕ ТУРНИРА':N[k]}</b></div><time>${t?new Date(t).toLocaleString('ru',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'}):'ДАТА НЕ НАЗНАЧЕНА'}</time></div><div id="${editorPreview?'plannedPagePreviewCountdown':'planCountdown'}" class=plan-count data-target="${t||0}">${countdownText(t)}</div><div class=plan-count-label>ОБРАТНЫЙ ОТСЧЁТ ДО ОТКРЫТИЯ</div><div class=plan-bottom><span>THE NEUTRAL PROJECT</span><strong>FILE / ${String(k+1).padStart(2,'0')} OF 07</strong></div>${page.note?`<p class=plan-copy style="font-size:12px;margin:18px 0 0">${esc(page.note)}</p>`:''}${editor}${!editorPreview&&unlocked?`<div class=waiting-photo-tools><button type=button class=plus data-tzk="_planned">${plannedPhoto?'＋ Заменить фотографию страницы':'＋ Добавить фотографию на страницу'}</button></div><button type=button class=plus data-tzk=${k}>＋ Добавить афишу этапа</button>`:''}</section>${!editorPreview&&unlocked&&teaser.note?`<p class=gone>Подпись организатора: ${esc(teaser.note)}</p>`:''}${!editorPreview&&s>=0?`<div class=bar><button type=button id=planArchive>Открыть архив текущего этапа ↗</button></div>`:''}`;
 }
 function finalWaitingPageHTML(s,c){
  const t=cfg.starts?.[6]?Date.parse(cfg.starts[6]):0,
@@ -1887,20 +1999,25 @@ $('#a_mode').onclick=async ev=>{const id=ev.target.id;if(!id)return;const s=cfg.
  }
 }catch(err){console.error('Admin action failed:',err);toast('Не удалось выполнить действие. Проверьте подключение и повторите попытку')}};
 const openAdmin=()=>{$('#a_t').innerHTML=[...N.map(n=>'Начало: '+n+(n=='Рассмотрение'?' (само пропускается, если спорных нет)':'')),'Конец турнира'].map((n,i)=>`<label>${n} · МСК<input type=datetime-local id=t${i} value="${loc(cfg.starts?.[i])}"></label>`).join('');$('#a_title').value=cfg.title||'';$('#a_t0').value=loc(cfg.starts?.[0]);$('#a_duration_min').value=cfg.scheduleDurationMin??1440;$('#a_pause_min').value=cfg.schedulePauseMin??0;const fw={...DEFAULT_FINAL_WAIT,...(cfg.finalWaitPage||{})},wc=winnerCopyValue();$('#a_final_wait_eyebrow').value=fw.eyebrow;$('#a_final_wait_title').value=fw.title;$('#a_final_wait_body').value=fw.body;$('#a_final_wait_note').value=fw.note;$('#a_winner_title').value=wc.title;$('#a_winner_body').value=wc.body;$('#a_msgs').value=(cfg.msgs||[]).join('\n');renderMode();$('#dlg').showModal()};
-function plannedPageDraftFromEditor(){return{eyebrow:$('#plannedEditEyebrow').value.trim()||DEFAULT_PLAN.eyebrow,title:$('#plannedEditTitle').value.trim()||DEFAULT_PLAN.title,body:$('#plannedEditBody').value.trim()||DEFAULT_PLAN.body,note:$('#plannedEditNote').value.trim()||''}}
+function plannedPageDraftFromEditor(){return{eyebrow:$('#plannedEditEyebrow').value.trim()||DEFAULT_PLAN.eyebrow,title:$('#plannedEditTitle').value.trim()||DEFAULT_PLAN.title,body:$('#plannedEditBody').value.trim()||DEFAULT_PLAN.body,note:$('#plannedEditNote').value.trim()||'',photoWidth:+($('#plannedEditPhotoWidth')?.value||90),photoZoom:+($('#plannedEditPhotoZoom')?.value||100),photoX:+($('#plannedEditPhotoX')?.value||50),photoY:+($('#plannedEditPhotoY')?.value||50),photoRatio:$('#plannedEditPhotoRatio')?.value||'16 / 9'}}
 function refreshPlannedPageEditorPreview(){
  const host=$('#plannedPageVisualPreview');if(!host)return;
- const draft=plannedPageDraftFromEditor(),[s,c]=eff();host.innerHTML=plannedPageHTML(s,c,true,draft);
- const img=tz._planned?.img||tz._waiting?.img||'',thumb=$('#plannedPagePhotoThumb'),remove=$('#plannedPageRemovePhoto');
- if(thumb)thumb.innerHTML=img?`<img src="${img}" alt="Текущая фотография страницы">`:'<span>＋</span><small>Фотография ещё не добавлена</small>';
- if(remove)remove.hidden=!img;
+ const draft=plannedPageDraftFromEditor(),[s,c]=eff(),img=tz._planned?.img||'';host.innerHTML=plannedPageHTML(s,c,true,draft);
+ const thumb=$('#plannedPagePhotoThumb'),remove=$('#plannedPageRemovePhoto'),controls=$('#plannedPagePhotoControls');
+ if(thumb)thumb.innerHTML=img?plannedPhotoFrameHTML(img,draft,true):'<span>＋</span><small>Фотография ещё не добавлена</small>';
+ if(remove)remove.hidden=!img;if(controls)controls.hidden=!img;
+ const values=[['plannedPhotoWidthValue',draft.photoWidth+'%'],['plannedPhotoZoomValue',draft.photoZoom+'%'],['plannedPhotoXValue',draft.photoX+'%'],['plannedPhotoYValue',draft.photoY+'%']];
+ values.forEach(([id,value])=>{const el=$('#'+id);if(el)el.textContent=value});
 }
 function openPlannedPageEditor(){
- const page={...DEFAULT_PLAN,...(cfg.plannedPage||{})};
- $('#plannedEditEyebrow').value=page.eyebrow;$('#plannedEditTitle').value=page.title;$('#plannedEditBody').value=page.body;$('#plannedEditNote').value=page.note||'';$('#plannedPageEditorStatus').textContent='';
+ const page={...DEFAULT_PLAN,...(cfg.plannedPage||{})},photo=plannedPhotoSettings(page);
+ $('#plannedEditEyebrow').value=page.eyebrow;$('#plannedEditTitle').value=page.title;$('#plannedEditBody').value=page.body;$('#plannedEditNote').value=page.note||'';
+ $('#plannedEditPhotoWidth').value=photo.width;$('#plannedEditPhotoZoom').value=photo.zoom;$('#plannedEditPhotoX').value=photo.x;$('#plannedEditPhotoY').value=photo.y;$('#plannedEditPhotoRatio').value=photo.ratio;$('#plannedPageEditorStatus').textContent='';
  refreshPlannedPageEditorPreview();$('#plannedPageEditorDialog').showModal();
 }
-['plannedEditEyebrow','plannedEditTitle','plannedEditBody','plannedEditNote'].forEach(id=>$('#'+id).addEventListener('input',refreshPlannedPageEditorPreview));
+['plannedEditEyebrow','plannedEditTitle','plannedEditBody','plannedEditNote','plannedEditPhotoWidth','plannedEditPhotoZoom','plannedEditPhotoX','plannedEditPhotoY'].forEach(id=>$('#'+id).addEventListener('input',refreshPlannedPageEditorPreview));
+$('#plannedEditPhotoRatio').addEventListener('change',refreshPlannedPageEditorPreview);
+$('#plannedPagePhotoReset').onclick=()=>{const d={plannedEditPhotoWidth:90,plannedEditPhotoZoom:100,plannedEditPhotoX:50,plannedEditPhotoY:50,plannedEditPhotoRatio:'16 / 9'};Object.entries(d).forEach(([id,v])=>$('#'+id).value=v);refreshPlannedPageEditorPreview()};
 $('#plannedPageUpload').onclick=()=>{tzK='_planned';$('#tz_file').value='';$('#tz_file').click()};
 $('#plannedPageRemovePhoto').onclick=async()=>{const key=tz._planned?.img?'_planned':tz._waiting?.img?'_waiting':null;if(!key)return;if(!confirm(key==='_waiting'?'Это старое общее фото страницы ожидания. Удалить его также со страницы ожидания финала?':'Удалить фотографию со страницы «Запланировано» для всех участников?'))return;const button=$('#plannedPageRemovePhoto');button.disabled=true;try{await db.doc('teasers/s'+key).delete();delete tz[key];refreshPlannedPageEditorPreview();draw();toast('Фотография удалена')}catch(err){console.error('Could not remove planned-page photo:',err);toast('Не удалось удалить фотографию')}finally{button.disabled=false}};
 $('#plannedPageSave').onclick=async()=>{const button=$('#plannedPageSave'),status=$('#plannedPageEditorStatus'),plannedPage=plannedPageDraftFromEditor();button.disabled=true;status.textContent='Сохраняем страницу…';try{await setCfg({plannedPage});cfg={...cfg,plannedPage};status.textContent='Изменения сохранены ✓';$('#a_plan_ok').textContent='Сохранено ✓';refreshPlannedPageEditorPreview();last='';sync();toast('Страница «Запланировано» сохранена для всех участников')}catch(err){console.error('Could not save planned page:',err);status.textContent='Не удалось сохранить. Проверь подключение и повтори попытку.'}finally{button.disabled=false}};
