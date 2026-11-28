@@ -54,7 +54,8 @@ dialog label{display:flex;justify-content:space-between;align-items:center;gap:1
 .qb{position:absolute;cursor:help;top:-8px;right:-6px;width:24px;height:24px;border-radius:50%;background:#ffd60a;color:#000;font-weight:700;display:grid;place-items:center;font-size:15px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .res.q .qb{top:8px;right:8px}.res.q small{margin-right:34px}.row.q .qb{top:4px;left:-6px;right:auto}.crown.q .qb{top:12px;right:12px;width:38px;height:38px;font-size:24px}.crown.q{position:relative}
 details{background:var(--fill);border-radius:14px;padding:10px 14px;margin:8px 0}summary{font-weight:600;cursor:pointer}details ol{padding-left:20px;margin:8px 0;font-size:14px;color:var(--mut)}
-.fn{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.fn span{width:92px;color:var(--mut)}.fb{background:linear-gradient(90deg,var(--tint),#5ac8fa);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700}.fb.g{background:linear-gradient(90deg,#e6b94d,var(--gold));color:#000}
+.fn{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:14px}.fn span{width:92px;color:var(--mut)}
+#settings_admin_entry_wrap[hidden]{display:none!important}.fb{background:linear-gradient(90deg,var(--tint),#5ac8fa);color:#fff;border-radius:10px;padding:6px 12px;font-weight:700}.fb.g{background:linear-gradient(90deg,#e6b94d,var(--gold));color:#000}
 .cmp{margin:12px 0}.cmp small{color:var(--mut)}.cb{height:10px;border-radius:5px;background:var(--fill);margin:3px 0;overflow:hidden}.cb i{display:block;height:100%;background:var(--tint)}.cb.g i{background:var(--gold)}.aw p{margin:4px 0 0;font-size:13px}.aw b{display:block}.fv.on{background:var(--tint)}
 .st[data-st]{cursor:pointer}.ot{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center;margin-bottom:10px}.ot .e{font-size:44px;margin:0}.ctl{display:grid;gap:10px}.sl2{display:grid;grid-template-columns:1fr 22px;gap:2px 8px;align-items:center}.sl2 small{grid-column:1/-1;color:var(--mut);font-size:12px}.sl2 input{width:100%}.sl2 output{text-align:right;font-variant-numeric:tabular-nums}.ot .dots{display:flex;gap:6px}
 .pbar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#ff9f0a,#30d158)}
@@ -80,6 +81,7 @@ details{background:var(--fill);border-radius:14px;padding:10px 14px;margin:8px 0
 .tz{overflow:hidden}.tzh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:20px}.tzi{width:100%;max-height:340px;object-fit:cover;border-radius:16px;display:block;margin-bottom:10px}.tzd{font-weight:600}.tzn{color:var(--mut);margin-top:4px;font-size:15px}
 .tza{display:flex;gap:10px;align-items:center;margin-top:12px}.tza input{flex:1}.plus{width:46px;height:46px;border-radius:50%;padding:0;font-size:28px;line-height:1;background:var(--tint);color:#fff}
 
+.admin-reset{background:#9e3327!important;color:#fff!important;border-color:#71241d!important;box-shadow:3px 3px 0 rgba(29,25,22,.24)!important}.admin-reset:hover{background:#81291f!important;border-color:#5e1d17!important}
 /* 1960s title-card art direction: ink, warm paper, vermilion and restrained geometry. */
 :root{color-scheme:light dark;--bg:#f1e8d8;--card:#fffaf0;--ink:#1d1916;--mut:#756b60;--line:rgba(29,25,22,.2);--tint:#b43d2c;--gold:#c28a36;--bar:rgba(241,232,216,.94);--fill:rgba(29,25,22,.075);--sh:0 8px 0 rgba(29,25,22,.06),0 16px 34px rgba(49,31,20,.10);--bar2:rgba(180,61,44,.16)}
 @media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#201d1a;--card:#2c2722;--ink:#f5ead8;--mut:#b8aa96;--line:rgba(245,234,216,.2);--tint:#d36b55;--gold:#d2a35a;--bar:rgba(32,29,26,.94);--fill:rgba(245,234,216,.09);--sh:0 8px 0 rgba(0,0,0,.16),0 16px 34px rgba(0,0,0,.25);--bar2:rgba(211,107,85,.2)}}
@@ -831,15 +833,92 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 
 #dlg{max-height:88vh;overflow:auto}
 @media(max-width:520px){#dlg{width:calc(100% - 16px);padding:16px}}
-</style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Панель организатора">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><input type="file" id="tz_file" accept="image/*" hidden>
+
+/* PERSONAL PROFILE / PUBLIC ACCENT / ROTATABLE TROPHY */
+#settingsdlg{width:min(640px,calc(100vw - 20px));max-height:92vh;overflow:auto}
+#settingsdlg form{display:grid;gap:8px}
+.profile-color-row{display:flex;align-items:center;gap:12px;justify-content:space-between}
+#profile_color{width:62px;height:44px;min-height:44px;padding:4px;border:1px solid var(--line);border-radius:11px;background:var(--card);cursor:pointer}
+.profile-color-preview{display:flex;align-items:center;gap:9px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--fill);font-size:14px}
+.profile-color-preview b{font-weight:800;letter-spacing:.01em}
+.profile-save-row{display:flex;gap:8px;flex-wrap:wrap}
+.personal-rewards{margin-top:12px;padding-top:15px;border-top:1px solid var(--line)}
+.personal-rewards-kicker{display:block;color:var(--gold);font-size:10px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.personal-rewards h3{margin:5px 0 4px;color:var(--ink);font:700 22px Georgia,serif;text-transform:uppercase;letter-spacing:-.03em}
+.rewards-locked{display:flex;gap:12px;align-items:center;padding:14px;border:1px dashed var(--line);border-radius:14px;background:var(--fill)}
+.rewards-locked>span{font-size:28px}
+.rewards-locked p{font-size:13px;margin:0}
+.reward-main-card{position:relative;overflow:hidden;margin:12px 0;padding:14px;border:1px solid color-mix(in srgb,var(--gold) 68%,var(--line));border-radius:18px;background:radial-gradient(circle at 50% 12%,color-mix(in srgb,var(--gold) 20%,transparent),transparent 58%),linear-gradient(145deg,var(--card),var(--fill));box-shadow:0 12px 34px rgba(0,0,0,.09)}
+.reward-main-card:before{content:'THE PRIVATE TROPHY';position:absolute;top:13px;left:15px;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.2em}
+.trophy-stage{position:relative;display:grid;place-items:center;height:220px;margin:5px auto 0;perspective:900px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;outline:none}
+.trophy-stage:active,.trophy-stage.dragging{cursor:grabbing}
+.trophy-halo{position:absolute;width:168px;height:168px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);border-radius:50%;box-shadow:0 0 0 12px color-mix(in srgb,var(--gold) 7%,transparent),0 0 55px color-mix(in srgb,var(--gold) 20%,transparent);transform:rotateX(68deg) translateY(28px)}
+.trophy-model{position:relative;width:174px;height:194px;transform-style:preserve-3d;transform:rotateX(-8deg) rotateY(-18deg);transition:transform .12s ease-out;will-change:transform;filter:drop-shadow(0 18px 12px rgba(0,0,0,.24))}
+.trophy-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;backface-visibility:hidden}
+.trophy-svg.back{transform:rotateY(180deg) translateZ(-12px);filter:brightness(.78)}
+.trophy-svg.front{transform:translateZ(12px)}
+.trophy-face-emoji{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) translateZ(33px);font-size:30px;line-height:1;text-shadow:0 2px 6px rgba(78,39,0,.35);pointer-events:none}
+.trophy-award-mark{position:absolute;right:calc(50% - 88px);top:22px;z-index:2;width:42px;height:42px;display:grid;place-items:center;border:1px solid color-mix(in srgb,var(--gold) 70%,transparent);border-radius:50%;background:var(--card);font-size:23px;box-shadow:0 6px 20px rgba(0,0,0,.13)}
+.reward-main-copy{text-align:center;padding:2px 8px 8px}
+.reward-main-copy small{display:block;color:var(--gold);font-size:9px;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.reward-main-copy b{display:block;margin:5px 0;font:700 clamp(20px,4vw,27px) Georgia,serif;text-transform:uppercase;letter-spacing:-.025em}
+.reward-main-copy p{margin:0 auto;font-size:13px;max-width:48ch}
+.trophy-instruction{text-align:center!important;font-size:11px!important;opacity:.72;margin:5px auto 9px!important}
+.reward-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin:12px 0}
+.reward-mini{display:flex;align-items:flex-start;gap:10px;padding:11px;border:1px solid var(--line);border-radius:13px;background:var(--card);min-width:0}
+.reward-mini>span{font-size:25px;line-height:1.2}
+.reward-mini b{display:block;font-size:12px;line-height:1.3}
+.reward-mini small{display:block;margin-top:3px;color:var(--mut);font-size:11px;line-height:1.4}
+.reward-print-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.reward-print-row button{flex:1;min-width:190px}
+.participant-name{color:var(--participant-color,var(--tint));font-weight:750;letter-spacing:.005em;overflow-wrap:anywhere}
+
+.reward-achievement{position:relative;align-items:flex-start;padding:13px 42px 13px 13px;gap:12px}
+.reward-mini-icon{flex:0 0 38px;width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:color-mix(in srgb,var(--gold) 13%,var(--fill));font-size:24px}
+.reward-mini-copy{min-width:0;flex:1}
+.reward-mini-copy>b{font-size:13px;letter-spacing:.015em}
+.reward-mini-copy>small{font-size:11px;line-height:1.45}
+.reward-diploma-btn{margin-top:9px;padding:7px 10px;border:1px solid color-mix(in srgb,var(--gold) 60%,var(--line));border-radius:9px;background:var(--fill);color:var(--ink);font-size:11px;font-weight:800;cursor:pointer}
+.reward-diploma-btn:hover{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,var(--card))}
+.reward-number{position:absolute;right:12px;top:12px;color:var(--mut);font:700 10px Georgia,serif}
+.reward-footnote{font-size:11px;color:var(--mut);margin:10px 2px}
+.certificate-award-icon{font-size:48px;margin:2px auto 4px;filter:drop-shadow(0 5px 5px rgba(0,0,0,.15))}
+.certificate-single-award{display:inline-block;margin:15px auto 5px;padding:12px 24px;border:2px solid #bd9448;border-radius:8px;color:#47351b;font:700 24px Georgia,serif;letter-spacing:.04em;text-transform:uppercase;max-width:90%}
+.certificate-reason{max-width:720px;margin:8px auto 12px!important;color:#554832!important;font:italic 16px/1.5 Georgia,serif!important}
+
+#diplomaPrint{display:none}
+.certificate-paper{--certificate-accent:#8c7cff;position:relative;display:flex;flex-direction:column;justify-content:space-between;width:100%;min-height:100%;padding:38px;border:12px double #b58a3a;background:#fffdf6;color:#211b13;font-family:Georgia,'Times New Roman',serif;text-align:center;overflow:hidden}
+.certificate-paper:before,.certificate-paper:after{content:'✦';position:absolute;color:#c69a43;font-size:36px;opacity:.7}.certificate-paper:before{top:22px;left:25px}.certificate-paper:after{right:25px;bottom:22px}
+.certificate-kicker{font:900 11px Arial,sans-serif;letter-spacing:.28em;color:#95702f;text-transform:uppercase}
+.certificate-mark{font-size:52px;margin:12px 0 2px}
+.certificate-title{margin:0!important;color:#221b12!important;font:700 38px Georgia,serif!important;letter-spacing:.06em;text-transform:uppercase}
+.certificate-subtitle{margin:10px auto 4px!important;color:#73634e!important;font:italic 17px Georgia,serif!important}
+.certificate-name{display:inline-block;margin:8px auto;padding:0 28px 8px;border-bottom:2px solid var(--certificate-accent);color:var(--certificate-accent);font:700 34px Georgia,serif}
+.certificate-awards{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:16px auto;max-width:900px}
+.certificate-awards span{padding:9px 13px;border:1px solid #d5bd8d;border-radius:4px;color:#483a25;font:700 12px Arial,sans-serif;letter-spacing:.04em}
+.certificate-favorite{margin:8px auto;font-size:48px}
+.certificate-footer{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-top:18px;border-top:1px solid #cdb783;color:#7a6a55;font:10px Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:520px){.trophy-stage{height:195px}.reward-list{grid-template-columns:1fr}.reward-main-card{padding:12px}}
+@media(prefers-reduced-motion:reduce){.trophy-model{transition:none!important}}
+@media print{
+ @page{size:A4 landscape;margin:0}
+ html,body{width:100%;height:100%;margin:0!important;background:#fff!important;overflow:visible!important}
+ body *{visibility:hidden!important}
+ #diplomaPrint,#diplomaPrint *{visibility:visible!important}
+ #diplomaPrint{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;padding:0!important;background:#fff!important}
+ .certificate-paper{display:flex!important;width:100%!important;height:100%!important;min-height:100%!important;padding:25px 48px!important;border-width:11px!important;box-shadow:none!important;break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+
+</style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Настройки аккаунта и организатора" aria-label="Настройки">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><section id="diplomaPrint" aria-hidden="true"></section><input type="file" id="tz_file" accept="image/*" hidden>
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
 <h3>Текст отдельной страницы «Запланировано»</h3><label>Надпись сверху<input id="a_plan_eyebrow" maxlength="60"></label><label>Заголовок<input id="a_plan_title" maxlength="100"></label><label>Основной текст<textarea id="a_plan_body" maxlength="500"></textarea></label><label>Нижняя подпись<input id="a_plan_note" maxlength="140"></label><div class="bar"><button type="button" id="a_plan_save">Сохранить текст страницы</button><span id="a_plan_ok" style="color:var(--mut);font-size:13px"></span></div>
 <h3>Особая страница после отправки финального бюллетеня</h3><p style="font-size:12px">Эту страницу увидят участники после отправки финального бюллетеня — до момента раскрытия победителя.</p><label>Надпись сверху<input id="a_final_wait_eyebrow" maxlength="70"></label><label>Заголовок<input id="a_final_wait_title" maxlength="120"></label><label>Основной текст<textarea id="a_final_wait_body" maxlength="700"></textarea></label><label>Нижняя подпись<input id="a_final_wait_note" maxlength="180"></label><div class="bar"><button type="button" id="a_final_wait_save">Сохранить страницу ожидания финала</button><span id="a_final_wait_ok" style="color:var(--mut);font-size:13px"></span></div>
 <h3>Текст объявления победителя</h3><p style="font-size:12px">Эта надпись появится под победившим символом на последней странице.</p><label>Заголовок<input id="a_winner_title" maxlength="120"></label><label>Подпись<textarea id="a_winner_body" maxlength="240"></textarea></label><div class="bar"><button type="button" id="a_winner_copy_save">Сохранить текст объявления</button><span id="a_winner_copy_ok" style="color:var(--mut);font-size:13px"></span></div>
-<details open><summary>Что делать</summary><ol><li>Протестируйте: стрелки ← → переключают этапы, «Добавить тестового соперника» голосует за второго игрока, «Сбросить» всё очищает.</li><li>Этап «Рассмотрение» заполнять не нужно: на нём сами участники голосуют по спорным эмодзи, а если спорных нет, он пропускается. Вам нужна только его дата.</li><li>Задайте название и даты, нажмите «Сохранить даты».</li><li>Участники входят по личному email и паролю. Доступ к бюллетеням и админским настройкам контролирует общая база Supabase.</li><li>Когда всё готово, нажмите «Официальный старт». Дальше всё идёт по датам само.</li></ol></details><div id="a_mode"></div><h3>Сообщения для Четвёрки</h3><p style="font-size:13px">По одному в строке. Участники увидят их как сообщения в Telegram и оценят, как под ними смотрится эмодзи.</p><textarea id="a_msgs" style="width:100%;min-height:110px"></textarea><div class="bar"><button type="button" id="a_msave">Сохранить сообщения</button><span id="a_mok" style="color:var(--mut);font-size:13px"></span></div><h3>Расписание по московскому времени</h3><p class="schedule-time-note">Все даты вводятся по Москве (МСК, UTC+3). Участникам сайт автоматически покажет время по часовому поясу их устройства.</p><h3>Заполнить автоматически</h3><label>Старт первого этапа · МСК<input type="datetime-local" id="a_t0"></label><label>Часов на этап<input type="number" id="a_h" value="24" style="width:90px"></label><div class="bar"><button type="button" id="a_fill">Заполнить даты</button></div>
+<details open><summary>Что делать</summary><ol><li>Протестируйте: стрелки ← → переключают этапы, «Добавить тестового соперника» голосует за второго игрока, «Сбросить» всё очищает.</li><li>Этап «Рассмотрение» автоматически пропускается, если спорных эмодзи нет. Даты всех этапов можно рассчитать автоматически через длительность и паузу или изменить вручную.</li><li>Задайте название и даты, нажмите «Сохранить даты».</li><li>Участники входят по личному email и паролю. Доступ к бюллетеням и админским настройкам контролирует общая база Supabase.</li><li>Когда всё готово, нажмите «Официальный старт» и подтвердите запуск дважды. Для полного перезапуска есть отдельная красная кнопка: она также требует два подтверждения, удаляет официальные и тестовые бюллетени всех участников и очищает даты расписания, чтобы новый запуск точно начался с первого этапа.</li></ol></details><div id="a_mode"></div><h3>Сообщения для Четвёрки</h3><p style="font-size:13px">По одному в строке. Участники увидят их как сообщения в Telegram и оценят, как под ними смотрится эмодзи.</p><textarea id="a_msgs" style="width:100%;min-height:110px"></textarea><div class="bar"><button type="button" id="a_msave">Сохранить сообщения</button><span id="a_mok" style="color:var(--mut);font-size:13px"></span></div><h3>Расписание по московскому времени</h3><p class="schedule-time-note">Все даты вводятся по Москве (МСК, UTC+3). Участникам сайт автоматически покажет время по часовому поясу их устройства.</p><h3>Заполнить автоматически</h3><p style="font-size:13px">Укажи, сколько длится голосование и сколько длится пауза после закрытия этапа. Например: 30 минут на этап + 30 минут паузы = следующий этап откроется через час. В паузу голосование закрыто и показывается страница ожидания. Финальные итоги откроются сразу после окончания последнего этапа.</p><label>Старт первого этапа · МСК<input type="datetime-local" id="a_t0"></label><label>Длительность каждого этапа · минут<input type="number" id="a_duration_min" min="1" max="10080" step="1" value="1440" style="width:110px"></label><label>Пауза между этапами · минут<input type="number" id="a_pause_min" min="0" max="10080" step="1" value="0" style="width:110px"></label><div class="bar"><button type="button" id="a_fill">Рассчитать и заполнить даты</button></div>
 <h3>Даты вручную</h3><div id="a_t"></div><div class="bar"><button class="go" id="a_save">Сохранить даты</button><button value="c">Закрыть</button></div></form></dialog>
 <dialog id="authdlg"><form method="dialog"><h3 style="margin-top:0">Вход в архив</h3><p>Войдите или создайте аккаунт. При регистрации укажите имя — вы автоматически добавитесь в состав турнира как участник.</p><label>Имя (для регистрации)<input id="auth_name" maxlength="30" autocomplete="name" placeholder="Как вас показывать" required></label><label>Email<input id="auth_email" type="email" autocomplete="username" required placeholder="you@example.com"></label><label>Пароль<input id="auth_password" type="password" autocomplete="current-password" minlength="8" required placeholder="Минимум 8 символов"></label><p id="auth_status" style="font-size:13px;min-height:18px"></p><div class="bar"><button type="button" class="go" id="auth_signin">Войти</button><button type="button" id="auth_signup">Создать аккаунт</button><button value="c">Закрыть</button></div></form></dialog>
+<dialog id="settingsdlg"><form method="dialog"><h3 style="margin-top:0">Настройки</h3><div id="settings_admin_entry_wrap" class="bar" hidden><button type="button" class="go" id="settings_admin_entry">Ввести код организатора</button></div><h3>Настройки аккаунта</h3><p>Имя и цвет будут видны остальным участникам в списках голосования и итогах. Email остаётся личным и не меняется.</p><label>Имя в турнире<input id="profile_name" maxlength="30" autocomplete="nickname" placeholder="Как вас показывать" required></label><label class="profile-color-row">Свой цвет имени<input id="profile_color" type="color" value="#8b7bff" aria-label="Выбрать цвет имени"></label><div class="profile-color-preview"><span>Так вас увидят:</span><b id="profile_color_preview_name">Участник</b><span>✦</span></div><label>Email<input id="profile_email" type="email" readonly aria-readonly="true"></label><p id="profile_status" role="status" aria-live="polite" style="font-size:13px;min-height:18px"></p><div class="profile-save-row"><button type="button" class="go" id="profile_save">Сохранить профиль</button><button value="c">Закрыть</button></div><section class="personal-rewards"><span class="personal-rewards-kicker">THE PRIVATE TROPHY ROOM</span><h3>Мои достижения</h3><div id="personal_rewards_content"><div class="rewards-locked"><span>🏆</span><p>Трофеи откроются после завершения финала. Здесь появятся достижения за участие, голосование, прогнозы и забавные совпадения.</p></div></div><div class="reward-print-row" id="reward_print_row" hidden><button type="button" class="go" id="print_diploma">Распечатать диплом</button></div></section></form></dialog>
 <dialog id="cdlg"><form method="dialog"><h3 style="margin-top:0">Код организатора</h3><input id="c_in" type="text" autocomplete="off" style="width:100%" placeholder="Введите код"><div class="bar"><button class="go" id="c_ok">Войти</button><button value="c">Отмена</button></div></form></dialog>
 <dialog id="fdlg"><form method="dialog" class="fav-dialog-form"><h3 style="margin-top:0">Личный фаворит</h3><p>Выберите одного кандидата. Удерживайте эмодзи, чтобы посмотреть его Telegram-анимацию. Выбор сохранится после нажатия «Подтвердить выбор» и останется скрытым до итогов.</p><div id="f_grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(60px,1fr));max-height:55vh;overflow:auto"></div><div class="bar fav-actions"><button type="button" id="f_cancel">Закрыть без сохранения</button><button type="button" class="go" id="f_confirm" disabled>Подтвердить выбор</button></div></form></dialog>
 <dialog id="rdlg"><form method="dialog"><h3 style="margin-top:0">Воскрешение</h3><p>Выберите одного из вылетевших или пропустите.</p><div id="r_grid" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(60px,1fr));max-height:50vh;overflow:auto"></div><div class="bar"><button type="button" id="r_skip">Пропустить</button><button value="c">Закрыть</button></div></form></dialog>
@@ -890,6 +969,7 @@ function dateToZonedInput(value,timeZone=MOSCOW_TZ){
 }
 const loc=t=>dateToZonedInput(t,MOSCOW_TZ);
 let db,user,uid=null,canW=true,cfg={starts:[],msgs:MSG,plannedPage:{}},balO={},balT={},D={},last='',awardDraft={},awardDraftUid=null;Object.defineProperty(window,'bal',{get:()=>cfg.official?balO:balT});
+const DEFAULT_PROFILE_COLOR='#8b7bff',profileColor=value=>/^#[0-9a-f]{6}$/i.test(String(value||''))?String(value).toUpperCase():DEFAULT_PROFILE_COLOR;window.currentAccentColor=DEFAULT_PROFILE_COLOR;
 const QT='Все участники выбрали «?»: это даёт 50% проходимости и отправляет эмодзи на рассмотрение.',myName=()=>{try{return(bal[uid]||{}).n||window.currentDisplayName||localStorage.getItem('nm')||''}catch{return(bal[uid]||{}).n||window.currentDisplayName||''}},ttl=()=>cfg.title||'Последний нейтрал',e=i=>CANDS[i],toast=t=>{const x=$('#toast');x.textContent=t;x.classList.add('show');setTimeout(()=>x.classList.remove('show'),2400)};
 const V=k=>Object.values(bal).map(x=>x['b'+k]).filter(Boolean);
 // Local-only preview state for the Fourth stage: it never changes the ballot or Supabase data.
@@ -904,7 +984,29 @@ function setSavedWait(v){try{if(v==null)localStorage.removeItem(waitKey());else 
 function nextScheduledStage(s,c){if(s<0)return 0;let k=s+1;if(k===1&&!c.R[1].length)k=2;return Math.min(6,k)}
 function countdownText(target){if(!target)return'ОЖИДАЕТСЯ НАЗНАЧЕНИЕ';const ms=target-Date.now();if(ms<=0)return'ЭТАП ОТКРЫВАЕТСЯ';const sec=Math.floor(ms/1000),d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),ss=sec%60;return`${d?d+' дн. ':''}${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`}
 function updatePlanClock(){const el=$('#planCountdown');if(!el)return;const t=+el.dataset.target||0;el.textContent=countdownText(t);if(t&&t<=Date.now())sync()}
-function stage(){if(!cfg.official)return cfg.testStage??0;const t=(cfg.starts||[]).map(s=>s?Date.parse(s):NaN),n=Date.now();let s=-1;for(let i=0;i<6;i++)if(t[i]<=n)s=i;if(t[6]<=n)s=6;return s}
+let scheduleBreakStage=null;
+function stage(){
+ scheduleBreakStage=null;
+ if(!cfg.official)return cfg.testStage??0;
+ const t=(cfg.starts||[]).map(s=>s?Date.parse(s):NaN),n=Date.now();
+ if(Number.isFinite(t[6])&&t[6]<=n)return 6;
+ let s=-1;for(let i=0;i<6;i++)if(Number.isFinite(t[i])&&t[i]<=n)s=i;
+ if(s<0)return -1;
+ const duration=Number(cfg.scheduleDurationMin);
+ if(Number.isFinite(duration)&&duration>0&&n>=t[s]+duration*60000)scheduleBreakStage=s;
+ return s;
+}
+function stageCloseTime(s){
+ const start=cfg.starts?.[s],ms=start?Date.parse(start):NaN,duration=Number(cfg.scheduleDurationMin);
+ if(Number.isFinite(ms)&&Number.isFinite(duration)&&duration>0)return new Date(ms+duration*60000).toISOString();
+ return cfg.starts?.[s+1]||null;
+}
+function readScheduleTiming(){
+ const duration=Number($('#a_duration_min')?.value),pause=Number($('#a_pause_min')?.value);
+ if(!Number.isInteger(duration)||duration<1||duration>10080)return{error:'Длительность этапа должна быть целым числом от 1 до 10 080 минут.'};
+ if(!Number.isInteger(pause)||pause<0||pause>10080)return{error:'Пауза должна быть целым числом от 0 до 10 080 минут.'};
+ return{scheduleDurationMin:duration,schedulePauseMin:pause};
+}
 // Весь подсчёт — из бюллетеней, автоматически
 function compute(){const all=CANDS.map((_,i)=>i),R=[all],T=[],v0=V(0),n=v0.length,ans=i=>v0.map(x=>x[i]||'doubt'),out=[],pass=[],rev=[];
  const score=i=>avg(ans(i).map(z=>z=='pass'?1:z=='doubt'?.5:0));
@@ -925,8 +1027,11 @@ function compute(){const all=CANDS.map((_,i)=>i),R=[all],T=[],v0=V(0),n=v0.lengt
  const[a,b]=t4,w=t4.length<2?a:Math.abs(fs[a]-fs[b])>1e-9?(fs[a]>fs[b]?a:b):hv[a]>hv[b]?a:hv[b]>hv[a]?b:null;
  T[5]=t4.map(i=>[i,fs[i].toFixed(1)+' / 100',i===w,fs[i]/100]);return{R,T,w,out,dq,fs,E:{0:E0,2:E2,3:E3},rz,pass,kept,rev,n,reviewFinished:NP>0&&v1.length>=NP}}
 // этап «Рассмотрение» пропускается сам, если спорных нет
-function eff(){let s=stage();const c=compute();if(s==1&&!c.R[1].length)s=2;return[s,c]}
-function sync(){const[s,c]=eff();if(viewK!=null&&viewK<=s)viewK=null;const ballotSig=JSON.stringify(Object.values(bal).map(x=>[x['b'+s]||null,s===5?(x.awardVotes||null):null])),cfgSig=JSON.stringify([cfg.title,cfg.starts,cfg.plannedPage,cfg.official,cfg.msgs,cfg.testStage]),k=(cfg.official?'o':'t')+s+'|'+(c.R[s]||[]).join()+'|'+(s==6?c.w:'')+'|'+ballotSig+'|'+cfgSig;if(k!==last){last=k;activeG=0;draw()}}
+function eff(){let s=stage();const c=compute();if(s==1&&!c.R[1].length){
+ if(cfg.official&&Number.isFinite(Date.parse(cfg.starts?.[2]||''))&&Date.now()<Date.parse(cfg.starts[2]))scheduleBreakStage=1;
+ else s=2;
+ }return[s,c]}
+function sync(){const[s,c]=eff();if(viewK!=null&&viewK<=s)viewK=null;const ballotSig=JSON.stringify(Object.values(bal).map(x=>[x['b'+s]||null,s===5?(x.awardVotes||null):null])),cfgSig=JSON.stringify([cfg.title,cfg.starts,cfg.plannedPage,cfg.official,cfg.msgs,cfg.testStage,cfg.voteResetAt,cfg.scheduleDurationMin,cfg.schedulePauseMin]),phase=scheduleBreakStage===s?'BREAK':'OPEN',k=(cfg.official?'o':'t')+s+'|'+phase+'|'+(c.R[s]||[]).join()+'|'+(s==6?c.w:'')+'|'+ballotSig+'|'+cfgSig;if(k!==last){last=k;activeG=0;draw()}}
 const bt=(k,v,t)=>`<button data-k="${k}" data-v="${v}" class="${D[k]==v?'on':''}">${t}</button>`;
 const seedOf=P=>P.reduce((a,x)=>(a*31+x+7)|0,17),
 seeded=(arr,seed)=>{let a=seed|0;const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},x=[...arr];for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x},
@@ -1164,12 +1269,83 @@ function infoHTML(c){
  if(top8.length){const calm=i=>mean(v2.filter(x=>x[i]!=null).map(x=>norm(x[i])[2]));const eligible=top8.filter(i=>v2.some(x=>x[i]!=null));if(eligible.length){const mx=Math.max(...eligible.map(calm));add('🕊️','PEACEKEEPER',eligible.filter(i=>Math.abs(calm(i)-mx)<1e-8),`Лучшая средняя оценка по критерию «Без пассивной агрессии»: ${mx.toFixed(2)} из 5.`,`Среднее значение третьего критерия отбора среди TOP 8.`)}}
  const n0=R[0].length,fun=[['Старт',n0],['Отбор',R[2].length],['Дуэли',R[3].length],['Четвёрка',R[4].length],['Финал',R[5].length],['Победитель',w==null?0:1]];
  const sil=R[5].find(i=>i!==w),cmp=FC.map(([n,wt],ci)=>{const g=i=>mean(v5.map(x=>+x[i+'|'+ci]).filter(Number.isFinite)),a=w!=null?g(w):0,b=sil!=null?g(sil):0;return`<div class=cmp><small>${n} · вес ${wt}% · ${a.toFixed(1)} : ${b.toFixed(1)}</small><div class="cb g"><i style="width:${a*10}%"></i></div><div class="cb runner-up"><i style="width:${b*10}%"></i></div></div>`}).join('');
- const fl=favBallots.map(x=>({n:x.n||'без имени',f:x.fav,l:reached(x.fav)})),mxl=Math.max(0,...fl.map(x=>x.l));
+ const fl=favBallots.map(x=>({n:x.n||'без имени',f:x.fav,l:reached(x.fav),color:profileColor(x.accent_color)})),mxl=Math.max(0,...fl.map(x=>x.l));
  return`<h2>Итоги в картинках</h2>`+fun.map(([n,k],i)=>`<div class=fn><span>${n}</span><div class="fb ${i===5?'g':''}" style="width:${Math.max(8,k/n0*100)}%"><b>${k}</b></div></div>`).join('')
  +`<h2>Финал: за счёт чего</h2><p>${w!=null?e(w)+' — золото':''}${sil!=null?', '+e(sil)+' — второе место, оранжевый акцент':''}. Итог: ${w!=null?fs[w].toFixed(1):'—'}${sil!=null?' : '+fs[sil].toFixed(1):''} из 100.</p>`+cmp
  +`<h2>THE NEUTRAL AWARDS</h2><div class=grid>${awards.map((a,j)=>`<div class="tile award-card" style="--i:${j}"><span class=award-medal>${a.icon} · AWARD ${String(j+1).padStart(2,'0')}</span><div class=award-winners>${a.ids.map(i=>`<span class=e>${e(i)}</span>`).join('')}</div><b>${a.title}</b><p>${esc(a.reason)}</p></div>`).join('')}</div>`
- +(fl.length?`<h2>Проклятие фаворита</h2>`+fl.map(x=>`<div class=res><span class=e>${e(x.f)}</span><span>${esc(x.n)}</span><small>${reachedName(x.l)}</small></div>`).join('')+`<p>${fl.some(x=>x.f===w)?'Победитель был чьим-то фаворитом.':'Победитель не был ничьим фаворитом.'} Лучший прогноз: ${fl.filter(x=>x.l===mxl).map(x=>esc(x.n)).join(', ')}.</p>`:'')
+ +(fl.length?`<h2>Проклятие фаворита</h2>`+fl.map(x=>`<div class=res><span class=e>${e(x.f)}</span><span class=participant-name style="--participant-color:${x.color}">${esc(x.n)}</span><small>${reachedName(x.l)}</small></div>`).join('')+`<p>${fl.some(x=>x.f===w)?'Победитель был чьим-то фаворитом.':'Победитель не был ничьим фаворитом.'} Лучший прогноз: ${fl.filter(x=>x.l===mxl).map(x=>`<span class=participant-name style="--participant-color:${x.color}">${esc(x.n)}</span>`).join(', ')}.</p>`:'')
 }
+
+function candidateDepth(i,c){const R=c.R||[];return i===c.w?6:R[5]?.includes(i)?5:R[4]?.includes(i)?4:R[3]?.includes(i)?3:R[2]?.includes(i)?2:R[1]?.includes(i)?1:0}
+const candidateDepthName=['вылетел после первого отсева','дошёл до рассмотрения','прошёл в отбор','TOP 8','TOP 4','финал','победитель'];
+function personalAwardsFor(personId,c=compute()){
+ if(!cfg.official||!personId)return null;
+ const own=balO[personId];if(!own)return{awards:[],fav:null,depth:null,participants:0};
+ const people=Object.entries(balO).filter(([,b])=>b&&Object.keys(b).some(k=>/^b[0-5]$/.test(k)));
+ const fav=Number.isInteger(own.fav)?own.fav:null;
+ const depth=fav==null?null:candidateDepth(fav,c);
+ const favPeople=Object.entries(balO).filter(([,b])=>Number.isInteger(b?.fav)&&b.fav>=0&&b.fav<CANDS.length);
+ const counts=CANDS.map(()=>0);favPeople.forEach(([,b])=>counts[b.fav]++);
+ const ownCount=fav==null?0:counts[fav];
+ const awards=[];
+ const add=(key,icon,title,description,detail)=>{if(!awards.some(a=>a.key===key))awards.push({key,icon,title,description,detail:detail||description})};
+ const stages=[0,1,2,3,4,5].filter(i=>own['b'+i]!=null&&own['b'+i]!==false);
+ const stageCount=stages.length;
+ const stageNames=['Отсев','Рассмотрение','Отбор','Дуэли','Четвёрка','Финал'];
+ const nominationDefs=typeof AWARD_VOTE_DEFS!=='undefined'?AWARD_VOTE_DEFS:[];
+ const nominationCount=nominationDefs.filter(x=>Number.isInteger(own.awardVotes?.[x.key])).length;
+ // A small entry-level distinction ensures that genuine participation is remembered.
+ if(stageCount>=1)add('first-footprint','🪶','ПЕРВЫЙ СЛЕД','Ты оставил(а) свой голос в истории зимнего турнира. Это достижение за реальное участие, а не случайная раздача.','Отправлен хотя бы один официальный бюллетень.');
+ if(stageCount>=4)add('steady-presence','🧊','СТАЛЬНОЕ СПОКОЙСТВИЕ',`Ты прошёл(ла) через ${stageCount} из 6 этапов и не пропал(а) по дороге.`,`Отправлено ${stageCount} официальных бюллетеней из 6.`);
+ if(stageCount===6)add('full-season','📡','НА СВЯЗИ ДО ФИНАЛА','Ни одного пропущенного этапа: ты был(а) частью турнира от первого голосования до финального решения.','Отправлены все 6 официальных бюллетеней.');
+ if(nominationCount>=1)add('award-eye','🔍','ВНИМАТЕЛЬНЫЙ СУДЬЯ',`Ты принял(а) участие в выборе специальных номинаций: ${nominationCount} из ${nominationDefs.length||6}.`,`Заполнено ${nominationCount} специальных номинаций.`);
+ if(nominationDefs.length&&nominationCount===nominationDefs.length)add('jury-master','⚖️','АКАДЕМИЯ ВКУСА','Ты не пропустил(а) ни одной специальной номинации и помог(ла) определить характер турнира.','Заполнены все специальные номинации финального бюллетеня.');
+ if(fav!=null){
+  const bestDepth=favPeople.length?Math.max(...favPeople.map(([,b])=>candidateDepth(b.fav,c))):depth;
+  const bestCount=favPeople.filter(([,b])=>candidateDepth(b.fav,c)===bestDepth).length;
+  if(depth===bestDepth)add('best-prediction','🎯','САМЫЙ ДАЛЬНИЙ ВЫСТРЕЛ',`Твой фаворит дошёл до «${candidateDepthName[depth]}» — это лучший результат среди личных фаворитов участников${bestCount>1?`. Совпадение у ${bestCount} участников.`:'.'}`,`Твой личный фаворит прошёл дальше всех фаворитов участников: ${candidateDepthName[depth]}.`);
+  if(c.w!=null&&fav===c.w)add('champion-pick','🥇','НАЗВАЛ ЧЕМПИОНА','Твой личный фаворит стал главным победителем «Последнего нейтрала».','Личный фаворит совпал с победителем турнира.');
+  if(c.w!=null&&c.R[5]?.includes(fav)&&fav!==c.w)add('silver-pick','🥈','СЕРЕБРЯНОЕ ЧУТЬЁ','Твой фаворит дошёл до финала и занял второе место. До короны не хватило одного шага.','Личный фаворит занял второе место.');
+  if(depth>=3)add('top-eight-scout','🧭','РАЗВЕДЧИК TOP 8',`Твой выбор добрался до ${candidateDepthName[depth]}. Это сильная ставка.`,`Личный фаворит вошёл в TOP 8 или прошёл дальше.`);
+  if(ownCount===1&&depth>=2)add('lone-wolf','🦄','ЕДИНОРОГ',`Ты был(а) единственным участником, выбравшим ${e(fav)} личным фаворитом. И он прошёл до «${candidateDepthName[depth]}».`,`Только один участник выбрал этот фаворит, и он прошёл как минимум в отбор.`);
+  if(depth<3)add('loyal-heart','🪦','ВЕРНОСТЬ ДО ПОСЛЕДНЕГО',`Твой фаворит остановился на этапе «${candidateDepthName[depth]}», но ты не предал(а) свой выбор. Это тоже часть истории турнира.`,`Личный фаворит не вошёл в TOP 8, но остался твоим выбором.`);
+  if(favPeople.length&&ownCount===Math.max(...counts))add('crowd-signal','📣','ПОЙМАЛ ВОЛНУ',`Твой фаворит оказался среди самых популярных личных выборов: ${ownCount} участник(а).`,`Твой выбор разделил первое место по числу стартовых фаворитов.`);
+  if(favPeople.length&&ownCount===1&&depth===0)add('deep-underground','🕳️','ИЗ ПОДПОЛЬЯ','Ты выбрал(а) кандидата, которого больше никто не поставил в фавориты. Даже если он рано выбыл, у него был один настоящий поклонник.','Единственный стартовый выбор кандидата, выбывшего после первого отсева.');
+ }
+ // Distinctions based on the actual official ballots, not on the personal favourite.
+ if(stageCount>=2&&stageCount<6)add('midnight-regular','🌙','ПОСТОЯННЫЙ ГОСТЬ','Ты возвращался(ась) к турниру снова и снова. Не полный марафон, но уже заметная часть истории.','Отправлено от двух до пяти официальных бюллетеней.');
+ if(own.awardVotes&&nominationCount>=3)add('sharp-tongue','🗣️','ГОЛОС ЭКСПЕРТА','Ты не ограничился(ась) основным голосованием и высказался(ась) по нескольким специальным номинациям.','Заполнено не менее трёх специальных номинаций.');
+ const participation=people.length;
+ return{awards,fav,depth,participants:favPeople.length,ownCount,bestDepth:favPeople.length?Math.max(...favPeople.map(([,b])=>candidateDepth(b.fav,c))):null,bestCount:favPeople.length?favPeople.filter(([,b])=>candidateDepth(b.fav,c)===Math.max(...favPeople.map(([,b])=>candidateDepth(b.fav,c)))).length:0,stageCount,nominationCount,participation};
+}
+const TROPHY_SVG=`<svg class="trophy-svg back" viewBox="0 0 220 230" aria-hidden="true"><defs><linearGradient id="cupGoldBack" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9d6418"/><stop offset=".45" stop-color="#e8b94f"/><stop offset="1" stop-color="#74470f"/></linearGradient></defs><path d="M66 37H154V58C154 108 137 138 110 138S66 108 66 58Z" fill="url(#cupGoldBack)" stroke="#7a4e16" stroke-width="4"/><path d="M66 48H30C30 91 49 112 78 116M154 48H190C190 91 171 112 142 116" fill="none" stroke="#bc8428" stroke-width="13" stroke-linecap="round"/><path d="M110 139V177M78 179H142L153 193H67Z" fill="#a96e1d" stroke="#74470f" stroke-width="3"/><path d="M57 194H163V211H57Z" fill="#9a6118" stroke="#74470f" stroke-width="3"/></svg><svg class="trophy-svg front" viewBox="0 0 220 230" role="img" aria-label="Золотой трофей"><defs><linearGradient id="cupGoldFront" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff1a8"/><stop offset=".22" stop-color="#f6d46b"/><stop offset=".55" stop-color="#c58b28"/><stop offset=".78" stop-color="#ffe18a"/><stop offset="1" stop-color="#9d6419"/></linearGradient><linearGradient id="cupStem" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d5717"/><stop offset=".45" stop-color="#ffe49a"/><stop offset="1" stop-color="#946018"/></linearGradient></defs><ellipse cx="110" cy="216" rx="65" ry="8" fill="#805017" opacity=".28"/><path d="M66 30H154V54C154 107 137 139 110 139S66 107 66 54Z" fill="url(#cupGoldFront)" stroke="#8f5b1c" stroke-width="4"/><path d="M66 45H29C29 89 48 111 78 116" fill="none" stroke="#dba63e" stroke-width="14" stroke-linecap="round"/><path d="M154 45H191C191 89 172 111 142 116" fill="none" stroke="#c58a27" stroke-width="14" stroke-linecap="round"/><path d="M77 42H143V59C143 94 132 119 110 119S77 94 77 59Z" fill="none" stroke="#fff0ad" stroke-width="3" opacity=".76"/><path d="M110 138V177" stroke="url(#cupStem)" stroke-width="17"/><path d="M79 177H141L151 194H69Z" fill="url(#cupGoldFront)" stroke="#8e5a18" stroke-width="3"/><path d="M58 194H162V211H58Z" fill="url(#cupGoldFront)" stroke="#8e5a18" stroke-width="3"/><path d="M110 55L115 68L129 68L118 77L122 91L110 82L98 91L102 77L91 68L105 68Z" fill="#fff5c3" stroke="#d7a13e" stroke-width="1.5"/></svg>`;
+function mountTrophy3D(){
+ const scene=$('.trophy-stage');if(!scene)return;const model=scene.querySelector('.trophy-model');if(!model)return;
+ let dragging=false,lastX=0,lastY=0,rx=-8,ry=-18;
+ const paint=()=>{model.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
+ scene.onpointerdown=ev=>{dragging=true;lastX=ev.clientX;lastY=ev.clientY;scene.classList.add('dragging');try{scene.setPointerCapture(ev.pointerId)}catch{}};
+ scene.onpointermove=ev=>{if(!dragging)return;const dx=ev.clientX-lastX,dy=ev.clientY-lastY;lastX=ev.clientX;lastY=ev.clientY;ry+=dx*.75;rx=Math.max(-36,Math.min(36,rx-dy*.48));paint()};
+ const stop=()=>{dragging=false;scene.classList.remove('dragging')};scene.onpointerup=stop;scene.onpointercancel=stop;scene.onlostpointercapture=stop;
+ scene.ondblclick=()=>{rx=-8;ry=-18;paint()};
+}
+function renderPersonalAwards(){
+ const host=$('#personal_rewards_content'),printRow=$('#reward_print_row');if(!host)return;
+ const c=compute();if(!cfg.official||stage()!==6){host.innerHTML='<div class="rewards-locked"><span>🏆</span><p>Трофеи запечатаны до финала. После завершения турнира здесь появятся личные достижения за участие, голосование, прогнозы и особые совпадения.</p></div>';if(printRow)printRow.hidden=true;return;}
+ const data=personalAwardsFor(uid,c);if(!data||!data.awards.length){host.innerHTML='<div class="rewards-locked"><span>✨</span><p>В личном архиве пока нет достижений. Они выдаются за отправленные бюллетени, участие в номинациях и результаты личного выбора.</p></div>';if(printRow)printRow.hidden=true;return;}
+ const main=data.awards.find(a=>a.key==='best-prediction'||a.key==='champion-pick')||data.awards[0];
+ host.innerHTML=`<div class="reward-main-card"><div class="trophy-stage" role="img" aria-label="Интерактивный трёхмерный трофей. Перетаскивайте мышью или пальцем, чтобы вращать."><div class="trophy-halo"></div><span class="trophy-award-mark">${main.icon}</span><div class="trophy-model">${TROPHY_SVG}<span class="trophy-face-emoji">${data.fav==null?'✦':e(data.fav)}</span></div></div><div class="reward-main-copy"><small>YOUR PRIVATE TROPHY ROOM</small><b>${main.title}</b><p>${main.description}</p></div><p class="trophy-instruction">Потяни трофей мышью или пальцем, чтобы покрутить · двойной клик — вернуть</p></div><div class="reward-list">${data.awards.map((a,j)=>`<article class="reward-mini reward-achievement"><div class="reward-mini-icon">${a.icon}</div><div class="reward-mini-copy"><b>${a.title}</b><small>${a.description}</small><button type="button" class="reward-diploma-btn" data-print-award="${a.key}">Открыть диплом ↗</button></div><span class="reward-number">${String(j+1).padStart(2,'0')}</span></article>`).join('')}</div><p class="reward-footnote">Получено достижений: <b>${data.awards.length}</b>${data.fav!=null?` · Твой фаворит: <b style="color:${profileColor((balO[uid]||{}).accent_color)}">${e(data.fav)}</b> · ${candidateDepthName[data.depth]}`:''}</p>`;
+ if(printRow)printRow.hidden=true;requestAnimationFrame(mountTrophy3D);
+ host.querySelectorAll('[data-print-award]').forEach(btn=>btn.addEventListener('click',()=>printPersonalDiploma(btn.dataset.printAward)));
+}
+function printPersonalDiploma(awardKey){
+ const data=personalAwardsFor(uid,compute());if(!data?.awards?.length)return toast('Личные достижения ещё не готовы');
+ const award=data.awards.find(a=>a.key===awardKey);if(!award)return toast('Диплом этой награды не найден');
+ const name=window.currentDisplayName||myName()||'Участник',color=profileColor(window.currentAccentColor),date=new Date().toLocaleDateString('ru-RU',{day:'numeric',month:'long',year:'numeric'});
+ const favLine=data.fav!=null?`Личный фаворит ${e(data.fav)} · ${candidateDepthName[data.depth]}`:'Награда за участие в турнире';
+ const html=`<div class="certificate-paper" style="--certificate-accent:${color}"><div class="certificate-corner certificate-corner-a">✦</div><div class="certificate-kicker">THE LAST NEUTRAL · WINTER 2026/27</div><div class="certificate-mark">🏆</div><div class="certificate-award-icon">${award.icon}</div><h1 class="certificate-title">Диплом достижений</h1><p class="certificate-subtitle">Настоящий диплом вручается</p><div class="certificate-name">${esc(name)}</div><p class="certificate-subtitle">за получение специальной награды турнира</p><div class="certificate-single-award">${esc(award.title)}</div><p class="certificate-reason">${esc(award.detail||award.description)}</p><div class="certificate-favorite">${data.fav==null?'✦':e(data.fav)}</div><p class="certificate-subtitle">${favLine}</p><div class="certificate-footer"><span>«Последний нейтрал» · Зимний сезон 2026/27</span><span>${date}</span><span>THE NEUTRAL PROJECT</span></div></div>`;
+ $('#diplomaPrint').innerHTML=html;window.print();
+}
+
 let favDraft=null,favGridBuilt=false;
 const renderFavGrid=()=>{
  const grid=$('#f_grid');
@@ -1298,7 +1474,7 @@ function finalIntroHTML(c){
 }
 function draw(){const[s,c]=eff(),{R,T,w}=c,P=R[s]||[];let h='';
  if(cfg.official&&s>=0&&s<6){const ws=savedWait();if(ws!=null&&ws<s)setSavedWait(null);if(ws==null&&(bal[uid]||{})['b'+s])setSavedWait(s)}
- const waiting=cfg.official&&s<6&&(s<0||savedWait()===s),view=viewK!=null,cur=view?viewK:s;
+ const waiting=cfg.official&&s<6&&(s<0||savedWait()===s||scheduleBreakStage===s),view=viewK!=null,cur=view?viewK:s;
  if(!cfg.official)h+='<div class=banner>Тестовый режим: ваши голоса в итог не попадут.</div>';
  h+=headHTML(s,c,cur,waiting&&!view);
  if(view){if(viewK>s)h+=lockedStageHTML(viewK,c,s);else h+=viewHTML(T,viewK,waiting)}
@@ -1306,7 +1482,7 @@ function draw(){const[s,c]=eff(),{R,T,w}=c,P=R[s]||[];let h='';
  else if(s==6)h+=w!=null?(winnerRevealed?(()=>{const copy=winnerCopyValue();return `<div class=win><div class=winner-kicker>THE SUCCESSOR · WINTER 2026/27</div><span class=crown>${e(w)}</span><h2 class=winner-title>${esc(copy.title)}</h2><p class=winner-caption>${esc(copy.body)}</p></div>`+pathHTML(w,c)+infoHTML(c)})():finalIntroHTML(c)):`<p>В финале ничья. Решение за организатором.</p>`;
  else if(s<0)h+=plannedPageHTML(s,c);
  else{const dk=(cfg.official?'o':'t')+s;D=drafts[dk]||(drafts[dk]=JSON.parse(JSON.stringify((bal[uid]||{})['b'+s]||{})));const sent=!!(bal[uid]||{})['b'+s],ro=!uid||!canW;
-  h+=stageRecapHTML(s,c);h+=`<p>${stageCopyValue(s).body+(s==2?' '+OTXT[omode(P.length)](P.length)+(P.length>12?' Список разбит на группы, одинаковые для всех: оценивайте их по очереди вкладками.':''):s==3?' Дуэли идут раундами по 4 пары, переключайте раунды вкладками.':'')}</p>${unlocked?stageCopyToolsHTML(s):''}${s==0||!myName()?`<div class=bar><input id=myname placeholder="Ваше имя" maxlength=30 value="${myName().replace(/"/g,'')}" style="flex:1"></div>`:''}${s==0?favBar():''}${(()=>{const x=s==2?c.rz[0]:s==3?c.rz[2]:s==4?c.rz[3]:null;return x!=null?`<p>🕊 Воскрешён: ${e(x)}. Он добавлен в этот этап, оцените его тоже.</p>`:''})()}${rkOf(s,c)!=null?rzBar(rkOf(s,c),c):''}${s===5?awardVotingHTML(c):''}<div class=bar><span style="color:var(--mut);font-size:14px">${cfg.official?'Закрывается: '+fmt(cfg.starts?.[s+1])+'.':'Этап переключает организатор.'} Проголосовали (${V(s).length}): ${Object.values(bal).filter(x=>x['b'+s]).map(x=>x.n||'без имени').join(', ')||'пока никто'}.${sent?' Ваш бюллетень принят, его можно менять до закрытия.':''}</span></div>${ro?'<p>Для голосования войдите в подтверждённый аккаунт. При первом входе вы автоматически добавитесь в турнир под именем из регистрации.</p>':''}${form(s,P,false,c)}
+  h+=stageRecapHTML(s,c);h+=`<p>${stageCopyValue(s).body+(s==2?' '+OTXT[omode(P.length)](P.length)+(P.length>12?' Список разбит на группы, одинаковые для всех: оценивайте их по очереди вкладками.':''):s==3?' Дуэли идут раундами по 4 пары, переключайте раунды вкладками.':'')}</p>${unlocked?stageCopyToolsHTML(s):''}${s==0||!myName()?`<div class=bar><input id=myname placeholder="Ваше имя" maxlength=30 value="${myName().replace(/"/g,'')}" style="flex:1"></div>`:''}${s==0?favBar():''}${(()=>{const x=s==2?c.rz[0]:s==3?c.rz[2]:s==4?c.rz[3]:null;return x!=null?`<p>🕊 Воскрешён: ${e(x)}. Он добавлен в этот этап, оцените его тоже.</p>`:''})()}${rkOf(s,c)!=null?rzBar(rkOf(s,c),c):''}${s===5?awardVotingHTML(c):''}<div class=bar><span style="color:var(--mut);font-size:14px">${cfg.official?'Голосование закрывается: '+fmt(stageCloseTime(s))+'.':'Этап переключает организатор.'} Проголосовали (${V(s).length}): ${Object.values(bal).filter(x=>x['b'+s]).map(x=>`<span class=participant-name style="--participant-color:${profileColor(x.accent_color)}">${esc(x.n||'без имени')}</span>`).join(', ')||'пока никто'}.${sent?' Ваш бюллетень принят, его можно менять до закрытия.':''}</span></div>${ro?'<p>Для голосования войдите в подтверждённый аккаунт. При первом входе вы автоматически добавитесь в турнир под именем из регистрации.</p>':''}${form(s,P,false,c)}
   <dialog class=sheet id=sheet><div class=sh-h><h2 style="margin:0">Ваш бюллетень</h2><p id=smiss style="margin:4px 0 0"></p><p style="margin:2px 0 0">Всё можно поправить кнопками, потом подтвердите.</p></div><div id=sbody></div><div class=sh-f><button id=back>Назад</button><button class=go id=conf>Подтвердить и отправить</button></div></dialog>
   <div class=sticky><span id=cnt style="color:var(--mut);font-size:14px"></span><button class=go id=ok ${ro?'disabled':''}>Проверить и отправить</button></div>`}
  const done=view?0:(waiting?Math.min(s+1,6):Math.min(s,6));for(let k=0;k<done;k++){if(k===5){h+=`<details class=result-fold><summary><span><small>АРХИВ · ЭТАП 06</small><b>Итоги: Финал</b></span><strong>ИТОГИ НА РАССМОТРЕНИИ <i>⌄</i></strong></summary><div class=result-infographic><div class=infographic-head><span>FINAL / 06</span><b>THE LAST FILE</b></div><div class=final-archive-note role=note><span class=final-archive-seal>FINAL FILE · SEALED</span><strong>ИТОГИ ФИНАЛА НА РАССМОТРЕНИИ</strong><p>Последнее досье готовится к отдельному раскрытию. Главный результат будет объявлен в финальной церемонии.</p></div></div></details>`;continue}if(k==1&&!R[1].length)continue;const rows=T[k].slice().sort((a,b)=>b[2]-a[2]||b[3]-a[3]),qualified=k===0?c.R[2].length:rows.filter(x=>x[2]).length;h+=`<details class=result-fold><summary><span><small>АРХИВ · ЭТАП 0${k+1}</small><b>Итоги: ${N[k]}</b></span><strong>${qualified}/${rows.length} прошли <i>⌄</i></strong></summary><div class=result-infographic><div class=infographic-head><span>RESULTS / ${String(k+1).padStart(2,'0')}</span><b>${rows.length} КАНДИДАТОВ</b></div>${rows.map(([i,l,a,f],j)=>{const reviewOutcome=k===0?(R[1].includes(i)?(c.reviewFinished?(c.kept.includes(i)?'РАССМОТРЕНИЕ → ПОМИЛОВАН':'РАССМОТРЕНИЕ → ВЫБЫЛ'):'РАССМОТРЕНИЕ'):c.out.includes(i)&&c.R[2].includes(i)?'ВОСКРЕШЁН':null):null;const visible=a||(k===0&&c.R[2].includes(i));return `<div class="res ${visible?'':'out'}" style="--i:${j}"><i style="width:${Math.max(3,f*100)}%"></i><span class=rank-tag>${String(j+1).padStart(2,'0')}</span><span class=e>${e(i)}</span><span class=result-name>${esc(l)}</span><small class="${reviewOutcome?'review-outcome':''}">${reviewOutcome||(a?'ДАЛЬШЕ':'ВЫБЫЛ')}</small></div>`}).join('')}</div></details>`}
@@ -1327,7 +1503,7 @@ $('#app').addEventListener('click',ev=>{
 $('#app').addEventListener('click',async ev=>{const t=ev.target.closest('[data-k],#ok,#back,#conf,#cp,.qb,#favbtn,[data-st],#vback,#revealWinner,#rzbtn,[data-g],.plus,#planArchive,#savePlanPage,#saveFinalWaitPage,#editStageCopy,#saveStageCopy,#cancelStageCopy');if(!t)return;
  if(t.dataset.st!=null&&!t.dataset.k){viewK=+t.dataset.st==eff()[0]?null:+t.dataset.st;return draw()}if(t.id==='editStageCopy'&&unlocked){editingStageCopy=+t.dataset.stage;return draw()}if(t.id==='cancelStageCopy'){editingStageCopy=null;return draw()}if(t.id==='saveStageCopy'&&unlocked){const k=+t.dataset.stage,title=$('#stageCopyTitle')?.value.trim()||N[k],body=$('#stageCopyBody')?.value.trim()||H[k];try{await setCfg({stageCopy:{...(cfg.stageCopy||{}),[k]:{title,body}}});editingStageCopy=null;toast('Текст этапа сохранён');draw()}catch{toast('Не удалось сохранить текст этапа')}return}if(t.id=='planArchive'){viewK=eff()[0];return draw()}if(t.id=='savePlanPage'){const plannedPage={eyebrow:$('#planEditEyebrow')?.value.trim()||DEFAULT_PLAN.eyebrow,title:$('#planEditTitle')?.value.trim()||DEFAULT_PLAN.title,body:$('#planEditBody')?.value.trim()||DEFAULT_PLAN.body,note:$('#planEditNote')?.value.trim()||''};try{await setCfg({plannedPage});toast('Текст страницы сохранён');draw()}catch{toast('Не удалось сохранить текст страницы')}return}if(t.id=='saveFinalWaitPage'){const finalWaitPage={eyebrow:$('#finalWaitEyebrow')?.value.trim()||DEFAULT_FINAL_WAIT.eyebrow,title:$('#finalWaitTitle')?.value.trim()||DEFAULT_FINAL_WAIT.title,body:$('#finalWaitBody')?.value.trim()||DEFAULT_FINAL_WAIT.body,note:$('#finalWaitNote')?.value.trim()||''};try{await setCfg({finalWaitPage});toast('Текст ожидания финала сохранён');draw()}catch{toast('Не удалось сохранить текст ожидания финала')}return}if(t.classList.contains('plus')){tzK=t.dataset.tzk;$('#tz_file').value='';$('#tz_file').click();return}if(t.id=='vback'){viewK=null;return draw()}if(t.id=='revealWinner'){const finalAt=cfg.starts?.[6]?Date.parse(cfg.starts[6]):NaN;const scheduledReady=Number.isFinite(finalAt)&&Date.now()>=finalAt;const adminTestPreview=!cfg.official&&memberRole==='admin';if(!scheduledReady&&!adminTestPreview){toast(!Number.isFinite(finalAt)?'Организатор ещё не назначил время итогов':'Последнее досье откроется в назначенное время по Москве');return}winnerRevealed=true;draw();window.scrollTo({top:0,behavior:'smooth'});return}if(t.dataset.g!=null&&!t.dataset.k){const keepY=window.scrollY;activeG=+t.dataset.g;draw();requestAnimationFrame(()=>window.scrollTo(0,keepY));return}if(t.id=='rzbtn'){const c=eff()[1],rk=+t.dataset.rk;$('#r_grid').innerHTML=c.E[rk].map(i=>`<button type=button class=fv data-rv="${i}" style="font-size:30px;padding:4px 0">${e(i)}</button>`).join('');$('#rdlg').dataset.rk=rk;return $('#rdlg').showModal()}if(t.id=='favbtn')return openFav();if(t.classList.contains('qb'))return toast(QT);if(t.id=='ok')return openSheet();if(t.id=='back')return $('#sheet').close();
  if(t.id=='cp'){navigator.clipboard?.writeText(window._pt||'');return toast('Путь скопирован')}
- if(t.id=='conf'){const s=eff()[0],nm=($('#myname')?.value||'').trim()||myName();if(!nm){$('#sheet').close();return toast('Сначала введите своё имя')}try{localStorage.setItem('nm',nm)}catch{}if(s==0&&favv()==null){$('#sheet').close();return toast('Сначала выберите фаворита')}if(s==5){if(D.v==null){$('#sheet').close();return toast('Выберите фаворита финала — это последний пункт бюллетеня')}ensureAwardDraft();const missingVotes=AWARD_VOTE_DEFS.filter(x=>!Number.isInteger(awardDraft[x.key]));if(missingVotes.length){$('#sheet').close();return toast('Заполните все номинации: осталось '+missingVotes.length)}compute().R[5].forEach(i=>FC.forEach((_x,ci)=>{if(D[i+'|'+ci]==null)D[i+'|'+ci]=5}))}try{await db.doc((cfg.official?'ballots/':'tballots/')+uid).set({...(bal[uid]||{}),n:nm,['b'+s]:D,...(s===5?{awardVotes:{...awardDraft}}:{})});if(s===5){try{localStorage.removeItem(`last-neutral-awards-${cfg.official?'official':'test'}-${uid}`)}catch{} }if(cfg.official&&s<6)setSavedWait(s);$('#sheet').close();toast('Бюллетень принят');if(cfg.official&&s<6){viewK=null;draw();window.scrollTo({top:0,behavior:'smooth'})}}catch(x){toast('Не удалось сохранить: '+(x.code||'ошибка'))}return}
+ if(t.id=='conf'){const s=eff()[0],nm=($('#myname')?.value||'').trim()||myName();if(!nm){$('#sheet').close();return toast('Сначала введите своё имя')}try{localStorage.setItem('nm',nm)}catch{}if(s==0&&favv()==null){$('#sheet').close();return toast('Сначала выберите фаворита')}if(s==5){if(D.v==null){$('#sheet').close();return toast('Выберите фаворита финала — это последний пункт бюллетеня')}ensureAwardDraft();const missingVotes=AWARD_VOTE_DEFS.filter(x=>!Number.isInteger(awardDraft[x.key]));if(missingVotes.length){$('#sheet').close();return toast('Заполните все номинации: осталось '+missingVotes.length)}compute().R[5].forEach(i=>FC.forEach((_x,ci)=>{if(D[i+'|'+ci]==null)D[i+'|'+ci]=5}))}try{await db.doc((cfg.official?'ballots/':'tballots/')+uid).set({...(bal[uid]||{}),n:nm,accent_color:profileColor(window.currentAccentColor),['b'+s]:D,...(s===5?{awardVotes:{...awardDraft}}:{})});if(s===5){try{localStorage.removeItem(`last-neutral-awards-${cfg.official?'official':'test'}-${uid}`)}catch{} }if(cfg.official&&s<6)setSavedWait(s);$('#sheet').close();toast('Бюллетень принят');if(cfg.official&&s<6){viewK=null;draw();window.scrollTo({top:0,behavior:'smooth'})}}catch(x){toast('Не удалось сохранить: '+(x.code||'ошибка'))}return}
  const k=t.dataset.k,v=isNaN(t.dataset.v)?t.dataset.v:+t.dataset.v;if(t.type=='range')return;D[k]=v;
  $('#app').querySelectorAll(`[data-k="${k}"]`).forEach(x=>x.classList.toggle('on',t.dataset.dot?+x.dataset.v<=v:x==t));count()});
 $('#app').addEventListener('input',ev=>{const t=ev.target;if(t.dataset.rating)return;if(t.type!='range')return;if(t.dataset.fin)D[t.dataset.k]=+t.value;else(D[t.dataset.k]=D[t.dataset.k]||Array(+t.dataset.n||4).fill(0))[+t.dataset.j]=+t.value;t.nextElementSibling.textContent=t.value;count()});
@@ -1343,10 +1519,16 @@ document.addEventListener('change',ev=>{const t=ev.target;if(t.tagName=='SELECT'
 const readStarts=()=>[0,1,2,3,4,5,6].map(i=>{const v=$('#t'+i)?.value,d=v?zonedInputToDate(v,MOSCOW_TZ):null;return d?d.toISOString():cfg.starts?.[i]||null}),
 setCfg=p=>db.doc('cfg/main').set({...cfg,...p}),
 clearCol=async n=>{const q=await db.collection(n).get();for(const d of q.docs)await db.doc(n+'/'+d.id).delete()};
-function renderMode(){const o=cfg.official,s=cfg.testStage??0;$('#a_mode').innerHTML=o?`<p><b>Идёт официальный турнир.</b> Этапы переключаются по датам ниже.</p><div class=bar><button type=button id=m_test>Вернуть в тестовый режим</button></div>`:
+function clearLocalVoteState(){
+ Object.keys(drafts).forEach(k=>delete drafts[k]);
+ awardDraft={};awardDraftUid=null;D={};winnerRevealed=false;viewK=null;activeG=0;last='';
+ if(uid){for(const mode of ['official','test']){try{localStorage.removeItem(`last-neutral-awards-${mode}-${uid}`);localStorage.removeItem(`last-neutral-wait-${mode}-${uid}`)}catch{}}}
+ for(let i=0;i<7;i++){const field=$('#t'+i);if(field)field.value='';}
+}
+function renderMode(){const o=cfg.official,s=cfg.testStage??0,resetButton=`<button type=button class=admin-reset id=m_reset>Сбросить все голоса и начать заново</button>`;$('#a_mode').innerHTML=o?`<p><b>Идёт официальный турнир.</b> Этапы переключаются по датам ниже.</p><div class=bar><button type=button id=m_test>Вернуть в тестовый режим</button></div><div class=bar>${resetButton}</div><p>Полный сброс удалит все официальные и тестовые бюллетени у всех участников, вернёт турнир в тестовый режим и поставит его на первый этап. Даты расписания очистятся — перед новым стартом их нужно будет задать заново. Название и остальные настройки сохранятся.</p>`:
  `<p><b>Тестовый режим.</b> Голоса идут в отдельную тестовую базу и в итог не попадут. Этап переключаете вы.</p><div class=bar><button type=button id=m_prev>←</button><b>${s>=6?'Итоги':N[s]}</b><button type=button id=m_next>→</button></div>
  <div class=bar><button type=button id=m_bot>Добавить тестового соперника на этом этапе</button><button type=button id=m_clr>Сбросить тестовые голоса</button></div>
- <div class=bar><button type=button class=go id=m_go>Официальный старт</button></div><p>Кнопка удалит тестовые голоса и запустит турнир по датам ниже.</p>`}
+ <div class=bar><button type=button class=go id=m_go>Официальный старт</button>${resetButton}</div><p>Официальный старт удалит только тестовые голоса и запустит турнир по расписанию. Полный сброс дополнительно удалит все официальные голоса.</p>`}
 function botBallot(s,P){const r=n=>Math.floor(Math.random()*n),pk=a=>a[r(a.length)],o={};
  if(s==0)P.forEach(i=>o[i]=pk(['no','doubt','pass','pass','doubt']));
  if(s==1||s==2)P.forEach(i=>o[i]=s==1?pk(['keep','drop']):[0,0,0,0].map(()=>2+r(4)));
@@ -1359,19 +1541,82 @@ $('#a_mode').onclick=async ev=>{const id=ev.target.id;if(!id)return;const s=cfg.
  if(id=='m_clr'){await clearCol('tballots');for(const k in drafts)delete drafts[k];toast('Тестовые голоса сброшены')}
  if(id=='m_bot'){const[es,c]=eff();if(es<0||es>5)return toast('На этом экране голосовать нечем');await db.doc('tballots/bot').set({...(balT.bot||{}),n:'Тест-соперник',fav:(balT.bot||{}).fav??Math.floor(Math.random()*CANDS.length),...(rkOf(es,c)!=null?{['r'+rkOf(es,c)]:(balT[uid]||{})['r'+rkOf(es,c)]??'skip'}:{}),['b'+es]:botBallot(es,c.R[es])});toast('Соперник проголосовал')}
  if(id=='m_test')await setCfg({official:false,testStage:0});
- if(id=='m_go'){const st=readStarts();if(!st[0])return toast('Сначала задайте даты');if(!confirm('Запустить турнир? Все тестовые голоса будут удалены.'))return;await clearCol('tballots');await setCfg({official:true,starts:st,title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast('Турнир запущен')}
-}catch{toast('Не удалось выполнить')}};
-const openAdmin=()=>{$('#a_t').innerHTML=[...N.map(n=>'Начало: '+n+(n=='Рассмотрение'?' (само пропускается, если спорных нет)':'')),'Конец турнира'].map((n,i)=>`<label>${n} · МСК<input type=datetime-local id=t${i} value="${loc(cfg.starts?.[i])}"></label>`).join('');$('#a_title').value=cfg.title||'';const pp={...DEFAULT_PLAN,...(cfg.plannedPage||{})},fw={...DEFAULT_FINAL_WAIT,...(cfg.finalWaitPage||{})},wc=winnerCopyValue();$('#a_plan_eyebrow').value=pp.eyebrow;$('#a_plan_title').value=pp.title;$('#a_plan_body').value=pp.body;$('#a_plan_note').value=pp.note;$('#a_final_wait_eyebrow').value=fw.eyebrow;$('#a_final_wait_title').value=fw.title;$('#a_final_wait_body').value=fw.body;$('#a_final_wait_note').value=fw.note;$('#a_winner_title').value=wc.title;$('#a_winner_body').value=wc.body;$('#a_msgs').value=(cfg.msgs||[]).join('\n');renderMode();$('#dlg').showModal()};
+ if(id=='m_go'){
+  const st=readStarts(),timing=readScheduleTiming();if(timing.error)return toast(timing.error);if(!st[0])return toast('Сначала задайте дату первого этапа');if(st.some(x=>!x))return toast('Заполните все 7 дат расписания перед официальным стартом');
+  if(!confirm('ПЕРВОЕ ПОДТВЕРЖДЕНИЕ\n\nЗапустить официальный турнир по сохранённому расписанию? Все тестовые голоса будут удалены.'))return;
+  if(!confirm('ВТОРОЕ ПОДТВЕРЖДЕНИЕ\n\nПосле запуска участники смогут отправлять настоящие официальные бюллетени. Вы уверены, что готовы начать?'))return;
+  await clearCol('tballots');await setCfg({official:true,starts:st,...timing,title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast('Официальный турнир запущен')
+ }
+ if(id=='m_reset'){
+  if(!confirm('ПЕРВОЕ ПОДТВЕРЖДЕНИЕ — ПОЛНЫЙ СБРОС\n\nБудут безвозвратно удалены ВСЕ официальные и тестовые бюллетени ВСЕХ участников: голоса, личные фавориты и номинации. Турнир вернётся в тестовый режим на первый этап. Даты расписания будут очищены, их нужно будет задать заново. Название, тексты, сообщения, список участников и остальные настройки сохранятся. Продолжить?'))return;
+  if(!confirm('ПОСЛЕДНЕЕ ПОДТВЕРЖДЕНИЕ\n\nЭто действие нельзя отменить. Все результаты текущего турнира будут стёрты. Точно сбросить всё и начать заново?'))return;
+  await clearCol('ballots');await clearCol('tballots');
+  const voteResetAt=Math.max(Date.now(),Number(cfg.voteResetAt||0)+1),patch={official:false,testStage:0,starts:Array(7).fill(null),voteResetAt};
+  await setCfg(patch);cfg={...cfg,...patch};clearLocalVoteState();renderMode();sync();toast('Все бюллетени удалены. Турнир возвращён на первый этап')
+ }
+}catch(err){console.error('Admin action failed:',err);toast('Не удалось выполнить действие. Проверьте подключение и повторите попытку')}};
+const openAdmin=()=>{$('#a_t').innerHTML=[...N.map(n=>'Начало: '+n+(n=='Рассмотрение'?' (само пропускается, если спорных нет)':'')),'Конец турнира'].map((n,i)=>`<label>${n} · МСК<input type=datetime-local id=t${i} value="${loc(cfg.starts?.[i])}"></label>`).join('');$('#a_title').value=cfg.title||'';$('#a_t0').value=loc(cfg.starts?.[0]);$('#a_duration_min').value=cfg.scheduleDurationMin??1440;$('#a_pause_min').value=cfg.schedulePauseMin??0;const pp={...DEFAULT_PLAN,...(cfg.plannedPage||{})},fw={...DEFAULT_FINAL_WAIT,...(cfg.finalWaitPage||{})},wc=winnerCopyValue();$('#a_plan_eyebrow').value=pp.eyebrow;$('#a_plan_title').value=pp.title;$('#a_plan_body').value=pp.body;$('#a_plan_note').value=pp.note;$('#a_final_wait_eyebrow').value=fw.eyebrow;$('#a_final_wait_title').value=fw.title;$('#a_final_wait_body').value=fw.body;$('#a_final_wait_note').value=fw.note;$('#a_winner_title').value=wc.title;$('#a_winner_body').value=wc.body;$('#a_msgs').value=(cfg.msgs||[]).join('\n');renderMode();$('#dlg').showModal()};
 const CODE='WINTER-7319';let unlocked=false;
-$('#adm').onclick=()=>{if(memberRole!=='admin')return toast('Нет прав организатора');if(unlocked)return openAdmin();$('#c_in').value='';$('#cdlg').showModal()};
+function openAccountSettings(){
+ if(!sessionUser||!uid)return toast('Сначала войдите в аккаунт');
+ $('#profile_name').value=window.currentDisplayName||myName()||'';
+ $('#profile_email').value=sessionUser.email||'';
+ $('#profile_color').value=profileColor(window.currentAccentColor);
+ $('#profile_color_preview_name').textContent=$('#profile_name').value||'Участник';
+ $('#profile_color_preview_name').style.color=profileColor(window.currentAccentColor);
+ $('#profile_status').textContent='';
+ $('#settings_admin_entry_wrap').hidden=memberRole!=='admin';
+ renderPersonalAwards();
+ $('#settingsdlg').showModal();
+ requestAnimationFrame(mountTrophy3D);
+}
+$('#adm').onclick=openAccountSettings;
+$('#settings_admin_entry').onclick=()=>{
+ if(memberRole!=='admin')return toast('Нет прав организатора');
+ $('#settingsdlg').close();
+ if(unlocked)return openAdmin();
+ $('#c_in').value='';$('#cdlg').showModal();
+};
+$('#profile_color').addEventListener('input',()=>{
+ const color=profileColor($('#profile_color').value),name=$('#profile_name').value.trim()||'Участник';
+ $('#profile_color_preview_name').textContent=name;$('#profile_color_preview_name').style.color=color;
+});
+$('#profile_name').addEventListener('input',()=>{$('#profile_color_preview_name').textContent=$('#profile_name').value.trim()||'Участник'});
+$('#profile_save').onclick=async ev=>{
+ ev.preventDefault();
+ const input=$('#profile_name'),status=$('#profile_status'),button=$('#profile_save');
+ const newName=input.value.replace(/[\u0000-\u001F\u007F]/g,'').trim(),newColor=profileColor($('#profile_color').value);
+ if(!newName){status.textContent='Введите имя.';input.focus();return;}
+ if([...newName].length>30){status.textContent='Имя должно быть не длиннее 30 символов.';input.focus();return;}
+ button.disabled=true;status.textContent='Сохраняем профиль…';
+ try{
+  const {data,error}=await sb.rpc('update_my_profile',{p_display_name:newName,p_accent_color:newColor});
+  if(error)throw error;
+  const savedName=(data?.display_name||newName).trim(),savedColor=profileColor(data?.accent_color||newColor);
+  window.currentDisplayName=savedName;window.currentAccentColor=savedColor;
+  try{localStorage.setItem('nm',savedName)}catch{}
+  // Update this participant's own ballots: other participants receive the colour through Supabase Realtime.
+  for(const collection of ['ballots','tballots']){
+   const path=collection+'/'+uid,snapshot=await db.doc(path).get();
+   if(snapshot.exists){const updated={...(snapshot.data()||{}),n:savedName,accent_color:savedColor};await db.doc(path).set(updated);}
+  }
+  if(balO[uid])balO[uid]={...balO[uid],n:savedName,accent_color:savedColor};
+  if(balT[uid])balT[uid]={...balT[uid],n:savedName,accent_color:savedColor};
+  $('#profile_color_preview_name').style.color=savedColor;
+  last='';sync();
+  status.textContent='Профиль сохранён ✓';toast('Имя и цвет аккаунта обновлены');
+ }catch(err){console.error('Profile update failed:',err);status.textContent=err?.message?.includes('update_my_profile')?'Обновление профиля ещё не установлено в Supabase. Выполните SQL-файл обновления.':'Не удалось сохранить профиль. Проверьте подключение и повторите попытку.';}
+ finally{button.disabled=false;}
+};
+
 $('#c_ok').onclick=ev=>{ev.preventDefault();if($('#c_in').value.trim().toUpperCase()!==CODE)return toast('Неверный код');if(memberRole!=='admin')return toast('Для панели нужны права организатора в общей базе');unlocked=true;$('#cdlg').close();openAdmin();draw()};
 $('#dlg').addEventListener('close',()=>{if(unlocked)draw()});
-$('#a_fill').onclick=()=>{const t0=zonedInputToDate($('#a_t0').value,MOSCOW_TZ),hr=+$('#a_h').value||24;if(!t0)return toast('Укажите старт первого этапа по МСК');for(let i=0;i<7;i++)$('#t'+i).value=loc(new Date(t0.getTime()+i*hr*36e5).toISOString())};
+$('#a_fill').onclick=()=>{const t0=zonedInputToDate($('#a_t0').value,MOSCOW_TZ),timing=readScheduleTiming();if(timing.error)return toast(timing.error);if(!t0)return toast('Укажите старт первого этапа по МСК');const duration=timing.scheduleDurationMin*60000,pause=timing.schedulePauseMin*60000,interval=duration+pause;for(let i=0;i<6;i++)$('#t'+i).value=loc(new Date(t0.getTime()+i*interval).toISOString());const revealAt=t0.getTime()+5*interval+duration;$('#t6').value=loc(new Date(revealAt).toISOString());toast('Расписание рассчитано. Проверь даты и нажми «Сохранить даты».')};
 $('#a_title_save').onclick=async()=>{const title=$('#a_title').value.trim();if(!title)return toast('Введите название турнира');try{await setCfg({title});$('#brand').textContent=title;document.title=title;$('#a_title_ok').textContent='Название сохранено ✓';toast('Название турнира сохранено')}catch{toast('Не удалось сохранить название')}};
 $('#a_plan_save').onclick=async()=>{const plannedPage={eyebrow:$('#a_plan_eyebrow').value.trim()||DEFAULT_PLAN.eyebrow,title:$('#a_plan_title').value.trim()||DEFAULT_PLAN.title,body:$('#a_plan_body').value.trim()||DEFAULT_PLAN.body,note:$('#a_plan_note').value.trim()||''};try{await setCfg({plannedPage});$('#a_plan_ok').textContent='Сохранено ✓';toast('Текст страницы «Запланировано» сохранён')}catch{toast('Не удалось сохранить текст страницы')}};
 $('#a_final_wait_save').onclick=async()=>{const finalWaitPage={eyebrow:$('#a_final_wait_eyebrow').value.trim()||DEFAULT_FINAL_WAIT.eyebrow,title:$('#a_final_wait_title').value.trim()||DEFAULT_FINAL_WAIT.title,body:$('#a_final_wait_body').value.trim()||DEFAULT_FINAL_WAIT.body,note:$('#a_final_wait_note').value.trim()||''};try{await setCfg({finalWaitPage});$('#a_final_wait_ok').textContent='Сохранено ✓';toast('Текст ожидания финала сохранён')}catch{toast('Не удалось сохранить текст ожидания финала')}};
 $('#a_winner_copy_save').onclick=async()=>{const winnerCopy={title:$('#a_winner_title').value.trim()||DEFAULT_WINNER_COPY.title,body:$('#a_winner_body').value.trim()||DEFAULT_WINNER_COPY.body};try{await setCfg({winnerCopy});$('#a_winner_copy_ok').textContent='Сохранено ✓';toast('Текст объявления победителя сохранён')}catch{toast('Не удалось сохранить текст объявления')}};
-$('#a_save').onclick=async ev=>{ev.preventDefault();try{const pp={eyebrow:$('#a_plan_eyebrow').value.trim()||DEFAULT_PLAN.eyebrow,title:$('#a_plan_title').value.trim()||DEFAULT_PLAN.title,body:$('#a_plan_body').value.trim()||DEFAULT_PLAN.body,note:$('#a_plan_note').value.trim()||''};await setCfg({starts:readStarts(),title:$('#a_title').value.trim(),msgs:readMsgs(),plannedPage:pp});$('#dlg').close();toast('Расписание сохранено')}catch{toast('Не удалось сохранить')}};
+$('#a_save').onclick=async ev=>{ev.preventDefault();try{const timing=readScheduleTiming();if(timing.error)return toast(timing.error);const pp={eyebrow:$('#a_plan_eyebrow').value.trim()||DEFAULT_PLAN.eyebrow,title:$('#a_plan_title').value.trim()||DEFAULT_PLAN.title,body:$('#a_plan_body').value.trim()||DEFAULT_PLAN.body,note:$('#a_plan_note').value.trim()||''};await setCfg({starts:readStarts(),...timing,title:$('#a_title').value.trim(),msgs:readMsgs(),plannedPage:pp});$('#dlg').close();toast('Расписание сохранено')}catch{toast('Не удалось сохранить')}};
 $('#a_msave').onclick=async()=>{const o=$('#a_mok');if(!$('#a_msgs').value.trim()){o.textContent='Введите хотя бы одно сообщение';return}
  try{await setCfg({msgs:readMsgs()});o.textContent='Сохранено ✓';setTimeout(()=>o.textContent='',2500)}catch{o.textContent='Не удалось сохранить'}};
 // Shared storage: Supabase Auth + Postgres + Realtime. No local-only voting mode.
@@ -1432,14 +1677,17 @@ async function handleAuthenticatedUser(authUser){
   }
   if(!['admin','participant'].includes(role)){showAuthWall('У этого аккаунта нет роли участника турнира. Обратитесь к организатору.');return;}
   const {data:profile,error:profileError}=await sb.rpc('current_member_profile');if(profileError)throw profileError;
-  memberRole=role;canW=true;user={id:async()=>uid,can:async()=>true,isOwner:async()=>memberRole==='admin'};db=makeSupabaseDb();$('#adm').hidden=memberRole!=='admin';
+  memberRole=role;canW=true;user={id:async()=>uid,can:async()=>true,isOwner:async()=>memberRole==='admin'};db=makeSupabaseDb();$('#adm').hidden=false;
   window.currentDisplayName=(profile?.display_name||authUser.user_metadata?.name||'').trim();
+  window.currentAccentColor=profileColor(profile?.accent_color);
   if(window.currentDisplayName)try{localStorage.setItem('nm',window.currentDisplayName)}catch{}
-  db.doc('cfg/main').onSnapshot(s=>{if(s.exists)cfg={msgs:MSG,starts:[],...s.data()};sync();if($('#dlg').open)renderMode()},()=>{});
+  // Propagate the saved public colour to the participant's existing official/test ballot documents.
+  (async()=>{for(const collection of ['ballots','tballots']){try{const snapshot=await db.doc(collection+'/'+uid).get();if(snapshot.exists){const data=snapshot.data()||{};if(data.accent_color!==window.currentAccentColor||data.n!==window.currentDisplayName)await db.doc(collection+'/'+uid).set({...data,n:window.currentDisplayName||data.n,accent_color:window.currentAccentColor});}}catch(err){console.warn('Could not refresh participant colour in ballot:',err)}}})();
+  db.doc('cfg/main').onSnapshot(s=>{if(s.exists){const next={msgs:MSG,starts:[],...s.data()};if(next.voteResetAt&&next.voteResetAt!==cfg.voteResetAt)clearLocalVoteState();cfg=next;}sync();if($('#dlg').open)renderMode()},()=>{});
   db.collection('ballots').onSnapshot(q=>{balO={};q.docs.forEach(d=>balO[d.id]=d.data());sync()},()=>{});
   db.collection('teasers').onSnapshot(q=>{tz={};q.docs.forEach(d=>tz[d.id.slice(1)]=d.data());draw()},()=>{});
   db.collection('tballots').onSnapshot(q=>{balT={};q.docs.forEach(d=>balT[d.id]=d.data());sync()},()=>{});
-  if(!refreshIntervalsStarted){refreshIntervalsStarted=true;setInterval(sync,30000);setInterval(updatePlanClock,1000);}
+  if(!refreshIntervalsStarted){refreshIntervalsStarted=true;setInterval(sync,1000);setInterval(updatePlanClock,1000);}
   sync();
  }catch(err){console.error('Supabase connection error:',err);showAuthWall('Не удалось подключиться к общей базе: '+(err.message||'проверьте настройки Supabase и SQL-схему')+'.');}
 }
