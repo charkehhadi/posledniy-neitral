@@ -1107,14 +1107,27 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
   .planned-page-preview-column .plan-copy{color:rgba(244,234,216,.84)!important}
 }
 
+
+/* Clear per-stage schedule editor: explicit start/end pairs. */
+.schedule-stage-list{display:grid;gap:12px;margin:12px 0 16px}
+.schedule-stage-editor{padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--fill)}
+.schedule-stage-heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-bottom:10px;color:var(--ink)}
+.schedule-stage-number{display:grid;place-items:center;width:27px;height:27px;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font:800 11px Arial,sans-serif}
+.schedule-stage-heading>b{font:700 17px Georgia,serif}
+.schedule-stage-skip{padding:4px 7px;border:1px solid color-mix(in srgb,var(--gold) 55%,transparent);color:var(--gold);font:800 8px Arial,sans-serif;letter-spacing:.1em}
+.schedule-stage-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.schedule-stage-fields label{min-width:0;color:var(--mut);font-size:11px;font-weight:800;letter-spacing:.04em}
+.schedule-stage-fields input{display:block;width:100%;min-width:0;box-sizing:border-box;margin-top:5px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 8px;font:500 13px Arial,sans-serif;color-scheme:light dark}
+.schedule-stage-hint{margin:8px 0 0;color:var(--mut);font-size:11px;line-height:1.45}
+@media(max-width:480px){.schedule-stage-fields{grid-template-columns:1fr}.schedule-stage-editor{padding:11px}}
+
 </style></head><body><main><div class="top"><span class="brand" id="brand">Последний нейтрал</span><button id="account" type="button" title="Вход / выход">Войти</button><button id="adm" hidden title="Настройки аккаунта и организатора" aria-label="Настройки">⚙</button></div><div id="app"><h1>Загрузка…</h1></div></main><div id="toast"></div><section id="diplomaPrint" aria-hidden="true"></section><input type="file" id="tz_file" accept="image/*" hidden aria-label="Загрузить фотографию для страницы ожидания">
 <dialog id="dlg"><form method="dialog"><h3 style="margin-top:0">Расписание</h3><p>Здесь меняются только даты. Подсчёт, рассмотрение спорных и переход между этапами идут сами.</p>
 <label>Название турнира<input id="a_title" style="flex:1" maxlength="60"></label><div class="bar"><button type="button" id="a_title_save">Сохранить название</button><span id="a_title_ok" style="color:var(--mut);font-size:13px"></span></div>
 <h3>Текст отдельной страницы «Запланировано»</h3><p style="font-size:12px">Открой отдельную страницу в редакторе: увидишь её так, как она появится у участников, сможешь изменить тексты и загрузить фотографию.</p><div class="bar"><button type="button" class="go" id="a_plan_preview">Посмотреть страницу ↗</button><span id="a_plan_ok" style="color:var(--mut);font-size:13px"></span></div>
 <h3>Особая страница после отправки финального бюллетеня</h3><p style="font-size:12px">Эту страницу увидят участники после отправки финального бюллетеня — до момента раскрытия победителя.</p><label>Надпись сверху<input id="a_final_wait_eyebrow" maxlength="70"></label><label>Заголовок<input id="a_final_wait_title" maxlength="120"></label><label>Основной текст<textarea id="a_final_wait_body" maxlength="700"></textarea></label><label>Нижняя подпись<input id="a_final_wait_note" maxlength="180"></label><div class="bar"><button type="button" id="a_final_wait_save">Сохранить страницу ожидания финала</button><span id="a_final_wait_ok" style="color:var(--mut);font-size:13px"></span></div>
 <h3>Текст объявления победителя</h3><p style="font-size:12px">Эта надпись появится под победившим символом на последней странице.</p><label>Заголовок<input id="a_winner_title" maxlength="120"></label><label>Подпись<textarea id="a_winner_body" maxlength="240"></textarea></label><div class="bar"><button type="button" id="a_winner_copy_save">Сохранить текст объявления</button><span id="a_winner_copy_ok" style="color:var(--mut);font-size:13px"></span></div>
-<details open><summary>Что делать</summary><ol><li>Протестируйте: стрелки ← → переключают этапы, «Добавить тестового соперника» голосует за второго игрока, «Сбросить» всё очищает.</li><li>Этап «Рассмотрение» автоматически пропускается, если спорных эмодзи нет. Даты всех этапов можно рассчитать автоматически через длительность и паузу или изменить вручную.</li><li>Задайте название и даты, нажмите «Сохранить даты».</li><li>Участники входят по личному email и паролю. Доступ к бюллетеням и админским настройкам контролирует общая база Supabase.</li><li>Когда всё готово, нажмите «Официальный старт» и подтвердите запуск дважды. Для полного перезапуска есть отдельная красная кнопка: она также требует два подтверждения, удаляет официальные и тестовые бюллетени всех участников и очищает даты расписания, чтобы новый запуск точно начался с первого этапа.</li></ol></details><div id="a_mode"></div><h3>Сообщения для Четвёрки</h3><p style="font-size:13px">По одному в строке. Участники увидят их как сообщения в Telegram и оценят, как под ними смотрится эмодзи.</p><textarea id="a_msgs" style="width:100%;min-height:110px"></textarea><div class="bar"><button type="button" id="a_msave">Сохранить сообщения</button><span id="a_mok" style="color:var(--mut);font-size:13px"></span></div><h3>Расписание по московскому времени</h3><p class="schedule-time-note">Все даты вводятся по Москве (МСК, UTC+3). Участникам сайт автоматически покажет время по часовому поясу их устройства.</p><h3>Заполнить автоматически</h3><p style="font-size:13px">Укажи, сколько длится голосование и сколько длится пауза после закрытия этапа. Например: 30 минут на этап + 30 минут паузы = следующий этап откроется через час. В паузу голосование закрыто и показывается страница ожидания. Финальные итоги откроются сразу после окончания последнего этапа.</p><label>Старт первого этапа · МСК<input type="datetime-local" id="a_t0"></label><label>Длительность каждого этапа · минут<input type="number" id="a_duration_min" min="1" max="10080" step="1" value="1440" style="width:110px"></label><label>Пауза между этапами · минут<input type="number" id="a_pause_min" min="0" max="10080" step="1" value="0" style="width:110px"></label><div class="bar"><button type="button" id="a_fill">Рассчитать и заполнить даты</button></div>
-<h3>Даты вручную</h3><div id="a_t"></div><div class="bar"><button class="go" id="a_save">Сохранить даты</button><button value="c">Закрыть</button></div></form></dialog>
+<details open><summary>Что делать</summary><ol><li>Протестируйте: стрелки ← → переключают этапы, «Добавить тестового соперника» голосует за второго игрока, «Сбросить» всё очищает.</li><li>Этап «Рассмотрение» автоматически пропускается, если спорных эмодзи нет. Для каждого этапа отдельно укажите начало и конец. Если спорных кандидатов нет, «Рассмотрение» пропустится автоматически.</li><li>Задайте название, начало и конец каждого этапа, затем нажмите «Сохранить расписание».</li><li>Участники входят по личному email и паролю. Доступ к бюллетеням и админским настройкам контролирует общая база Supabase.</li><li>Когда всё готово, нажмите «Официальный старт» и подтвердите запуск дважды. Для полного перезапуска есть отдельная красная кнопка: она также требует два подтверждения, удаляет официальные и тестовые бюллетени всех участников и очищает даты расписания, чтобы новый запуск точно начался с первого этапа.</li></ol></details><div id="a_mode"></div><h3>Сообщения для Четвёрки</h3><p style="font-size:13px">По одному в строке. Участники увидят их как сообщения в Telegram и оценят, как под ними смотрится эмодзи.</p><textarea id="a_msgs" style="width:100%;min-height:110px"></textarea><div class="bar"><button type="button" id="a_msave">Сохранить сообщения</button><span id="a_mok" style="color:var(--mut);font-size:13px"></span></div><h3>Расписание этапов · МСК</h3><p class="schedule-time-note">Для каждого этапа отдельно укажи начало и конец. Все даты вводятся по Москве (МСК, UTC+3); участникам время автоматически покажется по их часовому поясу. Между этапами можешь оставить любой перерыв — следующий этап откроется ровно в назначенное время.</p><div id="a_t" class="schedule-stage-list"></div><p class="schedule-time-note"><b>Автоматическое рассмотрение:</b> если после отсева не окажется спорных кандидатов, этап «Рассмотрение» будет пропущен. Остальное расписание не сдвигается — следующий этап начнётся в указанное тобой время. После окончания финала итоги откроются автоматически.</p><div class="bar"><button class="go" id="a_save">Сохранить расписание</button><button value="c">Закрыть</button></div></form></dialog>
 <dialog id="plannedPageEditorDialog" aria-labelledby="plannedPageEditorTitle">
  <div class="planned-page-editor-shell">
   <header class="planned-page-editor-head"><div><span class="planned-page-editor-kicker">ORGANIZER / PAGE DESIGN</span><h2 id="plannedPageEditorTitle">Страница «Запланировано»</h2><p>Предпросмотр для участников и редактирование в одном месте.</p></div><button type="button" id="plannedPageEditorClose" class="planned-page-editor-x" aria-label="Закрыть">×</button></header>
@@ -1220,21 +1233,19 @@ function stage(){
  if(Number.isFinite(t[6])&&t[6]<=n)return 6;
  let s=-1;for(let i=0;i<6;i++)if(Number.isFinite(t[i])&&t[i]<=n)s=i;
  if(s<0)return -1;
- const duration=Number(cfg.scheduleDurationMin);
- if(Number.isFinite(duration)&&duration>0&&n>=t[s]+duration*60000)scheduleBreakStage=s;
+ const end=stageEndTime(s);
+ if(Number.isFinite(end)&&n>=end)scheduleBreakStage=s;
  return s;
 }
-function stageCloseTime(s){
+function stageEndTime(s){
+ const explicit=cfg.stageEnds?.[s]||cfg.ends?.[s];
+ if(explicit){const ms=Date.parse(explicit);if(Number.isFinite(ms))return ms;}
  const start=cfg.starts?.[s],ms=start?Date.parse(start):NaN,duration=Number(cfg.scheduleDurationMin);
- if(Number.isFinite(ms)&&Number.isFinite(duration)&&duration>0)return new Date(ms+duration*60000).toISOString();
- return cfg.starts?.[s+1]||null;
+ if(Number.isFinite(ms)&&Number.isFinite(duration)&&duration>0)return ms+duration*60000;
+ const next=cfg.starts?.[s+1]?Date.parse(cfg.starts[s+1]):NaN;
+ return Number.isFinite(next)?next:NaN;
 }
-function readScheduleTiming(){
- const duration=Number($('#a_duration_min')?.value),pause=Number($('#a_pause_min')?.value);
- if(!Number.isInteger(duration)||duration<1||duration>10080)return{error:'Длительность этапа должна быть целым числом от 1 до 10 080 минут.'};
- if(!Number.isInteger(pause)||pause<0||pause>10080)return{error:'Пауза должна быть целым числом от 0 до 10 080 минут.'};
- return{scheduleDurationMin:duration,schedulePauseMin:pause};
-}
+function stageCloseTime(s){const end=stageEndTime(s);return Number.isFinite(end)?new Date(end).toISOString():cfg.starts?.[s+1]||null;}
 // Весь подсчёт — из бюллетеней, автоматически
 function compute(){const all=CANDS.map((_,i)=>i),R=[all],T=[],v0=V(0),n=v0.length,ans=i=>v0.map(x=>x[i]||'doubt'),out=[],pass=[],rev=[];
  const score=i=>avg(ans(i).map(z=>z=='pass'?1:z=='doubt'?.5:0));
@@ -1259,7 +1270,7 @@ function eff(){let s=stage();const c=compute();if(s==1&&!c.R[1].length){
  if(cfg.official&&Number.isFinite(Date.parse(cfg.starts?.[2]||''))&&Date.now()<Date.parse(cfg.starts[2]))scheduleBreakStage=1;
  else s=2;
  }return[s,c]}
-function sync(){const[s,c]=eff();if(viewK!=null&&viewK<=s)viewK=null;const ballotSig=JSON.stringify(Object.values(bal).map(x=>[x['b'+s]||null,s===5?(x.awardVotes||null):null])),cfgSig=JSON.stringify([cfg.title,cfg.starts,cfg.plannedPage,cfg.official,cfg.msgs,cfg.testStage,cfg.voteResetAt,cfg.scheduleDurationMin,cfg.schedulePauseMin]),phase=scheduleBreakStage===s?'BREAK':'OPEN',k=(cfg.official?'o':'t')+s+'|'+phase+'|'+(c.R[s]||[]).join()+'|'+(s==6?c.w:'')+'|'+ballotSig+'|'+cfgSig;if(k!==last){last=k;activeG=0;draw()}}
+function sync(){const[s,c]=eff();if(viewK!=null&&viewK<=s)viewK=null;const ballotSig=JSON.stringify(Object.values(bal).map(x=>[x['b'+s]||null,s===5?(x.awardVotes||null):null])),cfgSig=JSON.stringify([cfg.title,cfg.starts,cfg.plannedPage,cfg.official,cfg.msgs,cfg.testStage,cfg.voteResetAt,cfg.stageEnds,cfg.scheduleDurationMin,cfg.schedulePauseMin]),phase=scheduleBreakStage===s?'BREAK':'OPEN',k=(cfg.official?'o':'t')+s+'|'+phase+'|'+(c.R[s]||[]).join()+'|'+(s==6?c.w:'')+'|'+ballotSig+'|'+cfgSig;if(k!==last){last=k;activeG=0;draw()}}
 const bt=(k,v,t)=>`<button data-k="${k}" data-v="${v}" class="${D[k]==v?'on':''}">${t}</button>`;
 const seedOf=P=>P.reduce((a,x)=>(a*31+x+7)|0,17),
 seeded=(arr,seed)=>{let a=seed|0;const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},x=[...arr];for(let i=x.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[x[i],x[j]]=[x[j],x[i]]}return x},
@@ -1959,8 +1970,29 @@ document.addEventListener('pointercancel',clearPressedRatingMark,true);
 document.addEventListener('input',ev=>{const t=ev.target;if(!t.matches('input[data-rating]'))return;const value=Math.max(1,Math.min(5,Math.round(Number(t.value)*10)/10));D[t.dataset.k]=value;t.value=String(value);t.setAttribute('aria-valuetext',`${Number.isInteger(value)?value:value.toFixed(1).replace('.',',')} из 5`);const wrap=t.closest('.rating-scale');if(wrap){if(pressedRatingInput===t)updatePressedRatingMark(t);const out=wrap.querySelector('.rating-readout');if(out)out.textContent=`${Number.isInteger(value)?value:value.toFixed(1).replace('.',',')} / 5`}count()});
 document.addEventListener('change',ev=>{const t=ev.target;if(t.tagName=='SELECT'&&t.dataset.j!==undefined){(D[t.dataset.k]=D[t.dataset.k]||[0,0,0,0])[+t.dataset.j]=+t.value;count()}});
 // админка: только даты
-const readStarts=()=>[0,1,2,3,4,5,6].map(i=>{const v=$('#t'+i)?.value,d=v?zonedInputToDate(v,MOSCOW_TZ):null;return d?d.toISOString():cfg.starts?.[i]||null}),
-setCfg=p=>db.doc('cfg/main').set({...cfg,...p}),
+function readSchedulePlan(){
+ const starts=[],stageEnds=[];
+ for(let i=0;i<6;i++){
+  const startValue=$('#t'+i)?.value||'',endValue=$('#te'+i)?.value||'';
+  const start=startValue?zonedInputToDate(startValue,MOSCOW_TZ):null;
+  const end=endValue?zonedInputToDate(endValue,MOSCOW_TZ):null;
+  if(!start||!end)throw new Error(`Укажи начало и конец этапа «${N[i]}».`);
+  if(end.getTime()<=start.getTime())throw new Error(`Конец этапа «${N[i]}» должен быть позже его начала.`);
+  if(i&&start.getTime()<Date.parse(stageEnds[i-1]))throw new Error(`Этап «${N[i]}» начинается раньше окончания предыдущего этапа.`);
+  starts.push(start.toISOString());stageEnds.push(end.toISOString());
+ }
+ // The final reveal is tied to the configured end of the Final stage.
+ starts.push(stageEnds[5]);
+ return{starts,stageEnds};
+}
+function scheduleEndInputValue(i){
+ const explicit=cfg.stageEnds?.[i]||cfg.ends?.[i];if(explicit)return loc(explicit);
+ const start=cfg.starts?.[i],duration=Number(cfg.scheduleDurationMin);
+ if(start&&Number.isFinite(duration)&&duration>0)return loc(new Date(Date.parse(start)+duration*60000).toISOString());
+ if(cfg.starts?.[i+1])return loc(cfg.starts[i+1]);
+ return '';
+}
+const setCfg=p=>db.doc('cfg/main').set({...cfg,...p}),
 clearCol=async n=>{const q=await db.collection(n).get();for(const d of q.docs)await db.doc(n+'/'+d.id).delete()};
 function clearLocalVoteState(){
  Object.keys(drafts).forEach(k=>delete drafts[k]);
@@ -1985,20 +2017,20 @@ $('#a_mode').onclick=async ev=>{const id=ev.target.id;if(!id)return;const s=cfg.
  if(id=='m_bot'){const[es,c]=eff();if(es<0||es>5)return toast('На этом экране голосовать нечем');await db.doc('tballots/bot').set({...(balT.bot||{}),n:'Тест-соперник',fav:(balT.bot||{}).fav??Math.floor(Math.random()*CANDS.length),...(rkOf(es,c)!=null?{['r'+rkOf(es,c)]:(balT[uid]||{})['r'+rkOf(es,c)]??'skip'}:{}),['b'+es]:botBallot(es,c.R[es])});toast('Соперник проголосовал')}
  if(id=='m_test')await setCfg({official:false,testStage:0});
  if(id=='m_go'){
-  const st=readStarts(),timing=readScheduleTiming();if(timing.error)return toast(timing.error);if(!st[0])return toast('Сначала задайте дату первого этапа');if(st.some(x=>!x))return toast('Заполните все 7 дат расписания перед официальным стартом');
+  let schedule;try{schedule=readSchedulePlan()}catch(err){return toast(err.message||'Проверь начало и конец каждого этапа')}
   if(!confirm('ПЕРВОЕ ПОДТВЕРЖДЕНИЕ\n\nЗапустить официальный турнир по сохранённому расписанию? Все тестовые голоса будут удалены.'))return;
   if(!confirm('ВТОРОЕ ПОДТВЕРЖДЕНИЕ\n\nПосле запуска участники смогут отправлять настоящие официальные бюллетени. Вы уверены, что готовы начать?'))return;
-  await clearCol('tballots');await setCfg({official:true,starts:st,...timing,title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast('Официальный турнир запущен')
+  await clearCol('tballots');await setCfg({official:true,...schedule,title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast('Официальный турнир запущен')
  }
  if(id=='m_reset'){
   if(!confirm('ПЕРВОЕ ПОДТВЕРЖДЕНИЕ — ПОЛНЫЙ СБРОС\n\nБудут безвозвратно удалены ВСЕ официальные и тестовые бюллетени ВСЕХ участников: голоса, личные фавориты и номинации. Турнир вернётся в тестовый режим на первый этап. Даты расписания будут очищены, их нужно будет задать заново. Название, тексты, сообщения, список участников и остальные настройки сохранятся. Продолжить?'))return;
   if(!confirm('ПОСЛЕДНЕЕ ПОДТВЕРЖДЕНИЕ\n\nЭто действие нельзя отменить. Все результаты текущего турнира будут стёрты. Точно сбросить всё и начать заново?'))return;
   await clearCol('ballots');await clearCol('tballots');
-  const voteResetAt=Math.max(Date.now(),Number(cfg.voteResetAt||0)+1),patch={official:false,testStage:0,starts:Array(7).fill(null),voteResetAt};
+  const voteResetAt=Math.max(Date.now(),Number(cfg.voteResetAt||0)+1),patch={official:false,testStage:0,starts:Array(7).fill(null),stageEnds:Array(6).fill(null),voteResetAt};
   await setCfg(patch);cfg={...cfg,...patch};clearLocalVoteState();renderMode();sync();toast('Все бюллетени удалены. Турнир возвращён на первый этап')
  }
 }catch(err){console.error('Admin action failed:',err);toast('Не удалось выполнить действие. Проверьте подключение и повторите попытку')}};
-const openAdmin=()=>{$('#a_t').innerHTML=[...N.map(n=>'Начало: '+n+(n=='Рассмотрение'?' (само пропускается, если спорных нет)':'')),'Конец турнира'].map((n,i)=>`<label>${n} · МСК<input type=datetime-local id=t${i} value="${loc(cfg.starts?.[i])}"></label>`).join('');$('#a_title').value=cfg.title||'';$('#a_t0').value=loc(cfg.starts?.[0]);$('#a_duration_min').value=cfg.scheduleDurationMin??1440;$('#a_pause_min').value=cfg.schedulePauseMin??0;const fw={...DEFAULT_FINAL_WAIT,...(cfg.finalWaitPage||{})},wc=winnerCopyValue();$('#a_final_wait_eyebrow').value=fw.eyebrow;$('#a_final_wait_title').value=fw.title;$('#a_final_wait_body').value=fw.body;$('#a_final_wait_note').value=fw.note;$('#a_winner_title').value=wc.title;$('#a_winner_body').value=wc.body;$('#a_msgs').value=(cfg.msgs||[]).join('\n');renderMode();$('#dlg').showModal()};
+const openAdmin=()=>{$('#a_t').innerHTML=N.map((name,i)=>`<section class="schedule-stage-editor"><div class="schedule-stage-heading"><span class="schedule-stage-number">0${i+1}</span><b>${name}</b>${i===1?'<span class="schedule-stage-skip">АВТОПРОПУСК, ЕСЛИ НЕТ СПОРНЫХ</span>':''}</div><div class="schedule-stage-fields"><label>Начало · МСК<input type=datetime-local id=t${i} value="${loc(cfg.starts?.[i])}" required></label><label>Конец · МСК<input type=datetime-local id=te${i} value="${scheduleEndInputValue(i)}" required></label></div>${i===5?'<p class="schedule-stage-hint">Когда это время наступит, голосование закроется и откроются итоговые результаты.</p>':''}</section>`).join('');$('#a_title').value=cfg.title||'';const fw={...DEFAULT_FINAL_WAIT,...(cfg.finalWaitPage||{})},wc=winnerCopyValue();$('#a_final_wait_eyebrow').value=fw.eyebrow;$('#a_final_wait_title').value=fw.title;$('#a_final_wait_body').value=fw.body;$('#a_final_wait_note').value=fw.note;$('#a_winner_title').value=wc.title;$('#a_winner_body').value=wc.body;$('#a_msgs').value=(cfg.msgs||[]).join('\n');renderMode();$('#dlg').showModal()};
 function plannedPageDraftFromEditor(){return{eyebrow:$('#plannedEditEyebrow').value.trim()||DEFAULT_PLAN.eyebrow,title:$('#plannedEditTitle').value.trim()||DEFAULT_PLAN.title,body:$('#plannedEditBody').value.trim()||DEFAULT_PLAN.body,note:$('#plannedEditNote').value.trim()||'',photoWidth:+($('#plannedEditPhotoWidth')?.value||90),photoZoom:+($('#plannedEditPhotoZoom')?.value||100),photoX:+($('#plannedEditPhotoX')?.value||50),photoY:+($('#plannedEditPhotoY')?.value||50),photoRatio:$('#plannedEditPhotoRatio')?.value||'16 / 9'}}
 function refreshPlannedPageEditorPreview(){
  const host=$('#plannedPageVisualPreview');if(!host)return;
@@ -2078,12 +2110,12 @@ $('#profile_save').onclick=async ev=>{
 
 $('#c_ok').onclick=ev=>{ev.preventDefault();if($('#c_in').value.trim().toUpperCase()!==CODE)return toast('Неверный код');if(memberRole!=='admin')return toast('Для панели нужны права организатора в общей базе');unlocked=true;$('#cdlg').close();openAdmin();draw()};
 $('#dlg').addEventListener('close',()=>{if(unlocked)draw()});
-$('#a_fill').onclick=()=>{const t0=zonedInputToDate($('#a_t0').value,MOSCOW_TZ),timing=readScheduleTiming();if(timing.error)return toast(timing.error);if(!t0)return toast('Укажите старт первого этапа по МСК');const duration=timing.scheduleDurationMin*60000,pause=timing.schedulePauseMin*60000,interval=duration+pause;for(let i=0;i<6;i++)$('#t'+i).value=loc(new Date(t0.getTime()+i*interval).toISOString());const revealAt=t0.getTime()+5*interval+duration;$('#t6').value=loc(new Date(revealAt).toISOString());toast('Расписание рассчитано. Проверь даты и нажми «Сохранить даты».')};
+
 $('#a_title_save').onclick=async()=>{const title=$('#a_title').value.trim();if(!title)return toast('Введите название турнира');try{await setCfg({title});$('#brand').textContent=title;document.title=title;$('#a_title_ok').textContent='Название сохранено ✓';toast('Название турнира сохранено')}catch{toast('Не удалось сохранить название')}};
 $('#a_plan_preview').onclick=()=>openPlannedPageEditor();
 $('#a_final_wait_save').onclick=async()=>{const finalWaitPage={eyebrow:$('#a_final_wait_eyebrow').value.trim()||DEFAULT_FINAL_WAIT.eyebrow,title:$('#a_final_wait_title').value.trim()||DEFAULT_FINAL_WAIT.title,body:$('#a_final_wait_body').value.trim()||DEFAULT_FINAL_WAIT.body,note:$('#a_final_wait_note').value.trim()||''};try{await setCfg({finalWaitPage});$('#a_final_wait_ok').textContent='Сохранено ✓';toast('Текст ожидания финала сохранён')}catch{toast('Не удалось сохранить текст ожидания финала')}};
 $('#a_winner_copy_save').onclick=async()=>{const winnerCopy={title:$('#a_winner_title').value.trim()||DEFAULT_WINNER_COPY.title,body:$('#a_winner_body').value.trim()||DEFAULT_WINNER_COPY.body};try{await setCfg({winnerCopy});$('#a_winner_copy_ok').textContent='Сохранено ✓';toast('Текст объявления победителя сохранён')}catch{toast('Не удалось сохранить текст объявления')}};
-$('#a_save').onclick=async ev=>{ev.preventDefault();try{const timing=readScheduleTiming();if(timing.error)return toast(timing.error);await setCfg({starts:readStarts(),...timing,title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast('Расписание сохранено')}catch{toast('Не удалось сохранить')}};
+$('#a_save').onclick=async ev=>{ev.preventDefault();try{const schedule=readSchedulePlan();await setCfg({...schedule,title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast('Расписание сохранено')}catch(err){toast(err?.message||'Не удалось сохранить расписание')}};
 $('#a_msave').onclick=async()=>{const o=$('#a_mok');if(!$('#a_msgs').value.trim()){o.textContent='Введите хотя бы одно сообщение';return}
  try{await setCfg({msgs:readMsgs()});o.textContent='Сохранено ✓';setTimeout(()=>o.textContent='',2500)}catch{o.textContent='Не удалось сохранить'}};
 // Shared storage: Supabase Auth + Postgres + Realtime. No local-only voting mode.
