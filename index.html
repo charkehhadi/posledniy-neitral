@@ -1222,8 +1222,24 @@ const DEFAULT_FINAL_WAIT={eyebrow:'THE FINAL COUNTDOWN · WINTER 2026/27',title:
 const DEFAULT_WINNER_COPY={title:'Официальный символ на три месяца',body:'Один символ. С декабря по февраль. Новая зимняя эпоха.'};
 const winnerCopyValue=()=>({...DEFAULT_WINNER_COPY,...(cfg.winnerCopy||{})});
 const waitKey=()=>`last-neutral-wait-${cfg.official?'official':'test'}-${uid||'guest'}`;
-function savedWait(){try{const v=localStorage.getItem(waitKey());return v==null?null:+v}catch{return null}}
-function setSavedWait(v){try{if(v==null)localStorage.removeItem(waitKey());else localStorage.setItem(waitKey(),String(v))}catch{}}
+function savedWait(){
+ try{
+  const raw=localStorage.getItem(waitKey());if(raw==null)return null;
+  let v;try{v=JSON.parse(raw)}catch{v=+raw}
+  // Old saved markers, or markers created before the organizer extended this
+  // stage, must not keep the participant on the waiting page.
+  if(typeof v==='number')return -2;
+  if(!v||!Number.isInteger(v.stage))return -2;
+  const end=stageEndTime(v.stage),currentEnd=Number.isFinite(end)?end:null;
+  return v.end===currentEnd?v.stage:-2;
+ }catch{return null}
+}
+function setSavedWait(v){
+ try{
+  if(v==null)localStorage.removeItem(waitKey());
+  else{const end=stageEndTime(v);localStorage.setItem(waitKey(),JSON.stringify({stage:v,end:Number.isFinite(end)?end:null}))}
+ }catch{}
+}
 function nextScheduledStage(s,c){if(s<0)return 0;let k=s+1;if(k===1&&!c.R[1].length)k=2;return Math.min(6,k)}
 function countdownText(target){if(!target)return'ОЖИДАЕТСЯ НАЗНАЧЕНИЕ';const ms=target-Date.now();if(ms<=0)return'ЭТАП ОТКРЫВАЕТСЯ';const sec=Math.floor(ms/1000),d=Math.floor(sec/86400),h=Math.floor(sec%86400/3600),m=Math.floor(sec%3600/60),ss=sec%60;return`${d?d+' дн. ':''}${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(ss).padStart(2,'0')}`}
 function updatePlanClock(){const el=$('#planCountdown');if(!el)return;const t=+el.dataset.target||0;el.textContent=countdownText(t);if(t&&t<=Date.now())sync()}
@@ -1929,8 +1945,8 @@ function finalIntroHTML(c){
  return`<section class=final-cinema><div class=cinema-overline>THE NEUTRAL PROJECT · 30 NOVEMBER</div><h1 class=cinema-title>THE LAST<br><i>NEUTRAL.</i></h1><p class=cinema-sub>Шесть стадий. Один путь. Ни одного случайного решения.</p><div class=cinema-path>${counts.map((n,k)=>`<div class=cinema-step style="--i:${k}"><span class=cinema-number>0${k+1}</span><div class=cinema-step-copy><b>${names[k]}</b><small>${details[k]}</small></div><strong>${n}</strong></div>`).join('')}</div><div class=cinema-stamp>THE FINAL FILE IS SEALED</div><button type=button class=cinema-reveal id=revealWinner ${revealReady?'':'disabled aria-disabled="true"'}>${revealLabel} <span>↗</span></button><p class=cinema-foot>${revealNote}</p></section>`;
 }
 function draw(){const[s,c]=eff(),{R,T,w}=c,P=R[s]||[];let h='';
- if(cfg.official&&s>=0&&s<6){const ws=savedWait();if(ws!=null&&ws<s)setSavedWait(null);if(ws==null&&(bal[uid]||{})['b'+s])setSavedWait(s)}
- const waiting=cfg.official&&s<6&&(s<0||savedWait()===s||scheduleBreakStage===s),view=viewK!=null,cur=view?viewK:s;
+ if(cfg.official&&s>=0&&s<6){const ws=savedWait();if(ws>=0&&ws<s)setSavedWait(null);if(ws==null&&(bal[uid]||{})['b'+s])setSavedWait(s)}
+ const reopenedNow=cfg.reopenStage===s&&Number.isFinite(stageEndTime(s))&&Date.now()<stageEndTime(s),sentCurrent=!!((bal[uid]||{})['b'+s]),waiting=cfg.official&&s<6&&(s<0||(reopenedNow?sentCurrent:(savedWait()===s||scheduleBreakStage===s))),view=viewK!=null,cur=view?viewK:s;
  if(!cfg.official)h+='<div class=banner>Тестовый режим: ваши голоса в итог не попадут.</div>';
  h+=headHTML(s,c,cur,waiting&&!view);
  if(view){if(viewK>s)h+=lockedStageHTML(viewK,c,s);else h+=viewHTML(T,viewK,waiting)}
@@ -2121,7 +2137,7 @@ $('#a_title_save').onclick=async()=>{const title=$('#a_title').value.trim();if(!
 $('#a_plan_preview').onclick=()=>openPlannedPageEditor();
 $('#a_final_wait_save').onclick=async()=>{const finalWaitPage={eyebrow:$('#a_final_wait_eyebrow').value.trim()||DEFAULT_FINAL_WAIT.eyebrow,title:$('#a_final_wait_title').value.trim()||DEFAULT_FINAL_WAIT.title,body:$('#a_final_wait_body').value.trim()||DEFAULT_FINAL_WAIT.body,note:$('#a_final_wait_note').value.trim()||''};try{await setCfg({finalWaitPage});$('#a_final_wait_ok').textContent='Сохранено ✓';toast('Текст ожидания финала сохранён')}catch{toast('Не удалось сохранить текст ожидания финала')}};
 $('#a_winner_copy_save').onclick=async()=>{const winnerCopy={title:$('#a_winner_title').value.trim()||DEFAULT_WINNER_COPY.title,body:$('#a_winner_body').value.trim()||DEFAULT_WINNER_COPY.body};try{await setCfg({winnerCopy});$('#a_winner_copy_ok').textContent='Сохранено ✓';toast('Текст объявления победителя сохранён')}catch{toast('Не удалось сохранить текст объявления')}};
-$('#a_save').onclick=async ev=>{ev.preventDefault();try{const schedule=readSchedulePlan();await setCfg({...schedule,title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast('Расписание сохранено')}catch(err){toast(err?.message||'Не удалось сохранить расписание')}};
+$('#a_save').onclick=async ev=>{ev.preventDefault();try{const schedule=readSchedulePlan(),current=stage(),oldEnd=current>=0&&current<6?stageEndTime(current):NaN,newEnd=current>=0&&current<6?Date.parse(schedule.stageEnds[current]||''):NaN,reopen=current>=0&&current<6&&Number.isFinite(newEnd)&&newEnd>Date.now()&&(!Number.isFinite(oldEnd)||newEnd>oldEnd);await setCfg({...schedule,...(reopen?{reopenStage:current,reopenAt:Date.now()}:{}),title:$('#a_title').value.trim(),msgs:readMsgs()});$('#dlg').close();toast(reopen?'Время этапа продлено — голосование снова открыто':'Расписание сохранено')}catch(err){toast(err?.message||'Не удалось сохранить расписание')}};
 $('#a_msave').onclick=async()=>{const o=$('#a_mok');if(!$('#a_msgs').value.trim()){o.textContent='Введите хотя бы одно сообщение';return}
  try{await setCfg({msgs:readMsgs()});o.textContent='Сохранено ✓';setTimeout(()=>o.textContent='',2500)}catch{o.textContent='Не удалось сохранить'}};
 // Shared storage: Supabase Auth + Postgres + Realtime. No local-only voting mode.
