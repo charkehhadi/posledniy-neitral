@@ -448,12 +448,11 @@ body{background-image:radial-gradient(ellipse at 50% -12%,color-mix(in srgb,var(
 .message-reaction-slot.reaction-pop{animation:messageReactionPop .38s cubic-bezier(.18,.82,.22,1) both}
 @keyframes messageReactionPop{0%{opacity:.35;transform:scale(.78)}68%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:scale(1)}}
 .tgw{position:relative;overflow:visible}
-.message-reaction-animation{position:absolute;left:17px;bottom:calc(100% - 5px);z-index:12;display:grid;place-items:center;width:104px;height:104px;pointer-events:none;filter:drop-shadow(0 8px 10px rgba(0,0,0,.14));transform-origin:50% 80%;animation:fourthStickerBurst 1.45s cubic-bezier(.18,.82,.22,1) both}
-.message-reaction-animation tgs-player{display:block;width:100%;height:100%;background:transparent!important;--lottie-player-toolbar-height:0}
-.message-reaction-animation.fallback{font-size:74px;line-height:1}
-.message-reaction-animation.leaving{animation:fourthStickerLeave .22s ease-in both}
-@keyframes fourthStickerBurst{0%{opacity:0;transform:translateY(16px) scale(.42) rotate(-8deg)}26%{opacity:1;transform:translateY(-5px) scale(1.08) rotate(3deg)}44%{transform:translateY(0) scale(.98) rotate(-1deg)}58%,82%{opacity:1;transform:translateY(0) scale(1) rotate(0)}100%{opacity:0;transform:translateY(-10px) scale(.94)}}
-@keyframes fourthStickerLeave{to{opacity:0;transform:translateY(-12px) scale(.88)}}
+.message-reaction-slot{position:relative;overflow:hidden;isolation:isolate}
+.message-reaction-animation{position:absolute;inset:0;z-index:2;display:grid;place-items:center;width:100%;height:100%;pointer-events:none;transform-origin:50% 50%;animation:fourthStickerIn .48s cubic-bezier(.18,.82,.22,1) both}
+.message-reaction-animation tgs-player{display:block;width:25px;height:25px;max-width:100%;max-height:100%;background:transparent!important;--lottie-player-toolbar-height:0}
+.message-reaction-animation.fallback{font-size:20px;line-height:1}
+@keyframes fourthStickerIn{0%{opacity:0;transform:scale(.35) rotate(-12deg)}65%{opacity:1;transform:scale(1.16) rotate(3deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
 
 @media(prefers-color-scheme:dark){.bub{background:#171717;color:#fff;border-color:#494949}.bub::before{background:#171717}.message-reaction-slot{background:color-mix(in srgb,var(--tint) 16%,transparent);border-color:color-mix(in srgb,var(--tint) 78%,transparent)}.message-reaction-slot.is-empty{background:transparent;border-color:color-mix(in srgb,var(--tint) 34%,transparent)}}
 @media(max-width:520px){.bub{min-height:124px;padding:17px 17px 13px;border-radius:18px 18px 18px 6px}.message-copy{font-size:19px}.fourth-instruction{padding:11px 12px}}
@@ -2437,46 +2436,44 @@ if(!SB_URL||!SB_KEY||/YOUR_|ВСТАВЬ|PLACEHOLDER/i.test(SB_URL+SB_KEY)){
   slot.classList.remove('is-empty');
   slot.classList.add('has-reaction');
   slot.setAttribute('aria-label','Выбрана реакция '+value);
-  // The pill remains a simple color outline; the actual Telegram sticker plays briefly above the message.
   slot.replaceChildren();
   slot.classList.remove('reaction-pop');
   void slot.offsetWidth;
   slot.classList.add('reaction-pop');
-  const host=bubble.closest('.tgw')||bubble.parentElement;
-  host.querySelectorAll('.message-reaction-animation').forEach(node=>node.remove());
+  // Play the sticker INSIDE the dedicated reaction pill, then leave a compact static emoji there.
+  slot.querySelectorAll('.message-reaction-animation').forEach(node=>node.remove());
   const burst=document.createElement('span');
   burst.className='message-reaction-animation';
   burst.setAttribute('aria-hidden','true');
-  host.appendChild(burst);
-  const token=String(Number(host.dataset.reactionBurstToken||0)+1);
-  host.dataset.reactionBurstToken=token;
+  slot.appendChild(burst);
+  const token=revision;
   const path=TGS_ASSETS[value];
+  let settled=false;
   const finish=()=>{
-   if(host.dataset.reactionBurstToken!==token||!burst.isConnected)return;
-   burst.classList.add('leaving');
-   setTimeout(()=>{if(burst.isConnected&&host.dataset.reactionBurstToken===token)burst.remove()},240);
+   if(settled||!slot.isConnected||slot.dataset.revision!==token)return;
+   settled=true;
+   slot.replaceChildren(document.createTextNode(value));
   };
   const fallback=()=>{
-   if(host.dataset.reactionBurstToken!==token||!burst.isConnected)return;
+   if(settled||!burst.isConnected||slot.dataset.revision!==token)return;
    burst.classList.add('fallback');burst.textContent=value;
-   setTimeout(finish,850);
+   setTimeout(finish,650);
   };
   if(!path){fallback();return}
   try{
    await loadTgsPlayer();
-   if(!burst.isConnected||host.dataset.reactionBurstToken!==token)return;
+   if(!burst.isConnected||slot.dataset.revision!==token)return;
    const player=document.createElement('tgs-player');
    player.setAttribute('autoplay','');
    player.setAttribute('mode','normal');
    player.setAttribute('speed','0.88');
    player.setAttribute('src',TGS_BASE+path);
    player.setAttribute('aria-label','Telegram reaction '+value);
-   player.style.width='100%';player.style.height='100%';
+   player.style.width='25px';player.style.height='25px';
    player.addEventListener('error',fallback,{once:true});
    player.addEventListener('complete',finish,{once:true});
    burst.appendChild(player);
-   // A hard stop is a safety net for TGS files that do not dispatch a completion event.
-   setTimeout(finish,2300);
+   setTimeout(finish,2100);
   }catch(err){console.warn('Fourth-stage TGS reaction unavailable:',err);fallback()}
  }
  let lastMessageTap=null;
